@@ -4,7 +4,7 @@ import requests
 
 
 BASE_URL = "http://127.0.0.1:8000"
-ADMIN_EMAIL = "ceo@monke.ai"
+ADMIN_EMAIL = "ceo@example.com"
 
 
 def apply_policy(

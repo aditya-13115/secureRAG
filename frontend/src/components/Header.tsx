@@ -56,7 +56,6 @@ export function Header({
       <div className="sr-brand">
         <BrandMark />
         <span className="sr-brand-name">SecureRAG</span>
-        <span className="sr-brand-org">Monk-E</span>
       </div>
 
       <nav className="sr-nav" aria-label="Sections">

@@ -42,7 +42,7 @@ def chat_client(tmp_path: Path) -> TestClient:
         db.add(
             User(
                 employee_code="ME-ENG",
-                email="engineer@monke.ai",
+                email="engineer@example.com",
                 full_name="Engineer User",
                 role=engineer_role,
                 department=technology,
@@ -90,7 +90,7 @@ def test_chat_without_groq_key_returns_503_with_readable_detail(
     response = chat_client.post(
         "/api/chat",
         json={"query": "What is on the technology roadmap?"},
-        headers={"X-User-Email": "engineer@monke.ai"},
+        headers={"X-User-Email": "engineer@example.com"},
     )
 
     assert response.status_code == 503
@@ -102,7 +102,7 @@ def test_chat_unknown_user_is_rejected(chat_client: TestClient) -> None:
     response = chat_client.post(
         "/api/chat",
         json={"query": "Hello"},
-        headers={"X-User-Email": "nobody@monke.ai"},
+        headers={"X-User-Email": "nobody@example.com"},
     )
 
     assert response.status_code == 401

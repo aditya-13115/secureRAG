@@ -42,7 +42,7 @@ def main() -> None:
         # ---------------------------------------------------------
         user = db.execute(
             select(User).where(
-                User.email == "engineer@monke.ai"
+                User.email == "engineer@example.com"
             )
         ).scalar_one()
 

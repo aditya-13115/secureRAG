@@ -22,7 +22,7 @@ import type { DemoUser } from "./types";
 // Matches require_policy_admin in app/auth/users.py.
 const ADMIN_ROLES = new Set(["CEO", "CTO", "COFOUNDER"]);
 
-const DEFAULT_USER = demoUsers.find((user) => user.email === "engineer@monke.ai") ?? demoUsers[0];
+const DEFAULT_USER = demoUsers.find((user) => user.email === "engineer@example.com") ?? demoUsers[0];
 const ADMINS = demoUsers.filter((user) => ADMIN_ROLES.has(user.role));
 
 interface Toast {

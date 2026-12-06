@@ -193,7 +193,7 @@ def test_the_real_app_is_guarded(monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setenv("APP_PASSWORD", PASSWORD)
     client = TestClient(app)
 
-    response = client.get("/api/documents/policy-options", headers={"X-User-Email": "ceo@monke.ai"})
+    response = client.get("/api/documents/policy-options", headers={"X-User-Email": "ceo@example.com"})
 
     assert response.status_code == 401
     assert response.json()["code"] == LOGIN_REQUIRED_CODE

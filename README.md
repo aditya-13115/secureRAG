@@ -1,6 +1,6 @@
-# Monk-E Second Brain : SecureRAG
+# SecureRAG
 
-Monk-E Second Brain is a permission-aware enterprise RAG application that lets employees ask questions over company documents while ensuring that the retrieval layer only searches documents the current user is authorized to access.
+SecureRAG is a permission-aware enterprise RAG application that lets employees ask questions over company documents while ensuring that the retrieval layer only searches documents the current user is authorized to access.
 
 The core idea is not simply to build a chatbot over files. The core idea is to make the retrieval boundary authorization-aware so that protected document content is excluded before it reaches semantic search, BM25, the prompt context, or the LLM.
 
@@ -286,7 +286,7 @@ data/bm25.sqlite3
 The application metadata, user data and ACL state are stored in:
 
 ```text
-monke_second_brain.db
+securerag.db
 ```
 
 The SQL database remains the security/source-of-truth database and also stores document lifecycle and audit metadata. Chroma and the BM25 database are search indexes.
@@ -731,13 +731,13 @@ secureRAG/
 ├── .env
 ├── .env.example
 ├── .gitignore
-├── monke_second_brain.db
+├── securerag.db
 ├── pyproject.toml
 ├── render.yaml
 └── uv.lock
 ```
 
-For this prototype, `monke_second_brain.db` is intentionally tracked so the seeded users, documents and ACL state travel with the demo.
+For this prototype, `securerag.db` is intentionally tracked so the seeded users, documents and ACL state travel with the demo.
 
 Generated search indexes are intentionally not tracked:
 
@@ -843,15 +843,15 @@ uv run python -m app.db.seed
 The seeded demo identities include:
 
 ```text
-ceo@monke.ai
-cto@monke.ai
-cofounder@monke.ai
-finance.head@monke.ai
-hr.head@monke.ai
-engineer@monke.ai
-manager@monke.ai
-marketing@monke.ai
-employee@monke.ai
+ceo@example.com
+cto@example.com
+cofounder@example.com
+finance.head@example.com
+hr.head@example.com
+engineer@example.com
+manager@example.com
+marketing@example.com
+employee@example.com
 ```
 
 ---
@@ -1190,7 +1190,7 @@ Example:
 ```powershell
 curl.exe -X POST "http://127.0.0.1:8000/api/chat" `
   -H "Content-Type: application/json" `
-  -H "X-User-Email: engineer@monke.ai" `
+  -H "X-User-Email: engineer@example.com" `
   -d '{"query":"What is the current status of the SecureRAG prototype?","top_k":8}'
 ```
 
@@ -1221,21 +1221,21 @@ The response contains:
 Admin endpoints use the same prototype identity header:
 
 ```text
-X-User-Email: ceo@monke.ai
+X-User-Email: ceo@example.com
 ```
 
 List documents:
 
 ```powershell
 curl.exe -X GET "http://127.0.0.1:8000/api/documents" `
-  -H "X-User-Email: ceo@monke.ai"
+  -H "X-User-Email: ceo@example.com"
 ```
 
 Upload a file with multipart form-data:
 
 ```powershell
 curl.exe -X POST "http://127.0.0.1:8000/api/documents/upload" `
-  -H "X-User-Email: ceo@monke.ai" `
+  -H "X-User-Email: ceo@example.com" `
   -F "file=@.\data\documents\technology\example.pdf"
 ```
 

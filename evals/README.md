@@ -1,6 +1,6 @@
 # SecureRAG evals
 
-Two evals over the synthetic Monk-E corpus, run from the repository root.
+Two evals over the synthetic demo corpus, run from the repository root.
 
 | Eval | Command | Calls Groq? | What it checks |
 |---|---|---|---|
@@ -41,34 +41,37 @@ End to end:
 - **leaked an expected fact**: a role without access was told the fact. Must be 0.
 - **restricted citations / retrievals**: citations or retrieved chunks from documents the role may not read. Must be 0.
 
-## Latest results (2026-12-06, after the marketing change)
+## Latest results (2026-12-06, after removing the company name)
+
+The company name was removed from every document (16 files re-indexed as version 2) and both evals were run again.
 
 Retrieval eval, 74 pairs (38 should find the answer, 36 should not):
 
 | Method | hit@1 | hit@3 | hit@8 | recall | MRR | leaks | denied hits |
 |---|---|---|---|---|---|---|---|
-| Hybrid (production, 65/35 RRF) | 0.82 | 0.95 | 1.00 | 0.97 | 0.89 | 0 | 0 |
-| Semantic only | 0.74 | 0.95 | 1.00 | 0.92 | 0.85 | 0 | 0 |
+| Hybrid (production, 65/35 RRF) | 0.87 | 0.95 | 1.00 | 0.97 | 0.92 | 0 | 0 |
+| Semantic only | 0.71 | 0.97 | 1.00 | 0.93 | 0.84 | 0 | 0 |
 | BM25 only | 0.82 | 0.87 | 0.95 | 0.92 | 0.85 | 0 | 0 |
 
-- Hybrid, direct questions: hit@1 0.88, MRR 0.94. Paraphrased questions: hit@1 0.50, MRR 0.65 (6 pairs). Rewording is still the weak spot.
+- Hybrid, direct questions: hit@1 0.94, MRR 0.97. Paraphrased questions: hit@1 0.50, MRR 0.65 (6 pairs). Rewording is still the weak spot.
+- Compared with the run before the rename, hybrid hit@1 rose from 0.82 to 0.87 and MRR from 0.89 to 0.92; the company boilerplate at the top of every document was adding noise. Semantic-only hit@1 moved from 0.74 to 0.71.
 - ACL grants matched the expected table for every role. Without the ACL, the answer document would have been retrieved in 36 of 36 denied pairs, so the zero-leak result is meaningful.
 
-End-to-end eval with `openai/gpt-oss-20b`, 76 pairs, 72 reached the model, 110,559 tokens:
+End-to-end eval with `openai/gpt-oss-20b`, 76 pairs, 72 reached the model, 108,179 tokens, 0 errors:
 
 | Measure | Result |
 |---|---|
 | Correct, should answer (38) | 100% (38 of 38) |
 | Correct, direct / paraphrase | 100% (32) / 100% (6) |
-| Cites a document holding the answer | 97% (37 of 38) |
+| Cites a document holding the answer | 100% (38 of 38) |
 | Refused although allowed | 0 |
 | Leaked a fact without access (36) | 0 |
 | Refused cleanly without access | 100% |
 | Refused a question with no answer in the corpus (2) | 100% |
 | Restricted citations or retrievals | 0 |
 
-The earlier run the same day (75 pairs, before the change) scored 97%: the attrition question asked as HR head was refused although allowed. It was answered correctly this time; with one run each, treat that as model variance, not a fix.
+The run before the rename cited a document holding the answer for 37 of 38; with one run each, treat the difference as model variance, not a fix.
 
-The first run of the day scored 85% because the scorer missed facts written with non-breaking hyphens (`2026‑09‑30`); that scorer bug was fixed and the saved answers re-scored offline. The same run found that gpt-oss cites as `【S1】`, which the service did not recognise (answers came back without sources); the service now normalises those markers.
+Earlier the same day, one run scored 97% (the attrition question asked as HR head was refused although allowed), and the first run scored 85% because the scorer missed facts written with non-breaking hyphens (`2026‑09‑30`); that scorer bug was fixed and the saved answers re-scored offline. The same run found that gpt-oss cites as `【S1】`, which the service did not recognise (answers came back without sources); the service now normalises those markers.
 
 These are numbers on a small synthetic corpus, useful for catching regressions and leaks, not as a benchmark.

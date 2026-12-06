@@ -19,7 +19,7 @@ Status: Live. Focus: reliability and observability for enterprise AI workloads. 
 
 Target segment: technology leaders managing production AI systems.
 
-## Build With Monk-E
+## Build With Us
 
 Status: Live. Focus: technical builders and engineering leaders. Primary CTA: watch the reference architecture demo.
 

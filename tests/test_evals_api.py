@@ -15,8 +15,8 @@ from app.db.database import get_db
 from app.db.models import AuditLog, Base, Department, Role, User
 
 
-CEO = {"X-User-Email": "ceo@monke.ai"}
-ENGINEER = {"X-User-Email": "engineer@monke.ai"}
+CEO = {"X-User-Email": "ceo@example.com"}
+ENGINEER = {"X-User-Email": "engineer@example.com"}
 
 
 @pytest.fixture
@@ -35,10 +35,10 @@ def evals_app(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
         engineer = Role(code="ENGINEER", name="Engineer", is_global_access=False)
         db.add_all(
             [
-                User(employee_code="ME-CEO", email="ceo@monke.ai", full_name="CEO User", role=ceo, department=general),
+                User(employee_code="ME-CEO", email="ceo@example.com", full_name="CEO User", role=ceo, department=general),
                 User(
                     employee_code="ME-ENG",
-                    email="engineer@monke.ai",
+                    email="engineer@example.com",
                     full_name="Engineer User",
                     role=engineer,
                     department=technology,

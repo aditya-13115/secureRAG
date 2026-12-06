@@ -90,7 +90,7 @@ def admin_app(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
 
     admin = User(
         employee_code="ME-CEO",
-        email="ceo@monke.ai",
+        email="ceo@example.com",
         full_name="CEO User",
         role=ceo_role,
         department=general,
@@ -98,7 +98,7 @@ def admin_app(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     )
     engineer = User(
         employee_code="ME-ENG",
-        email="engineer@monke.ai",
+        email="engineer@example.com",
         full_name="Engineer User",
         role=engineer_role,
         department=technology,
@@ -152,10 +152,10 @@ def test_admin_upload_policy_audit_and_delete(admin_app):
     client = TestClient(app)
 
     non_admin = {
-        "X-User-Email": "engineer@monke.ai",
+        "X-User-Email": "engineer@example.com",
     }
     admin = {
-        "X-User-Email": "ceo@monke.ai",
+        "X-User-Email": "ceo@example.com",
     }
 
     assert client.get(
@@ -182,7 +182,7 @@ def test_admin_upload_policy_audit_and_delete(admin_app):
     document_id = detail["id"]
 
     assert detail["status"] == "PENDING_POLICY"
-    assert detail["created_by"]["email"] == "ceo@monke.ai"
+    assert detail["created_by"]["email"] == "ceo@example.com"
     assert any(
         log["action"] == "REGISTERED"
         for log in detail["audit_logs"]
@@ -212,7 +212,7 @@ def test_admin_upload_policy_audit_and_delete(admin_app):
 
     detail = approved.json()
     assert detail["status"] == "READY_FOR_INGESTION"
-    assert detail["policy_updated_by"]["email"] == "ceo@monke.ai"
+    assert detail["policy_updated_by"]["email"] == "ceo@example.com"
     assert any(
         log["action"] == "POLICY_UPDATED"
         for log in detail["audit_logs"]
@@ -248,8 +248,8 @@ def test_admin_upload_policy_audit_and_delete(admin_app):
 # Readers, access preview and the per-identity access summary
 # ------------------------------------------------------------------
 
-ADMIN = {"X-User-Email": "ceo@monke.ai"}
-ENGINEER = {"X-User-Email": "engineer@monke.ai"}
+ADMIN = {"X-User-Email": "ceo@example.com"}
+ENGINEER = {"X-User-Email": "engineer@example.com"}
 
 
 def _upload(client: TestClient, category: str, filename: str) -> int:
@@ -296,20 +296,20 @@ def test_access_preview_uses_the_real_access_check(admin_app):
     technology = preview(_policy("DEPARTMENT", departments=[ids["TECH"]]))
     assert technology.status_code == 200, technology.text
     assert _readers(technology.json()) == {
-        "ceo@monke.ai": "GLOBAL",
-        "engineer@monke.ai": "DEPARTMENT",
+        "ceo@example.com": "GLOBAL",
+        "engineer@example.com": "DEPARTMENT",
     }
     assert technology.json()["total_users"] == 2
 
     # Leadership always reads; a department the engineer isn't in doesn't.
     assert _readers(preview(_policy("DEPARTMENT", departments=[ids["HR"]])).json()) == {
-        "ceo@monke.ai": "GLOBAL",
+        "ceo@example.com": "GLOBAL",
     }
-    assert _readers(preview(_policy("USER", users=[ids["engineer@monke.ai"]])).json()) == {
-        "ceo@monke.ai": "GLOBAL",
-        "engineer@monke.ai": "USER",
+    assert _readers(preview(_policy("USER", users=[ids["engineer@example.com"]])).json()) == {
+        "ceo@example.com": "GLOBAL",
+        "engineer@example.com": "USER",
     }
-    assert _readers(preview(_policy("PUBLIC")).json())["engineer@monke.ai"] == "PUBLIC"
+    assert _readers(preview(_policy("PUBLIC")).json())["engineer@example.com"] == "PUBLIC"
 
     assert preview(_policy("DEPARTMENT", departments=[999])).status_code == 400
     assert preview(_policy("DEPARTMENT")).status_code == 422
@@ -333,8 +333,8 @@ def test_detail_and_list_report_who_can_read(admin_app):
         json=_policy("ROLE", roles=[ids["ENGINEER"]]),
     ).json()
     assert _readers(approved) == {
-        "ceo@monke.ai": "GLOBAL",
-        "engineer@monke.ai": "ROLE",
+        "ceo@example.com": "GLOBAL",
+        "engineer@example.com": "ROLE",
     }
     assert approved["reader_count"] == 2
 
@@ -388,4 +388,4 @@ def test_access_summary_lists_only_what_the_identity_can_read(admin_app):
     ceo_ids = {item["id"] for shelf in ceo["departments"] for item in shelf["documents"]}
     assert ceo_ids == {runbook, salaries}
 
-    assert client.get("/api/access/summary", headers={"X-User-Email": "nobody@monke.ai"}).status_code == 401
+    assert client.get("/api/access/summary", headers={"X-User-Email": "nobody@example.com"}).status_code == 401

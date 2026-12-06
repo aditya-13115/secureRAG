@@ -18,7 +18,6 @@ function SignInFrame({ unlocking = false, children }: { unlocking?: boolean; chi
         <div className="sr-signin-brand">
           <BrandMark />
           <span className="sr-brand-name">SecureRAG</span>
-          <span className="sr-brand-org">Monk-E</span>
         </div>
         {children}
       </main>

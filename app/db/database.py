@@ -10,7 +10,7 @@ from app.db.models import Base
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DB_PATH = PROJECT_ROOT / "monke_second_brain.db"
+DB_PATH = PROJECT_ROOT / "securerag.db"
 DATABASE_URL = f"sqlite:///{DB_PATH}"
 
 engine = create_engine(

@@ -145,7 +145,7 @@ data/bm25.sqlite3-shm
 data/bm25.sqlite3-wal
 
 # Do NOT ignore:
-# monke_second_brain.db
+# securerag.db
 # data/documents/
 # data/CORPUS_MANIFEST.json
 

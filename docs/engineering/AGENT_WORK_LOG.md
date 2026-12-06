@@ -8,7 +8,7 @@ Append-only. One entry per task.
   1. Go through the repo and fix edge cases.
   2. Fix the UI/UX so it does not read as generic AI-generated UI; show design options to choose from, varying radius and fonts, with good animation.
   3. (Added mid-task) Add evals for SecureRAG (end-to-end answers) and for retrieval, and run them.
-- **Starting state:** branch `main`, clean working tree at `50f39ec`. Baseline: `uv run python -m pytest -q` → 34 passed (125 s); tracked `monke_second_brain.db` SHA-256 identical before and after the run (`4a41e3e5…`). Frontend `npx tsc -b` → exit 0. No dev servers listening on 5173/8000.
+- **Starting state:** branch `main`, clean working tree at `50f39ec`. Baseline: `uv run python -m pytest -q` → 34 passed (125 s); tracked `securerag.db` SHA-256 identical before and after the run (`4a41e3e5…`). Frontend `npx tsc -b` → exit 0. No dev servers listening on 5173/8000.
 - **Investigation:**
   - Read README, `docs/ADMIN_DOCUMENT_CONTROL.md`, all frontend sources (`App.tsx`, `AdminConsole.tsx`, components, `lib/api.ts`, `types`), backend `main.py`, `api/chat.py`, `api/documents.py`, `auth/*`, `ingestion/manager.py`, `llm/*`, `retrieval/*`.
   - Dumped corpus text via `app.ingestion.loaders` (36 synthetic docs) and read ACL grants from the DB read-only: Finance+HR docs are ROLE-scoped to CEO/CTO/COFOUNDER/FINANCE_HEAD/HR_HEAD; Management/Marketing/Technology docs are DEPARTMENT-scoped; 9 docs are PUBLIC (6 general + 3 marketing).
@@ -79,7 +79,7 @@ Append-only. One entry per task.
 - **Investigation:** Grepped imports for every candidate file: `AccessPanel`, `AdminConsole`, `ChatMessage`, `SourceCard`, `TopBar`, `App.css`, `src/assets/*`, `public/favicon.svg`, `public/icons.svg` unused; `tailwindcss`, `@tailwindcss/vite` and `axios` imported nowhere. `scripts/apply_policies.py` set documents 21, 23, 24 to PUBLIC; `evals/access.py` mirrored it; the README access table already said Marketing + Public. Access is enforced from the database at query time (`allowed_document_ids`). 33 of 75 saved end-to-end answers had retrieved one of those files, so the old run would read as leaks under the new policy; a full re-run was needed.
 - **Changes made:**
   - Deleted the design lab (`frontend/lab.html`, `src/lab/`), the five old components, the Vite template leftovers, and the `tailwindcss`, `@tailwindcss/vite` and `axios` packages (`npm uninstall`; `vite.config.ts` without the Tailwind plugin).
-  - Database: backed up `monke_second_brain.db` and `data/chroma` to the scratchpad, then set documents 21, 23, 24 to Department = Marketing, label Internal, through `PATCH /api/documents/{id}/policy` as the CEO (audit entries written, re-indexed). `scripts/apply_policies.py` now sets all six marketing files (19-24) the same way.
+  - Database: backed up `securerag.db` and `data/chroma` to the scratchpad, then set documents 21, 23, 24 to Department = Marketing, label Internal, through `PATCH /api/documents/{id}/policy` as the CEO (audit entries written, re-indexed). `scripts/apply_policies.py` now sets all six marketing files (19-24) the same way.
   - Evals: `evals/access.py` without the public-marketing exception; `evals/dataset.json` campaign-pillars question also asked as MARKETING (76 pairs); `evals/rag_eval.py` saves `summary` and per-pair `scored` (with `verdict` and `relevant`) in the run file; `evals/README.md` updated with the new results and the tab.
   - Backend: `app/api/evals.py` + `app/schemas/evals.py`: `GET /api/evals/latest` (leadership only) reads the newest scored files in `evals/results/`, skips unreadable or unscored ones, flags a newer unscored run, and marks a run out of date when any audit event is newer. It never starts a run. Registered in `app/main.py`.
   - Frontend: Evals tab (`Header`, `App`, `AdminGate` with screen-specific copy), `hooks/useEvals.ts`, `lib/evals.ts` (verdicts, filters, grouping, leak total), `components/evals/` (EvalsScreen, LeakHero, AnswerTiles, RetrievalPanel, EvalMatrix, EvalPairDrawer, PlainAnswer, Meter, VerdictIcon), Evals styles in `styles/app.css`. The document list now polls only on Documents and Add document.
@@ -125,22 +125,22 @@ Append-only. One entry per task.
   - Browser (agent-browser, 1440×900 and iPhone 14 with CDP touch emulation) — PASS: focus in the field, empty and wrong-password errors with `aria-invalid`, show/hide, sign in, reload keeps the session, Sign out by keyboard, reload stays signed out, clearing the cookie mid-session shows "Your session ended…", lock shackle rotates on success (-28°), phone has no horizontal scroll, 16px input and 44px Sign out under touch, all 9 people + Sign out visible without scrolling, 0 console errors. Dev site (5173 → 8000 with a password) signs in; Evals shows 0 leaks / 76 cells; Documents lists 36.
   - `uv run python -m pytest -q` — PASS, 78 passed.
   - `npx tsc -b`, `npx oxlint src` — PASS. `npm test` — PASS, 27/27. `vite build` (to scratchpad) — PASS.
-  - `git diff --check` — PASS (only Git's LF→CRLF notices). `monke_second_brain.db` untouched by this task.
+  - `git diff --check` — PASS (only Git's LF→CRLF notices). `securerag.db` untouched by this task.
 - **Errors:** ERR-009, ERR-010, ERR-011.
 - **Remaining risks / unverified behavior:** the Render build itself was not run (only simulated on Windows); Linux memory not measured; free-plan disk resets drop uploads and access changes made in the hosted copy; the shared password does not identify people (anyone with it can pick any identity, as the user chose); `uv` at runtime on Render is avoided rather than confirmed.
 - **Outcome:** COMPLETE (deployment itself pending the user's push and Render setup)
 
 ## [2026-12-06 20:15 +05:30] Task: Render CLI accounts per folder, then deploy SecureRAG to the personal Render account
 
-- **User request / acceptance criteria:** (1) "i want to set different redner account cli for my personla proj insie this D:\CODIN PLAYGROUND\ML-AI dir"; (2) "make monke render only limited to D:\CODIN PLAYGROUND\Monk-E dir"; (3) "for this particualr proj give the render cli auth so that you can deploy this". Approval-gate answers: outside Monk-E use the **personal** login; **commit + push to main**; **create the service with the CLI**; **generate the sign-in password and copy the Groq keys from .env**.
+- **User request / acceptance criteria:** (1) "i want to set different redner account cli for my personla proj insie this D:\CODIN PLAYGROUND\ML-AI dir"; (2) "make [work account] render only limited to [the work projects folder]"; (3) "for this particualr proj give the render cli auth so that you can deploy this". Approval-gate answers: outside the work projects folder use the **personal** login; **commit + push to main**; **create the service with the CLI**; **generate the sign-in password and copy the Groq keys from .env**.
 - **Starting state:** `main` at `50f39ec`, all of this session's work uncommitted (122 files). Render CLI v2.37.0 logged in only to the work workspace in `~\.render`.
 - **Investigation:** Render CLI docs: `RENDER_CLI_CONFIG_DIR` moves the login and state folder (checked on v2.37.0 with an empty folder: it asked for a login). The CLI cannot create Blueprints (`blueprints validate` only) but can `services create`. Render docs: services created from a public repository URL are deployed manually (no auto-deploy). The GitHub repository is public. A scan of the 122 files found no passwords, keys or local test passwords.
-- **Changes made (outside the repository):** `~\.config\render\render-account.ps1` (new; dot-sourced from both PowerShell profiles) and `~/.bashrc` (new) wrap `render` so calls inside `D:\CODIN PLAYGROUND\Monk-E` use `~\.render-monke`; the work login moved there from `~\.render` (same checksum); the personal login lives in the default `~\.render` (workspace "My Workspace"). `~/.bash_profile` created with Git for Windows' standard content.
+- **Changes made (outside the repository):** `~\.config\render\render-account.ps1` (new; dot-sourced from both PowerShell profiles) and `~/.bashrc` (new) wrap `render` so calls inside the work projects folder use a separate work login folder; the work login moved there from `~\.render` (same checksum); the personal login lives in the default `~\.render` (workspace "My Workspace"). `~/.bash_profile` created with Git for Windows' standard content.
 - **Changes made (repository / Render):**
   - Commit `f5468e3` "feat: redesigned UI, evals, sign-in and Render deployment" (author Aditya, no AI attribution) pushed to `origin/main`.
   - Render web service `securerag` (`srv-dcan65e7bikc73d32c9g`), free plan, Singapore, https://securerag-jcjv.onrender.com, same build/start commands and health check as `render.yaml`, auto-deploy off. Env: generated `APP_PASSWORD` and `SESSION_SECRET`, `GROQ_API_KEYS` and `GROQ_MODEL` copied from `.env` by a script (values never printed), `REQUIRE_LOGIN`, `NODE_VERSION=24`, `PYTHONUNBUFFERED`.
 - **Checks run:**
-  - `render whoami` from fresh PowerShell 7, Windows PowerShell and Git Bash in Monk-E, Monk-E subfolders (any case), the top-level monke-campaign-dashboard, ML-AI\monk-E\secureRAG, openCODE and home — PASS: work login only inside Monk-E; variable restored after every call. cmd.exe (no wrapper) gets the personal login.
+  - `render whoami` from fresh PowerShell 7, Windows PowerShell and Git Bash in the work projects folder and its subfolders (any case), a similarly named top-level folder, this project's folder, openCODE and home — PASS: work login only inside the work projects folder; variable restored after every call. cmd.exe (no wrapper) gets the personal login.
   - `render blueprints validate ./render.yaml` — PASS (1 service).
   - First deploy `dep-dcan65m7bikc73d32d5g` of `f5468e3` — PASS: live in ~2 min; build log shows Python 3.13.18, Node 24.23.0, "Indexed 36 of 36 documents, 138 chunks", no start-up warnings.
   - HTTPS checks against the live URL — PASS 12/12: health, website (`no-cache` index), session before/after sign-in, API 401 before sign-in, wrong password 401 without cookie, right password 204 with HttpOnly + Secure + SameSite=Lax cookie, 36 documents (CEO), access summary (engineer, 12 searchable), evals, one question answered with a source in 5.9 s, sign-out then 401.
@@ -148,3 +148,46 @@ Append-only. One entry per task.
 - **Errors:** ERR-012.
 - **Remaining risks / unverified behavior:** no auto-deploy (redeploy with `render deploys create srv-dcan65e7bikc73d32c9g` after each push); free-plan disk resets lose uploads and access changes made on the hosted copy; the service sleeps after 15 min idle; `npm ci` on Render reported 2 high-severity advisories in the frontend dependencies (not investigated); memory use on Render not measured beyond the absence of errors; this log entry is written after the push, so it is uncommitted.
 - **Outcome:** COMPLETE
+
+## [2026-12-06 20:25 +05:30] Task: show evals on the hosted copy; put the password in the README
+
+- **User request / acceptance criteria:** "why no evals show evals" (the live Evals tab was empty); then "put pw in the github readme".
+- **Investigation:** live `/api/evals/latest` as the CEO returned no retrieval or end-to-end results; `evals/results/` had been git-ignored this session, so no run was deployed (ERR-013). The repository is public; the documents the eval answers quote are already in it.
+- **Approvals:** the first commit/push attempt was blocked by the permission check; the user then chose "Yes: commit, push, redeploy". The README password was the user's explicit request; I told them the repository is public, so anyone can sign in, use the Groq keys and act as any identity until `APP_PASSWORD` is changed.
+- **Changes made:**
+  - `evals/results/20261206-163816-retrieval.json`, `evals/results/20261206-163922-rag.json` — force-added (newest runs); ignore rule kept for new local runs.
+  - `.gitignore`, `evals/README.md` — how to publish a new run.
+  - `README.md` — "Live demo" section with the URL, the password, how identities work and the free-plan limits.
+  - Commits `577e2ec` (evals) and `f9530b1` (README) pushed to `main`; deploy of `577e2ec` (README isn't served, so no redeploy for `f9530b1`).
+- **Checks run:**
+  - Local: `/api/evals/latest` with only the two committed files — PASS, identical to the full folder.
+  - Deploy `dep-dcana18jo6nc73c04v40` — PASS, live at 20:18.
+  - Live API as the CEO — PASS, retrieval and end-to-end present; engineer 403 (leadership only, by design).
+  - Browser on the live site as the CEO — PASS, Evals tab shows "0 leaks", 76 matrix cells, no console errors.
+- **Errors:** ERR-013 (resolved).
+- **Remaining risks / unverified behavior:** the password is public; the live site shows the committed runs only, so new local eval runs need publishing (see `evals/README.md`); this log entry is uncommitted.
+- **Outcome:** COMPLETE
+
+## [2026-12-06 20:45 +05:30] Task: remove the old company name from the project and website
+
+- **User request / acceptance criteria:** remove the company name "from evrywhre in this proj and website". Approval-gate answers: no company name in the documents ("no need to write the prvt tech pvt limited"), so neutral wording; demo emails `@example.com`; database renamed `securerag.db`; **re-run both evals**; **redact the logs, keep git history**; **commit, push, redeploy** when checks pass.
+- **Investigation:** 37 places in tracked text files (website label and title, API title, database file name, 9 demo emails in code/tests/scripts/README/frontend/database, README, evals dataset and README, corpus manifest), plus 16 documents: 6 ReportLab PDFs (header line, title, 5 sentences), 2 Word bodies and 6 Word page headers (the app's loader skips headers), 2 Excel sheets and a table definition, 1 text and 1 Markdown file. `pytest`'s `monkeypatch` matched the search and was left alone.
+- **Plan:** one checked script (each phrase must be found or nothing is written); PDFs edited inside their content stream so positions and reading order stay (an overlay would move the text to the end of the page and break citations); Word/Excel edited inside their XML parts; documents re-registered through the app's own `sync_document_directory()` (version 2, policy kept, audit written) and re-indexed with `python -m app.retrieval.indexer`.
+- **Changes made:**
+  - Website: `sr-brand-org` label removed from `Header.tsx`, `SignInScreen.tsx` and `app.css`; `<title>` is "SecureRAG". API title "SecureRAG".
+  - `monke_second_brain.db` → `securerag.db` (`git mv`, `app/db/database.py`, README, `file_structure.txt`, `.gitignore` comment); 9 `users.email` rows → `@example.com`; same emails in `seed.py`, `users.py` docstring, scripts, frontend demo users, tests and README.
+  - Documents: header line and company name removed; neutral wording ("Company Overview", "The company operates…", "Position us as…", "We build…", "We favour…", "The platform is…", "company vendors", "Brand Guidelines", "FY2026 Budget Snapshot", "Build With Us", "pilot of SecureRAG"). `data/CORPUS_MANIFEST.json` `company` field removed.
+  - Evals: dataset question "How much cash did the company hold…"; README "Latest results" rewritten with the new runs; old published runs untracked (`git rm --cached`, files kept locally), new runs `20261206-203203-retrieval.json` and `20261206-203210-rag.json` published with `git add -f`.
+  - Logs: earlier entries in both engineering logs redacted at the user's request (work-account folder, the user's quoted message, paths, old database name). Git history keeps the old wording.
+  - Backups of the database, documents, manifest, Chroma and BM25 in the scratchpad before any change.
+- **Checks run:**
+  - Rename script — PASS: every phrase found once (or as expected), 28 text files, 6 PDFs, 8 Word/Excel files written.
+  - Text of every document before vs after through the app's loaders — PASS: 11 changed exactly as intended, 25 unchanged, none mentions the name. Company overview PDF rendered before/after: identical layout, title re-centred.
+  - Database — PASS: 0 rows mention the name; sync `[UPDATED]` 16, `[UNCHANGED]` 20, no new or deleted; indexer 16 indexed, 0 failed; 36 INDEXED, 138 chunks.
+  - Search of every tracked and new file (lockfiles included) — PASS: only the old eval results, which are no longer published.
+  - `uv run python -m pytest -q` — PASS, 78 passed. `npx tsc -b`, `npx oxlint src` — PASS. `npm test` — PASS, 27/27. `vite build` — PASS, title "SecureRAG", no mention in built assets.
+  - `python -m evals.retrieval_eval` — hybrid hit@1 0.87 (was 0.82), MRR 0.92 (was 0.89), 0 leaks, 36/36 with the ACL removed. `python -m evals.rag_eval` (gpt-oss-20b, 76 pairs, 108,179 tokens, 0 errors) — 100% correct, 100% cite a document holding the answer (was 97%), 0 leaks, 100% clean refusals.
+  - Browser (agent-browser, 1440×900) on the local dev site — PASS: tab title and brand "SecureRAG", no mention on Ask, Documents (36 rows) or Evals ("0 leaks", 76 cells, not stale), no console errors.
+- **Errors:** None encountered.
+- **Remaining risks / unverified behavior:** old commits on GitHub still contain the name (history kept by choice); browsers that remembered an old demo identity simply fall back to the default user; the local backend now uses the password `securerag-local`.
+- **Outcome:** COMPLETE locally; commit, push, redeploy and live check follow.

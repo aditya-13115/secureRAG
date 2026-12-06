@@ -8,7 +8,7 @@ Effective Date: 2026-09-10
 
 SECOND BRAIN PILOT
 ------------------
-A controlled internal pilot of the Monk-E Second Brain is underway. The pilot focuses on secure
+A controlled internal pilot of SecureRAG is underway. The pilot focuses on secure
 retrieval across public, technology, finance, HR, management, and campaign content.
 
 QUARTERLY TOWN HALL

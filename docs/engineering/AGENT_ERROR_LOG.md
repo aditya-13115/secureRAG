@@ -115,7 +115,7 @@ Append-only. IDs increment across entries.
 ## [2026-12-06] ERR-011: Identity menu cut off "Sign out" behind a scroll; phone sign-in lost its wordmark
 
 - **Context:** `frontend/src/styles/app.css`, screenshots of the identity menu with the new Sign out footer and the sign-in page at iPhone 14 size.
-- **Expected:** all people and Sign out visible at once where the screen allows; the sign-in page shows "SecureRAG Monk-E" on phones.
+- **Expected:** all people and Sign out visible at once where the screen allows; the sign-in page shows the SecureRAG wordmark on phones.
 - **Observed:** the menu's fixed `max-height: 380px` made 9 people + footer scroll; the header's narrow-screen rule hid the wordmark on the sign-in page too.
 - **Classification:** INTRODUCED
 - **Root cause:** the old max height predates the footer; the shared `.sr-brand-name` hide rule also matched inside `.sr-signin-brand`.
@@ -142,5 +142,5 @@ Append-only. IDs increment across entries.
 - **Classification:** INTRODUCED
 - **Root cause:** this session added `evals/results/` to `.gitignore`, so no saved run was in commit `f5468e3`; the endpoint only reads files from that folder and never runs an eval.
 - **Resolution:** commit the newest retrieval run (`20261206-163816-retrieval.json`) and end-to-end run (`20261206-163922-rag.json`) with `git add -f`; the ignore rule stays for new local runs. `.gitignore` comment and `evals/README.md` now say how to publish a new run. Commit, push and redeploy are waiting for the user's approval (the first attempt was blocked by the permission check).
-- **Verification:** locally, `/api/evals/latest` with only those two files returns a response identical to the full results folder (retrieval and end-to-end present, `unscored_run: false`). Live check pending the redeploy.
-- **Status:** OPEN
+- **Verification:** locally, `/api/evals/latest` with only those two files returns a response identical to the full results folder (retrieval and end-to-end present, `unscored_run: false`). Commit, push and redeploy approved by the user; commit `577e2ec`, deploy `dep-dcana18jo6nc73c04v40` live. Live: CEO gets retrieval and end-to-end results (engineer still 403, by design); browser shows "0 leaks" and 76 matrix cells.
+- **Status:** RESOLVED

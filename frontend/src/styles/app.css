@@ -92,12 +92,6 @@
     letter-spacing: var(--display-tracking);
   }
 
-  .sr-brand-org {
-    font-size: var(--fs-xs);
-    color: var(--ink-3);
-    font-weight: 500;
-  }
-
   .sr-nav {
     display: flex;
     gap: 2px;
@@ -2316,8 +2310,7 @@
   }
 
   /* The header hides the wordmark on narrow screens; this page keeps it. */
-  .sr-signin-brand .sr-brand-name,
-  .sr-signin-brand .sr-brand-org {
+  .sr-signin-brand .sr-brand-name {
     display: inline;
   }
 
@@ -2493,7 +2486,6 @@
     }
 
     .sr-brand-name,
-    .sr-brand-org,
     .sr-identity-text {
       display: none;
     }

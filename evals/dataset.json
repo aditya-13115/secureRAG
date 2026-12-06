@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Labelled questions over the synthetic Monk-E corpus. `relevant` lists the documents (paths under data/documents) that contain the answer. `facts` lists the facts a correct answer must state: each inner list holds accepted spellings of one fact, matched after normalisation (lower case, digit-group commas removed, ₹ read as INR). `roles` are the demo roles that ask the question; whether a role should get the answer comes from evals/access.py, not from the application's ACL code.",
+  "description": "Labelled questions over the synthetic demo corpus. `relevant` lists the documents (paths under data/documents) that contain the answer. `facts` lists the facts a correct answer must state: each inner list holds accepted spellings of one fact, matched after normalisation (lower case, digit-group commas removed, ₹ read as INR). `roles` are the demo roles that ask the question; whether a role should get the answer comes from evals/access.py, not from the application's ACL code.",
   "cases": [
     {
       "id": "fin-q2-revenue",
@@ -11,7 +11,7 @@
     },
     {
       "id": "fin-cash-june",
-      "question": "How much cash did Monk-E hold at the end of June 2026?",
+      "question": "How much cash did the company hold at the end of June 2026?",
       "relevant": ["finance/Q2_financial_review.pdf", "finance/board_finance_update_june_2026.txt", "finance/rolling_cashflow_forecast.csv"],
       "facts": [["146.5", "146500000"]],
       "roles": ["HR_HEAD", "MARKETING"]

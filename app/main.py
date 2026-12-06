@@ -27,7 +27,7 @@ FRONTEND_DIST = Path(__file__).resolve().parents[1] / "frontend" / "dist"
 
 
 app = FastAPI(
-    title="Monk-E Second Brain",
+    title="SecureRAG",
     version="0.1.0",
 )
 

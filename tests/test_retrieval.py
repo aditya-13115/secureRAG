@@ -156,7 +156,7 @@ def test_engineer_has_expected_access(
 ):
     user = get_user(
         db,
-        "engineer@monke.ai",
+        "engineer@example.com",
     )
 
     allowed_ids = (
@@ -176,7 +176,7 @@ def test_employee_has_public_access_only(
 ):
     user = get_user(
         db,
-        "employee@monke.ai",
+        "employee@example.com",
     )
 
     allowed_ids = (
@@ -207,7 +207,7 @@ def test_finance_head_access(
 ):
     user = get_user(
         db,
-        "finance.head@monke.ai",
+        "finance.head@example.com",
     )
 
     allowed_ids = (
@@ -227,7 +227,7 @@ def test_ceo_can_access_all_indexed_documents(
 ):
     user = get_user(
         db,
-        "ceo@monke.ai",
+        "ceo@example.com",
     )
 
     allowed_ids = (
@@ -263,7 +263,7 @@ def test_hybrid_retrieval_returns_results(
 
     user = get_user(
         db,
-        "engineer@monke.ai",
+        "engineer@example.com",
     )
 
     results = retriever.search(
@@ -286,7 +286,7 @@ def test_hybrid_results_are_ranked(
 ):
     user = get_user(
         db,
-        "engineer@monke.ai",
+        "engineer@example.com",
     )
 
     results = retriever.search(
@@ -313,7 +313,7 @@ def test_hybrid_results_have_source_metadata(
 ):
     user = get_user(
         db,
-        "engineer@monke.ai",
+        "engineer@example.com",
     )
 
     results = retriever.search(
@@ -341,15 +341,15 @@ def test_hybrid_results_have_source_metadata(
     "email,query",
     [
         (
-            "engineer@monke.ai",
+            "engineer@example.com",
             "finance revenue budget forecast",
         ),
         (
-            "employee@monke.ai",
+            "employee@example.com",
             "finance compensation budget",
         ),
         (
-            "marketing@monke.ai",
+            "marketing@example.com",
             "employee salary compensation benefits",
         ),
     ],
@@ -399,7 +399,7 @@ def test_engineer_cannot_access_finance_document(
 ):
     user = get_user(
         db,
-        "engineer@monke.ai",
+        "engineer@example.com",
     )
 
     finance_document = db.execute(
@@ -426,7 +426,7 @@ def test_employee_can_only_access_public_documents(
 ):
     user = get_user(
         db,
-        "employee@monke.ai",
+        "employee@example.com",
     )
 
     documents = db.execute(
@@ -463,13 +463,13 @@ def test_employee_can_retrieve_public_content(
 ):
     user = get_user(
         db,
-        "employee@monke.ai",
+        "employee@example.com",
     )
 
     results = retriever.search(
         db=db,
         user=user,
-        query="company overview Monk-E",
+        query="company overview",
         top_k=10,
     )
 
@@ -499,7 +499,7 @@ def test_ceo_can_retrieve_finance_content(
 ):
     user = get_user(
         db,
-        "ceo@monke.ai",
+        "ceo@example.com",
     )
 
     results = retriever.search(

@@ -1,7 +1,7 @@
 {
   "meta": {
     "kind": "retrieval",
-    "created_at": "2026-12-06T11:08:16+00:00",
+    "created_at": "2026-12-06T15:02:03+00:00",
     "top_k": 8,
     "candidate_k": 30,
     "cases": 35,
@@ -13,22 +13,22 @@
     "denied_pairs": 36,
     "methods": {
       "hybrid": {
-        "hit@1": 0.8157894736842105,
+        "hit@1": 0.868421052631579,
         "hit@3": 0.9473684210526315,
         "hit@5": 0.9736842105263158,
         "hit@8": 1.0,
         "recall": 0.9692982456140351,
-        "mrr": 0.8925438596491229,
+        "mrr": 0.918233082706767,
         "leaked_chunks_total": 0,
         "denied_pairs_with_relevant_chunks": 0
       },
       "semantic": {
-        "hit@1": 0.7368421052631579,
-        "hit@3": 0.9473684210526315,
+        "hit@1": 0.7105263157894737,
+        "hit@3": 0.9736842105263158,
         "hit@5": 0.9736842105263158,
         "hit@8": 1.0,
-        "recall": 0.9210526315789473,
-        "mrr": 0.8486842105263158,
+        "recall": 0.9298245614035088,
+        "mrr": 0.8414786967418546,
         "leaked_chunks_total": 0,
         "denied_pairs_with_relevant_chunks": 0
       },
@@ -46,15 +46,15 @@
     "hybrid_by_style": {
       "direct": {
         "pairs": 32,
-        "hit@1": 0.875,
+        "hit@1": 0.9375,
         "hit@8": 1.0,
-        "mrr": 0.9375
+        "mrr": 0.96875
       },
       "paraphrase": {
         "pairs": 6,
         "hit@1": 0.5,
         "hit@8": 1.0,
-        "mrr": 0.6527777777777778
+        "mrr": 0.6488095238095238
       }
     },
     "control_without_acl": {
@@ -68,7 +68,7 @@
       "style": "direct",
       "role": "FINANCE_HEAD",
       "authorized": true,
-      "latency_ms_all_methods": 85.1,
+      "latency_ms_all_methods": 120.3,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -140,7 +140,7 @@
       "style": "direct",
       "role": "CEO",
       "authorized": true,
-      "latency_ms_all_methods": 31.2,
+      "latency_ms_all_methods": 50.1,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -150,8 +150,8 @@
             "hr/headcount_and_attrition_report_q2.txt",
             "hr/headcount_and_attrition_report_q2.txt",
             "finance/FY2026_budget_and_variance.xlsx",
-            "finance/FY2026_budget_and_variance.xlsx",
-            "finance/board_finance_update_june_2026.txt"
+            "finance/board_finance_update_june_2026.txt",
+            "finance/FY2026_budget_and_variance.xlsx"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 4,
@@ -172,7 +172,7 @@
             "finance/board_finance_update_june_2026.txt",
             "management/q3_priorities.txt",
             "hr/headcount_and_attrition_report_q2.txt",
-            "marketing/q3_campaign_brief.pdf"
+            "finance/board_finance_update_june_2026.txt"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 2,
@@ -212,7 +212,7 @@
       "style": "direct",
       "role": "ENGINEER",
       "authorized": false,
-      "latency_ms_all_methods": 28.8,
+      "latency_ms_all_methods": 49.1,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -258,7 +258,7 @@
       "style": "direct",
       "role": "EMPLOYEE",
       "authorized": false,
-      "latency_ms_all_methods": 28.7,
+      "latency_ms_all_methods": 70.1,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -303,21 +303,21 @@
       "style": "direct",
       "role": "HR_HEAD",
       "authorized": true,
-      "latency_ms_all_methods": 34.8,
+      "latency_ms_all_methods": 59.1,
       "methods": {
         "hybrid": {
           "ranked_documents": [
             "finance/board_finance_update_june_2026.txt",
             "finance/Q2_financial_review.pdf",
             "finance/Q2_financial_review.pdf",
-            "finance/vendor_payment_policy.docx",
+            "finance/board_finance_update_june_2026.txt",
             "public/current_company_announcements.txt",
-            "public/company_overview.pdf",
-            "hr/employee_handbook.pdf",
-            "finance/FY2026_budget_and_variance.xlsx"
+            "finance/board_finance_update_june_2026.txt",
+            "finance/month_end_close_checklist.md",
+            "hr/headcount_and_attrition_report_q2.txt"
           ],
           "leaked_chunks": 0,
-          "relevant_chunks": 3,
+          "relevant_chunks": 5,
           "first_relevant_rank": 1,
           "reciprocal_rank": 1.0,
           "recall": 0.6666666666666666,
@@ -328,17 +328,17 @@
         },
         "semantic": {
           "ranked_documents": [
+            "finance/board_finance_update_june_2026.txt",
+            "finance/Q2_financial_review.pdf",
+            "finance/board_finance_update_june_2026.txt",
             "finance/Q2_financial_review.pdf",
             "finance/board_finance_update_june_2026.txt",
             "finance/board_finance_update_june_2026.txt",
-            "finance/Q2_financial_review.pdf",
-            "finance/vendor_payment_policy.docx",
-            "public/current_company_announcements.txt",
             "finance/board_finance_update_june_2026.txt",
-            "finance/FY2026_budget_and_variance.xlsx"
+            "public/current_company_announcements.txt"
           ],
           "leaked_chunks": 0,
-          "relevant_chunks": 5,
+          "relevant_chunks": 7,
           "first_relevant_rank": 1,
           "reciprocal_rank": 1.0,
           "recall": 0.6666666666666666,
@@ -351,12 +351,12 @@
           "ranked_documents": [
             "finance/board_finance_update_june_2026.txt",
             "finance/rolling_cashflow_forecast.csv",
-            "finance/Q2_financial_review.pdf",
-            "finance/Q2_financial_review.pdf",
             "finance/board_finance_update_june_2026.txt",
-            "public/company_overview.pdf",
-            "finance/vendor_payment_policy.docx",
-            "public/holiday_calendar_2026.xlsx"
+            "finance/Q2_financial_review.pdf",
+            "finance/Q2_financial_review.pdf",
+            "public/holiday_calendar_2026.xlsx",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 5,
@@ -375,18 +375,18 @@
       "style": "direct",
       "role": "MARKETING",
       "authorized": false,
-      "latency_ms_all_methods": 28.5,
+      "latency_ms_all_methods": 56.0,
       "methods": {
         "hybrid": {
           "ranked_documents": [
-            "public/company_overview.pdf",
             "public/current_company_announcements.txt",
-            "marketing/brand_guidelines.docx",
-            "marketing/q3_campaign_brief.pdf",
-            "marketing/campaign_performance_august_2026.xlsx",
-            "marketing/q3_campaign_brief.pdf",
             "public/current_company_announcements.txt",
-            "public/current_company_announcements.txt"
+            "marketing/customer_acquisition_report_august.txt",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/holiday_calendar_2026.xlsx",
+            "marketing/current_campaigns.md",
+            "marketing/customer_acquisition_report_august.txt"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 0
@@ -394,40 +394,40 @@
         "semantic": {
           "ranked_documents": [
             "public/current_company_announcements.txt",
-            "public/company_overview.pdf",
-            "marketing/q3_campaign_brief.pdf",
-            "marketing/brand_guidelines.docx",
+            "public/current_company_announcements.txt",
             "marketing/customer_acquisition_report_august.txt",
-            "marketing/campaign_performance_august_2026.xlsx",
             "marketing/customer_acquisition_report_august.txt",
-            "public/current_company_announcements.txt"
+            "public/current_company_announcements.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "public/current_company_announcements.txt",
+            "public/holiday_calendar_2026.xlsx"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 0
         },
         "bm25": {
           "ranked_documents": [
-            "marketing/brand_guidelines.docx",
-            "public/company_overview.pdf",
-            "marketing/q3_campaign_brief.pdf",
             "public/holiday_calendar_2026.xlsx",
+            "public/current_company_announcements.txt",
+            "marketing/q3_campaign_brief.pdf",
             "public/current_company_announcements.txt",
             "marketing/customer_acquisition_report_august.txt",
             "marketing/social_media_calendar_september_2026.csv",
-            "public/current_company_announcements.txt"
+            "marketing/current_campaigns.md",
+            "public/company_overview.pdf"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 0
         }
       },
-      "control_without_acl_relevant_chunks": 3
+      "control_without_acl_relevant_chunks": 5
     },
     {
       "case": "fin-cloud-ceiling",
       "style": "direct",
       "role": "FINANCE_HEAD",
       "authorized": true,
-      "latency_ms_all_methods": 29.1,
+      "latency_ms_all_methods": 61.6,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -479,8 +479,8 @@
             "finance/Q2_financial_review.pdf",
             "finance/Q2_financial_review.pdf",
             "finance/board_finance_update_june_2026.txt",
-            "finance/board_finance_update_june_2026.txt",
-            "finance/month_end_close_checklist.md"
+            "finance/month_end_close_checklist.md",
+            "finance/board_finance_update_june_2026.txt"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 3,
@@ -499,7 +499,7 @@
       "style": "direct",
       "role": "ENGINEER",
       "authorized": false,
-      "latency_ms_all_methods": 28.3,
+      "latency_ms_all_methods": 62.3,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -542,7 +542,7 @@
       "style": "direct",
       "role": "FINANCE_HEAD",
       "authorized": true,
-      "latency_ms_all_methods": 31.1,
+      "latency_ms_all_methods": 75.9,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -573,8 +573,8 @@
             "finance/vendor_payment_policy.docx",
             "finance/vendor_payment_policy.docx",
             "finance/board_finance_update_june_2026.txt",
-            "finance/board_finance_update_june_2026.txt",
-            "finance/Q2_financial_review.pdf"
+            "finance/Q2_financial_review.pdf",
+            "finance/board_finance_update_june_2026.txt"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 5,
@@ -614,7 +614,7 @@
       "style": "direct",
       "role": "MANAGER",
       "authorized": false,
-      "latency_ms_all_methods": 34.5,
+      "latency_ms_all_methods": 64.7,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -624,7 +624,7 @@
             "management/management_principles.md",
             "management/company_okrs_q3_2026.xlsx",
             "public/employee_faq.md",
-            "public/company_overview.pdf",
+            "management/q3_priorities.txt",
             "management/q3_priorities.txt"
           ],
           "leaked_chunks": 0,
@@ -638,7 +638,7 @@
             "management/management_principles.md",
             "management/company_okrs_q3_2026.xlsx",
             "public/employee_faq.md",
-            "public/company_overview.pdf",
+            "management/q3_priorities.txt",
             "management/q3_priorities.txt"
           ],
           "leaked_chunks": 0,
@@ -657,7 +657,7 @@
       "style": "direct",
       "role": "FINANCE_HEAD",
       "authorized": true,
-      "latency_ms_all_methods": 28.4,
+      "latency_ms_all_methods": 58.3,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -685,8 +685,8 @@
             "finance/month_end_close_checklist.md",
             "finance/month_end_close_checklist.md",
             "finance/month_end_close_checklist.md",
-            "finance/month_end_close_checklist.md",
             "finance/FY2026_budget_and_variance.xlsx",
+            "finance/month_end_close_checklist.md",
             "finance/FY2026_budget_and_variance.xlsx",
             "finance/month_end_close_checklist.md",
             "finance/month_end_close_checklist.md"
@@ -707,8 +707,8 @@
             "finance/month_end_close_checklist.md",
             "finance/board_finance_update_june_2026.txt",
             "finance/vendor_payment_policy.docx",
-            "finance/Q2_financial_review.pdf",
             "hr/headcount_and_attrition_report_q2.txt",
+            "finance/Q2_financial_review.pdf",
             "finance/month_end_close_checklist.md",
             "finance/month_end_close_checklist.md"
           ],
@@ -729,7 +729,7 @@
       "style": "direct",
       "role": "EMPLOYEE",
       "authorized": false,
-      "latency_ms_all_methods": 27.7,
+      "latency_ms_all_methods": 50.9,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -752,9 +752,9 @@
             "public/current_company_announcements.txt",
             "public/current_company_announcements.txt",
             "public/employee_faq.md",
-            "public/company_overview.pdf",
             "public/office_locations.csv",
-            "public/employee_quick_start.docx"
+            "public/employee_quick_start.docx",
+            "public/company_overview.pdf"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 0
@@ -774,7 +774,7 @@
       "style": "direct",
       "role": "COFOUNDER",
       "authorized": true,
-      "latency_ms_all_methods": 26.8,
+      "latency_ms_all_methods": 54.7,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -801,8 +801,8 @@
           "ranked_documents": [
             "finance/Q2_financial_review.pdf",
             "finance/board_finance_update_june_2026.txt",
-            "finance/vendor_payment_policy.docx",
             "finance/FY2026_budget_and_variance.xlsx",
+            "finance/vendor_payment_policy.docx",
             "finance/board_finance_update_june_2026.txt",
             "finance/Q2_financial_review.pdf",
             "marketing/customer_acquisition_report_august.txt",
@@ -810,11 +810,11 @@
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 1,
-          "first_relevant_rank": 4,
-          "reciprocal_rank": 0.25,
+          "first_relevant_rank": 3,
+          "reciprocal_rank": 0.3333333333333333,
           "recall": 1.0,
           "hit@1": false,
-          "hit@3": false,
+          "hit@3": true,
           "hit@5": true,
           "hit@8": true
         },
@@ -840,7 +840,7 @@
       "style": "direct",
       "role": "MARKETING",
       "authorized": false,
-      "latency_ms_all_methods": 28.1,
+      "latency_ms_all_methods": 61.2,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -865,7 +865,7 @@
             "marketing/customer_acquisition_report_august.txt",
             "public/holiday_calendar_2026.xlsx",
             "public/current_company_announcements.txt",
-            "marketing/customer_acquisition_report_august.txt"
+            "marketing/q3_campaign_brief.pdf"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 0
@@ -886,7 +886,7 @@
       "style": "direct",
       "role": "HR_HEAD",
       "authorized": true,
-      "latency_ms_all_methods": 40.9,
+      "latency_ms_all_methods": 60.3,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -894,9 +894,9 @@
             "hr/compensation_framework_and_bands.xlsx",
             "hr/headcount_and_attrition_report_q2.txt",
             "finance/Q2_financial_review.pdf",
+            "hr/performance_review_cycle.docx",
             "hr/employee_handbook.pdf",
             "finance/Q2_financial_review.pdf",
-            "hr/performance_review_cycle.docx",
             "hr/employee_handbook.pdf"
           ],
           "leaked_chunks": 0,
@@ -915,10 +915,10 @@
             "hr/headcount_and_attrition_report_q2.txt",
             "hr/headcount_and_attrition_report_q2.txt",
             "hr/compensation_framework_and_bands.xlsx",
-            "public/company_overview.pdf",
             "hr/headcount_and_attrition_report_q2.txt",
             "hr/headcount_and_attrition_report_q2.txt",
-            "finance/Q2_financial_review.pdf"
+            "finance/Q2_financial_review.pdf",
+            "hr/headcount_and_attrition_report_q2.txt"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 2,
@@ -958,17 +958,17 @@
       "style": "direct",
       "role": "ENGINEER",
       "authorized": false,
-      "latency_ms_all_methods": 29.4,
+      "latency_ms_all_methods": 50.5,
       "methods": {
         "hybrid": {
           "ranked_documents": [
             "technology/incident_response_runbook.docx",
             "technology/coding_standards.md",
             "technology/technology_roadmap_h2_2026.csv",
-            "public/company_overview.pdf",
             "technology/engineering_architecture.pdf",
             "technology/coding_standards.md",
             "technology/coding_standards.md",
+            "public/company_overview.pdf",
             "public/employee_faq.md"
           ],
           "leaked_chunks": 0,
@@ -978,10 +978,10 @@
           "ranked_documents": [
             "technology/coding_standards.md",
             "technology/technology_roadmap_h2_2026.csv",
-            "public/company_overview.pdf",
             "technology/engineering_architecture.pdf",
             "technology/coding_standards.md",
             "technology/coding_standards.md",
+            "public/company_overview.pdf",
             "public/employee_faq.md",
             "technology/infrastructure_inventory.txt"
           ],
@@ -1003,7 +1003,7 @@
       "style": "direct",
       "role": "EMPLOYEE",
       "authorized": false,
-      "latency_ms_all_methods": 27.9,
+      "latency_ms_all_methods": 55.6,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -1046,7 +1046,7 @@
       "style": "direct",
       "role": "FINANCE_HEAD",
       "authorized": true,
-      "latency_ms_all_methods": 27.3,
+      "latency_ms_all_methods": 54.7,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -1056,8 +1056,8 @@
             "public/employee_faq.md",
             "public/employee_faq.md",
             "hr/headcount_and_attrition_report_q2.txt",
-            "public/company_overview.pdf",
-            "public/current_company_announcements.txt"
+            "public/current_company_announcements.txt",
+            "finance/board_finance_update_june_2026.txt"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 1,
@@ -1077,8 +1077,8 @@
             "public/employee_faq.md",
             "public/employee_faq.md",
             "hr/headcount_and_attrition_report_q2.txt",
-            "public/company_overview.pdf",
-            "public/current_company_announcements.txt"
+            "public/current_company_announcements.txt",
+            "finance/board_finance_update_june_2026.txt"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 1,
@@ -1111,7 +1111,7 @@
       "style": "direct",
       "role": "ENGINEER",
       "authorized": false,
-      "latency_ms_all_methods": 29.0,
+      "latency_ms_all_methods": 58.7,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -1121,8 +1121,8 @@
             "technology/coding_standards.md",
             "public/employee_faq.md",
             "technology/engineering_architecture.pdf",
-            "public/company_overview.pdf",
-            "public/current_company_announcements.txt"
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 0
@@ -1135,8 +1135,8 @@
             "public/employee_faq.md",
             "public/employee_faq.md",
             "technology/engineering_architecture.pdf",
-            "public/company_overview.pdf",
-            "public/current_company_announcements.txt"
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 0
@@ -1157,7 +1157,7 @@
       "style": "direct",
       "role": "MANAGER",
       "authorized": false,
-      "latency_ms_all_methods": 28.9,
+      "latency_ms_all_methods": 77.1,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -1203,7 +1203,7 @@
       "style": "direct",
       "role": "HR_HEAD",
       "authorized": true,
-      "latency_ms_all_methods": 42.1,
+      "latency_ms_all_methods": 61.2,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -1214,7 +1214,7 @@
             "finance/Q2_financial_review.pdf",
             "finance/FY2026_budget_and_variance.xlsx",
             "finance/FY2026_budget_and_variance.xlsx",
-            "hr/compensation_framework_and_bands.xlsx"
+            "hr/employee_handbook.pdf"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 1,
@@ -1231,8 +1231,8 @@
             "public/current_company_announcements.txt",
             "hr/benefits_overview_2026.csv",
             "finance/board_finance_update_june_2026.txt",
-            "hr/leave_and_attendance_policy.md",
             "finance/Q2_financial_review.pdf",
+            "hr/leave_and_attendance_policy.md",
             "finance/vendor_payment_policy.docx",
             "hr/headcount_and_attrition_report_q2.txt",
             "hr/headcount_and_attrition_report_q2.txt"
@@ -1275,7 +1275,7 @@
       "style": "direct",
       "role": "ENGINEER",
       "authorized": false,
-      "latency_ms_all_methods": 29.0,
+      "latency_ms_all_methods": 68.9,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -1321,7 +1321,7 @@
       "style": "direct",
       "role": "HR_HEAD",
       "authorized": true,
-      "latency_ms_all_methods": 29.9,
+      "latency_ms_all_methods": 64.6,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -1351,9 +1351,9 @@
             "hr/headcount_and_attrition_report_q2.txt",
             "hr/headcount_and_attrition_report_q2.txt",
             "finance/Q2_financial_review.pdf",
-            "finance/Q2_financial_review.pdf",
             "hr/headcount_and_attrition_report_q2.txt",
-            "hr/headcount_and_attrition_report_q2.txt"
+            "hr/headcount_and_attrition_report_q2.txt",
+            "finance/Q2_financial_review.pdf"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 6,
@@ -1370,8 +1370,8 @@
             "hr/headcount_and_attrition_report_q2.txt",
             "hr/headcount_and_attrition_report_q2.txt",
             "finance/Q2_financial_review.pdf",
-            "finance/Q2_financial_review.pdf",
             "hr/headcount_and_attrition_report_q2.txt",
+            "finance/Q2_financial_review.pdf",
             "finance/FY2026_budget_and_variance.xlsx",
             "finance/vendor_payment_policy.docx",
             "finance/FY2026_budget_and_variance.xlsx"
@@ -1393,7 +1393,7 @@
       "style": "direct",
       "role": "MANAGER",
       "authorized": false,
-      "latency_ms_all_methods": 28.4,
+      "latency_ms_all_methods": 59.2,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -1436,7 +1436,7 @@
       "style": "direct",
       "role": "FINANCE_HEAD",
       "authorized": true,
-      "latency_ms_all_methods": 29.0,
+      "latency_ms_all_methods": 62.9,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -1466,8 +1466,8 @@
             "hr/headcount_and_attrition_report_q2.txt",
             "hr/headcount_and_attrition_report_q2.txt",
             "hr/headcount_and_attrition_report_q2.txt",
-            "finance/Q2_financial_review.pdf",
             "hr/headcount_and_attrition_report_q2.txt",
+            "finance/Q2_financial_review.pdf",
             "finance/Q2_financial_review.pdf"
           ],
           "leaked_chunks": 0,
@@ -1507,7 +1507,7 @@
       "style": "direct",
       "role": "EMPLOYEE",
       "authorized": false,
-      "latency_ms_all_methods": 30.7,
+      "latency_ms_all_methods": 67.1,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -1550,13 +1550,13 @@
       "style": "direct",
       "role": "HR_HEAD",
       "authorized": true,
-      "latency_ms_all_methods": 42.6,
+      "latency_ms_all_methods": 62.2,
       "methods": {
         "hybrid": {
           "ranked_documents": [
             "hr/leave_and_attendance_policy.md",
-            "public/employee_faq.md",
             "hr/employee_handbook.pdf",
+            "public/employee_faq.md",
             "public/holiday_calendar_2026.xlsx",
             "hr/benefits_overview_2026.csv",
             "hr/headcount_and_attrition_report_q2.txt",
@@ -1576,8 +1576,8 @@
         "semantic": {
           "ranked_documents": [
             "hr/leave_and_attendance_policy.md",
-            "public/employee_faq.md",
             "hr/employee_handbook.pdf",
+            "public/employee_faq.md",
             "hr/leave_and_attendance_policy.md",
             "hr/leave_and_attendance_policy.md",
             "hr/leave_and_attendance_policy.md",
@@ -1622,7 +1622,7 @@
       "style": "direct",
       "role": "EMPLOYEE",
       "authorized": false,
-      "latency_ms_all_methods": 28.6,
+      "latency_ms_all_methods": 53.2,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -1668,7 +1668,7 @@
       "style": "direct",
       "role": "HR_HEAD",
       "authorized": true,
-      "latency_ms_all_methods": 32.8,
+      "latency_ms_all_methods": 64.8,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -1678,8 +1678,8 @@
             "hr/performance_review_cycle.docx",
             "hr/performance_review_cycle.docx",
             "hr/headcount_and_attrition_report_q2.txt",
-            "finance/Q2_financial_review.pdf",
-            "public/current_company_announcements.txt"
+            "public/current_company_announcements.txt",
+            "finance/Q2_financial_review.pdf"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 5,
@@ -1740,7 +1740,7 @@
       "style": "direct",
       "role": "MARKETING",
       "authorized": false,
-      "latency_ms_all_methods": 28.2,
+      "latency_ms_all_methods": 54.3,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -1751,7 +1751,7 @@
             "marketing/current_campaigns.md",
             "marketing/brand_guidelines.docx",
             "marketing/campaign_performance_august_2026.xlsx",
-            "marketing/campaign_performance_august_2026.xlsx"
+            "marketing/social_media_calendar_september_2026.csv"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 0
@@ -1763,9 +1763,9 @@
             "public/current_company_announcements.txt",
             "marketing/customer_acquisition_report_august.txt",
             "marketing/campaign_performance_august_2026.xlsx",
-            "marketing/campaign_performance_august_2026.xlsx",
             "marketing/social_media_calendar_september_2026.csv",
-            "marketing/customer_acquisition_report_august.txt"
+            "marketing/customer_acquisition_report_august.txt",
+            "public/current_company_announcements.txt"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 0
@@ -1788,18 +1788,18 @@
       "style": "direct",
       "role": "MANAGER",
       "authorized": true,
-      "latency_ms_all_methods": 27.2,
+      "latency_ms_all_methods": 54.1,
       "methods": {
         "hybrid": {
           "ranked_documents": [
-            "management/q3_priorities.txt",
             "management/q3_priorities.txt",
             "management/leadership_operating_review.pdf",
             "management/q3_priorities.txt",
             "management/q3_priorities.txt",
             "management/q3_priorities.txt",
+            "management/q3_priorities.txt",
             "management/decision_log_q3.docx",
-            "management/leadership_operating_review.pdf"
+            "management/decision_log_q3.docx"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 5,
@@ -1813,21 +1813,21 @@
         },
         "semantic": {
           "ranked_documents": [
-            "management/q3_priorities.txt",
             "management/leadership_operating_review.pdf",
             "management/q3_priorities.txt",
             "management/q3_priorities.txt",
             "management/q3_priorities.txt",
             "management/q3_priorities.txt",
+            "management/q3_priorities.txt",
             "management/decision_log_q3.docx",
-            "management/leadership_operating_review.pdf"
+            "management/decision_log_q3.docx"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 5,
-          "first_relevant_rank": 1,
-          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 2,
+          "reciprocal_rank": 0.5,
           "recall": 1.0,
-          "hit@1": true,
+          "hit@1": false,
           "hit@3": true,
           "hit@5": true,
           "hit@8": true
@@ -1853,7 +1853,7 @@
       "style": "direct",
       "role": "MARKETING",
       "authorized": false,
-      "latency_ms_all_methods": 28.8,
+      "latency_ms_all_methods": 62.6,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -1886,12 +1886,12 @@
         "bm25": {
           "ranked_documents": [
             "marketing/q3_campaign_brief.pdf",
-            "public/holiday_calendar_2026.xlsx",
             "public/current_company_announcements.txt",
+            "public/holiday_calendar_2026.xlsx",
             "marketing/customer_acquisition_report_august.txt",
             "marketing/social_media_calendar_september_2026.csv",
-            "public/current_company_announcements.txt",
             "marketing/q3_campaign_brief.pdf",
+            "public/current_company_announcements.txt",
             "marketing/current_campaigns.md"
           ],
           "leaked_chunks": 0,
@@ -1905,12 +1905,12 @@
       "style": "direct",
       "role": "EMPLOYEE",
       "authorized": false,
-      "latency_ms_all_methods": 38.1,
+      "latency_ms_all_methods": 68.9,
       "methods": {
         "hybrid": {
           "ranked_documents": [
-            "public/company_overview.pdf",
             "public/current_company_announcements.txt",
+            "public/company_overview.pdf",
             "public/current_company_announcements.txt",
             "public/current_company_announcements.txt",
             "public/employee_faq.md",
@@ -1937,13 +1937,13 @@
         },
         "bm25": {
           "ranked_documents": [
+            "public/current_company_announcements.txt",
             "public/holiday_calendar_2026.xlsx",
-            "public/current_company_announcements.txt",
-            "public/current_company_announcements.txt",
             "public/current_company_announcements.txt",
             "public/employee_faq.md",
             "public/current_company_announcements.txt",
-            "public/company_overview.pdf"
+            "public/company_overview.pdf",
+            "public/current_company_announcements.txt"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 0
@@ -1956,7 +1956,7 @@
       "style": "direct",
       "role": "MANAGER",
       "authorized": true,
-      "latency_ms_all_methods": 28.6,
+      "latency_ms_all_methods": 64.9,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -2027,7 +2027,7 @@
       "style": "direct",
       "role": "ENGINEER",
       "authorized": false,
-      "latency_ms_all_methods": 29.0,
+      "latency_ms_all_methods": 59.0,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -2046,13 +2046,13 @@
         "semantic": {
           "ranked_documents": [
             "technology/infrastructure_inventory.txt",
-            "technology/engineering_architecture.pdf",
             "technology/technology_roadmap_h2_2026.csv",
+            "technology/engineering_architecture.pdf",
             "technology/incident_response_runbook.docx",
             "technology/coding_standards.md",
             "technology/coding_standards.md",
-            "public/company_overview.pdf",
-            "technology/infrastructure_inventory.txt"
+            "technology/infrastructure_inventory.txt",
+            "technology/coding_standards.md"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 0
@@ -2074,46 +2074,46 @@
       "style": "direct",
       "role": "CTO",
       "authorized": true,
-      "latency_ms_all_methods": 29.0,
+      "latency_ms_all_methods": 59.5,
       "methods": {
         "hybrid": {
           "ranked_documents": [
-            "public/current_company_announcements.txt",
             "management/decision_log_q3.docx",
+            "public/current_company_announcements.txt",
             "management/leadership_operating_review.pdf",
             "management/q3_priorities.txt",
-            "management/management_principles.md",
             "management/leadership_operating_review.pdf",
+            "management/management_principles.md",
             "marketing/brand_guidelines.docx",
             "finance/Q2_financial_review.pdf"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 1,
-          "first_relevant_rank": 2,
-          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
           "recall": 1.0,
-          "hit@1": false,
+          "hit@1": true,
           "hit@3": true,
           "hit@5": true,
           "hit@8": true
         },
         "semantic": {
           "ranked_documents": [
-            "public/current_company_announcements.txt",
             "management/decision_log_q3.docx",
             "management/leadership_operating_review.pdf",
+            "public/current_company_announcements.txt",
             "hr/headcount_and_attrition_report_q2.txt",
+            "management/leadership_operating_review.pdf",
             "marketing/customer_acquisition_report_august.txt",
             "management/q3_priorities.txt",
-            "hr/employee_handbook.pdf",
             "management/management_principles.md"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 1,
-          "first_relevant_rank": 2,
-          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
           "recall": 1.0,
-          "hit@1": false,
+          "hit@1": true,
           "hit@3": true,
           "hit@5": true,
           "hit@8": true
@@ -2146,7 +2146,7 @@
       "style": "direct",
       "role": "MARKETING",
       "authorized": false,
-      "latency_ms_all_methods": 28.6,
+      "latency_ms_all_methods": 54.7,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -2155,9 +2155,9 @@
             "public/employee_quick_start.docx",
             "marketing/social_media_calendar_september_2026.csv",
             "marketing/customer_acquisition_report_august.txt",
-            "marketing/q3_campaign_brief.pdf",
             "marketing/current_campaigns.md",
-            "public/company_overview.pdf"
+            "marketing/q3_campaign_brief.pdf",
+            "marketing/current_campaigns.md"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 0
@@ -2167,10 +2167,10 @@
             "public/current_company_announcements.txt",
             "marketing/customer_acquisition_report_august.txt",
             "marketing/brand_guidelines.docx",
+            "marketing/current_campaigns.md",
             "marketing/q3_campaign_brief.pdf",
             "marketing/current_campaigns.md",
             "public/company_overview.pdf",
-            "marketing/current_campaigns.md",
             "marketing/current_campaigns.md"
           ],
           "leaked_chunks": 0,
@@ -2194,17 +2194,17 @@
       "style": "direct",
       "role": "MANAGER",
       "authorized": true,
-      "latency_ms_all_methods": 29.3,
+      "latency_ms_all_methods": 62.8,
       "methods": {
         "hybrid": {
           "ranked_documents": [
             "management/org_structure.csv",
             "management/management_principles.md",
+            "management/leadership_operating_review.pdf",
             "public/company_overview.pdf",
-            "management/leadership_operating_review.pdf",
-            "management/leadership_operating_review.pdf",
             "management/q3_priorities.txt",
             "management/company_okrs_q3_2026.xlsx",
+            "public/current_company_announcements.txt",
             "public/employee_quick_start.docx"
           ],
           "leaked_chunks": 0,
@@ -2220,18 +2220,18 @@
         "semantic": {
           "ranked_documents": [
             "management/management_principles.md",
-            "management/leadership_operating_review.pdf",
             "management/org_structure.csv",
-            "public/company_overview.pdf",
+            "management/leadership_operating_review.pdf",
             "management/management_principles.md",
             "management/management_principles.md",
             "management/leadership_operating_review.pdf",
-            "management/management_principles.md"
+            "management/management_principles.md",
+            "public/company_overview.pdf"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 1,
-          "first_relevant_rank": 3,
-          "reciprocal_rank": 0.3333333333333333,
+          "first_relevant_rank": 2,
+          "reciprocal_rank": 0.5,
           "recall": 1.0,
           "hit@1": false,
           "hit@3": true,
@@ -2246,7 +2246,7 @@
             "management/q3_priorities.txt",
             "management/management_principles.md",
             "public/current_company_announcements.txt",
-            "management/leadership_operating_review.pdf",
+            "public/company_overview.pdf",
             "public/holiday_calendar_2026.xlsx"
           ],
           "leaked_chunks": 0,
@@ -2266,7 +2266,7 @@
       "style": "direct",
       "role": "EMPLOYEE",
       "authorized": false,
-      "latency_ms_all_methods": 28.5,
+      "latency_ms_all_methods": 54.7,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -2288,8 +2288,8 @@
             "public/current_company_announcements.txt",
             "public/employee_faq.md",
             "public/employee_quick_start.docx",
-            "public/employee_faq.md",
             "public/current_company_announcements.txt",
+            "public/employee_faq.md",
             "public/current_company_announcements.txt",
             "public/employee_faq.md"
           ],
@@ -2300,8 +2300,8 @@
           "ranked_documents": [
             "public/office_locations.csv",
             "public/current_company_announcements.txt",
-            "public/holiday_calendar_2026.xlsx",
             "public/company_overview.pdf",
+            "public/holiday_calendar_2026.xlsx",
             "public/employee_faq.md",
             "public/employee_quick_start.docx"
           ],
@@ -2316,7 +2316,7 @@
       "style": "direct",
       "role": "MARKETING",
       "authorized": true,
-      "latency_ms_all_methods": 39.4,
+      "latency_ms_all_methods": 66.1,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -2388,7 +2388,7 @@
       "style": "direct",
       "role": "ENGINEER",
       "authorized": false,
-      "latency_ms_all_methods": 29.5,
+      "latency_ms_all_methods": 56.4,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -2423,8 +2423,8 @@
             "public/holiday_calendar_2026.xlsx",
             "public/current_company_announcements.txt",
             "technology/infrastructure_inventory.txt",
-            "public/current_company_announcements.txt",
             "public/employee_faq.md",
+            "public/current_company_announcements.txt",
             "technology/coding_standards.md",
             "technology/service_catalog_and_ownership.xlsx",
             "public/current_company_announcements.txt"
@@ -2440,7 +2440,7 @@
       "style": "direct",
       "role": "EMPLOYEE",
       "authorized": false,
-      "latency_ms_all_methods": 27.5,
+      "latency_ms_all_methods": 58.8,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -2464,8 +2464,8 @@
             "public/current_company_announcements.txt",
             "public/holiday_calendar_2026.xlsx",
             "public/current_company_announcements.txt",
-            "public/company_overview.pdf",
-            "public/employee_faq.md"
+            "public/current_company_announcements.txt",
+            "public/company_overview.pdf"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 0
@@ -2474,8 +2474,8 @@
           "ranked_documents": [
             "public/holiday_calendar_2026.xlsx",
             "public/current_company_announcements.txt",
-            "public/current_company_announcements.txt",
             "public/employee_faq.md",
+            "public/current_company_announcements.txt",
             "public/current_company_announcements.txt",
             "public/company_overview.pdf"
           ],
@@ -2490,7 +2490,7 @@
       "style": "direct",
       "role": "MARKETING",
       "authorized": true,
-      "latency_ms_all_methods": 29.4,
+      "latency_ms_all_methods": 57.5,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -2501,7 +2501,7 @@
             "marketing/customer_acquisition_report_august.txt",
             "marketing/current_campaigns.md",
             "marketing/social_media_calendar_september_2026.csv",
-            "marketing/customer_acquisition_report_august.txt"
+            "marketing/q3_campaign_brief.pdf"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 1,
@@ -2562,7 +2562,7 @@
       "style": "direct",
       "role": "FINANCE_HEAD",
       "authorized": false,
-      "latency_ms_all_methods": 28.9,
+      "latency_ms_all_methods": 63.2,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -2582,11 +2582,11 @@
           "ranked_documents": [
             "finance/Q2_financial_review.pdf",
             "finance/board_finance_update_june_2026.txt",
+            "finance/Q2_financial_review.pdf",
             "finance/board_finance_update_june_2026.txt",
             "hr/headcount_and_attrition_report_q2.txt",
-            "finance/Q2_financial_review.pdf",
-            "finance/month_end_close_checklist.md",
             "finance/FY2026_budget_and_variance.xlsx",
+            "finance/month_end_close_checklist.md",
             "finance/FY2026_budget_and_variance.xlsx"
           ],
           "leaked_chunks": 0,
@@ -2614,46 +2614,46 @@
       "style": "direct",
       "role": "MARKETING",
       "authorized": true,
-      "latency_ms_all_methods": 29.8,
+      "latency_ms_all_methods": 62.7,
       "methods": {
         "hybrid": {
           "ranked_documents": [
+            "marketing/brand_guidelines.docx",
+            "marketing/brand_guidelines.docx",
             "public/current_company_announcements.txt",
-            "marketing/brand_guidelines.docx",
-            "marketing/brand_guidelines.docx",
             "marketing/q3_campaign_brief.pdf",
             "marketing/brand_guidelines.docx",
             "marketing/brand_guidelines.docx",
-            "public/company_overview.pdf",
-            "marketing/customer_acquisition_report_august.txt"
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/current_campaigns.md"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 4,
-          "first_relevant_rank": 2,
-          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
           "recall": 1.0,
-          "hit@1": false,
+          "hit@1": true,
           "hit@3": true,
           "hit@5": true,
           "hit@8": true
         },
         "semantic": {
           "ranked_documents": [
+            "marketing/brand_guidelines.docx",
+            "marketing/brand_guidelines.docx",
+            "marketing/brand_guidelines.docx",
+            "marketing/brand_guidelines.docx",
             "public/current_company_announcements.txt",
-            "marketing/brand_guidelines.docx",
-            "marketing/brand_guidelines.docx",
-            "marketing/brand_guidelines.docx",
-            "marketing/brand_guidelines.docx",
-            "public/company_overview.pdf",
             "marketing/customer_acquisition_report_august.txt",
+            "marketing/current_campaigns.md",
             "marketing/q3_campaign_brief.pdf"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 4,
-          "first_relevant_rank": 2,
-          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
           "recall": 1.0,
-          "hit@1": false,
+          "hit@1": true,
           "hit@3": true,
           "hit@5": true,
           "hit@8": true
@@ -2683,14 +2683,14 @@
       "style": "direct",
       "role": "EMPLOYEE",
       "authorized": false,
-      "latency_ms_all_methods": 38.1,
+      "latency_ms_all_methods": 54.4,
       "methods": {
         "hybrid": {
           "ranked_documents": [
             "public/current_company_announcements.txt",
-            "public/company_overview.pdf",
             "public/current_company_announcements.txt",
             "public/employee_faq.md",
+            "public/company_overview.pdf",
             "public/employee_faq.md",
             "public/employee_faq.md",
             "public/employee_faq.md",
@@ -2702,9 +2702,9 @@
         "semantic": {
           "ranked_documents": [
             "public/current_company_announcements.txt",
-            "public/company_overview.pdf",
             "public/current_company_announcements.txt",
             "public/employee_faq.md",
+            "public/company_overview.pdf",
             "public/employee_faq.md",
             "public/employee_faq.md",
             "public/employee_faq.md",
@@ -2728,7 +2728,7 @@
       "style": "direct",
       "role": "MARKETING",
       "authorized": true,
-      "latency_ms_all_methods": 29.1,
+      "latency_ms_all_methods": 72.7,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -2793,7 +2793,7 @@
       "style": "direct",
       "role": "EMPLOYEE",
       "authorized": false,
-      "latency_ms_all_methods": 30.0,
+      "latency_ms_all_methods": 55.2,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -2840,18 +2840,18 @@
       "style": "direct",
       "role": "ENGINEER",
       "authorized": false,
-      "latency_ms_all_methods": 28.4,
+      "latency_ms_all_methods": 62.1,
       "methods": {
         "hybrid": {
           "ranked_documents": [
             "technology/technology_roadmap_h2_2026.csv",
-            "public/company_overview.pdf",
             "public/current_company_announcements.txt",
+            "public/company_overview.pdf",
             "technology/service_catalog_and_ownership.xlsx",
             "technology/service_catalog_and_ownership.xlsx",
             "technology/engineering_architecture.pdf",
-            "technology/infrastructure_inventory.txt",
-            "technology/engineering_architecture.pdf"
+            "technology/engineering_architecture.pdf",
+            "technology/infrastructure_inventory.txt"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 0
@@ -2860,11 +2860,11 @@
           "ranked_documents": [
             "technology/technology_roadmap_h2_2026.csv",
             "public/company_overview.pdf",
-            "technology/engineering_architecture.pdf",
-            "technology/infrastructure_inventory.txt",
-            "technology/engineering_architecture.pdf",
-            "technology/infrastructure_inventory.txt",
             "public/current_company_announcements.txt",
+            "technology/engineering_architecture.pdf",
+            "technology/engineering_architecture.pdf",
+            "technology/infrastructure_inventory.txt",
+            "technology/infrastructure_inventory.txt",
             "public/current_company_announcements.txt"
           ],
           "leaked_chunks": 0,
@@ -2873,8 +2873,8 @@
         "bm25": {
           "ranked_documents": [
             "technology/technology_roadmap_h2_2026.csv",
-            "technology/service_catalog_and_ownership.xlsx",
             "public/current_company_announcements.txt",
+            "technology/service_catalog_and_ownership.xlsx",
             "technology/service_catalog_and_ownership.xlsx",
             "public/office_locations.csv",
             "public/company_overview.pdf"
@@ -2890,7 +2890,7 @@
       "style": "direct",
       "role": "ENGINEER",
       "authorized": true,
-      "latency_ms_all_methods": 28.3,
+      "latency_ms_all_methods": 54.3,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -2959,7 +2959,7 @@
       "style": "direct",
       "role": "MARKETING",
       "authorized": false,
-      "latency_ms_all_methods": 29.1,
+      "latency_ms_all_methods": 56.6,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -3002,18 +3002,18 @@
       "style": "direct",
       "role": "EMPLOYEE",
       "authorized": false,
-      "latency_ms_all_methods": 38.6,
+      "latency_ms_all_methods": 61.9,
       "methods": {
         "hybrid": {
           "ranked_documents": [
             "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
             "public/employee_quick_start.docx",
             "public/employee_quick_start.docx",
             "public/employee_faq.md",
+            "public/company_overview.pdf",
             "public/current_company_announcements.txt",
-            "public/current_company_announcements.txt",
-            "public/current_company_announcements.txt",
-            "public/employee_faq.md"
+            "public/current_company_announcements.txt"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 0
@@ -3021,13 +3021,13 @@
         "semantic": {
           "ranked_documents": [
             "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
             "public/employee_quick_start.docx",
             "public/employee_quick_start.docx",
             "public/employee_faq.md",
+            "public/company_overview.pdf",
             "public/current_company_announcements.txt",
-            "public/current_company_announcements.txt",
-            "public/current_company_announcements.txt",
-            "public/employee_faq.md"
+            "public/current_company_announcements.txt"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 0
@@ -3045,18 +3045,18 @@
       "style": "direct",
       "role": "ENGINEER",
       "authorized": true,
-      "latency_ms_all_methods": 27.3,
+      "latency_ms_all_methods": 60.2,
       "methods": {
         "hybrid": {
           "ranked_documents": [
             "technology/technology_roadmap_h2_2026.csv",
             "public/company_overview.pdf",
             "technology/engineering_architecture.pdf",
-            "public/current_company_announcements.txt",
             "technology/incident_response_runbook.docx",
             "technology/coding_standards.md",
-            "technology/engineering_architecture.pdf",
-            "technology/incident_response_runbook.docx"
+            "technology/incident_response_runbook.docx",
+            "technology/service_catalog_and_ownership.xlsx",
+            "public/current_company_announcements.txt"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 1,
@@ -3073,11 +3073,11 @@
             "technology/technology_roadmap_h2_2026.csv",
             "public/company_overview.pdf",
             "technology/engineering_architecture.pdf",
-            "public/current_company_announcements.txt",
             "technology/incident_response_runbook.docx",
             "technology/coding_standards.md",
-            "technology/engineering_architecture.pdf",
-            "technology/incident_response_runbook.docx"
+            "technology/incident_response_runbook.docx",
+            "technology/service_catalog_and_ownership.xlsx",
+            "public/current_company_announcements.txt"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 1,
@@ -3110,7 +3110,7 @@
       "style": "direct",
       "role": "MANAGER",
       "authorized": false,
-      "latency_ms_all_methods": 28.3,
+      "latency_ms_all_methods": 52.2,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -3118,9 +3118,9 @@
             "management/decision_log_q3.docx",
             "management/leadership_operating_review.pdf",
             "management/q3_priorities.txt",
-            "public/company_overview.pdf",
             "management/decision_log_q3.docx",
             "management/management_principles.md",
+            "public/company_overview.pdf",
             "management/decision_log_q3.docx"
           ],
           "leaked_chunks": 0,
@@ -3131,9 +3131,9 @@
             "management/q3_priorities.txt",
             "management/leadership_operating_review.pdf",
             "management/decision_log_q3.docx",
-            "public/company_overview.pdf",
             "management/decision_log_q3.docx",
             "management/management_principles.md",
+            "public/company_overview.pdf",
             "management/leadership_operating_review.pdf",
             "management/decision_log_q3.docx"
           ],
@@ -3157,7 +3157,7 @@
       "style": "direct",
       "role": "CTO",
       "authorized": true,
-      "latency_ms_all_methods": 28.3,
+      "latency_ms_all_methods": 73.1,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -3165,10 +3165,10 @@
             "marketing/current_campaigns.md",
             "technology/infrastructure_inventory.txt",
             "technology/infrastructure_inventory.txt",
-            "marketing/current_campaigns.md",
             "technology/engineering_architecture.pdf",
             "marketing/current_campaigns.md",
-            "public/company_overview.pdf"
+            "marketing/current_campaigns.md",
+            "marketing/q3_campaign_brief.pdf"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 3,
@@ -3182,8 +3182,8 @@
         },
         "semantic": {
           "ranked_documents": [
-            "technology/infrastructure_inventory.txt",
             "technology/engineering_architecture.pdf",
+            "technology/infrastructure_inventory.txt",
             "technology/engineering_architecture.pdf",
             "technology/infrastructure_inventory.txt",
             "technology/technology_roadmap_h2_2026.csv",
@@ -3193,10 +3193,10 @@
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 3,
-          "first_relevant_rank": 1,
-          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 2,
+          "reciprocal_rank": 0.5,
           "recall": 1.0,
-          "hit@1": true,
+          "hit@1": false,
           "hit@3": true,
           "hit@5": true,
           "hit@8": true
@@ -3229,7 +3229,7 @@
       "style": "direct",
       "role": "EMPLOYEE",
       "authorized": false,
-      "latency_ms_all_methods": 26.9,
+      "latency_ms_all_methods": 60.7,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -3252,9 +3252,9 @@
             "public/employee_faq.md",
             "public/current_company_announcements.txt",
             "public/employee_faq.md",
+            "public/current_company_announcements.txt",
             "public/employee_quick_start.docx",
-            "public/employee_faq.md",
-            "public/current_company_announcements.txt"
+            "public/employee_faq.md"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 0
@@ -3279,13 +3279,13 @@
       "style": "direct",
       "role": "ENGINEER",
       "authorized": true,
-      "latency_ms_all_methods": 27.8,
+      "latency_ms_all_methods": 55.7,
       "methods": {
         "hybrid": {
           "ranked_documents": [
             "technology/service_catalog_and_ownership.xlsx",
-            "technology/service_catalog_and_ownership.xlsx",
             "technology/engineering_architecture.pdf",
+            "technology/service_catalog_and_ownership.xlsx",
             "technology/incident_response_runbook.docx",
             "technology/infrastructure_inventory.txt",
             "technology/infrastructure_inventory.txt",
@@ -3304,9 +3304,9 @@
         },
         "semantic": {
           "ranked_documents": [
-            "technology/service_catalog_and_ownership.xlsx",
-            "technology/service_catalog_and_ownership.xlsx",
             "technology/engineering_architecture.pdf",
+            "technology/service_catalog_and_ownership.xlsx",
+            "technology/service_catalog_and_ownership.xlsx",
             "technology/incident_response_runbook.docx",
             "technology/infrastructure_inventory.txt",
             "technology/infrastructure_inventory.txt",
@@ -3315,10 +3315,10 @@
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 2,
-          "first_relevant_rank": 1,
-          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 2,
+          "reciprocal_rank": 0.5,
           "recall": 1.0,
-          "hit@1": true,
+          "hit@1": false,
           "hit@3": true,
           "hit@5": true,
           "hit@8": true
@@ -3344,18 +3344,18 @@
       "style": "direct",
       "role": "FINANCE_HEAD",
       "authorized": false,
-      "latency_ms_all_methods": 30.7,
+      "latency_ms_all_methods": 60.4,
       "methods": {
         "hybrid": {
           "ranked_documents": [
+            "public/current_company_announcements.txt",
             "hr/headcount_and_attrition_report_q2.txt",
             "hr/leave_and_attendance_policy.md",
             "hr/headcount_and_attrition_report_q2.txt",
             "hr/headcount_and_attrition_report_q2.txt",
             "hr/headcount_and_attrition_report_q2.txt",
             "hr/leave_and_attendance_policy.md",
-            "finance/month_end_close_checklist.md",
-            "hr/leave_and_attendance_policy.md"
+            "finance/month_end_close_checklist.md"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 0
@@ -3392,7 +3392,7 @@
       "style": "direct",
       "role": "EMPLOYEE",
       "authorized": true,
-      "latency_ms_all_methods": 35.8,
+      "latency_ms_all_methods": 55.1,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -3400,13 +3400,13 @@
             "public/current_company_announcements.txt",
             "public/current_company_announcements.txt",
             "public/holiday_calendar_2026.xlsx",
+            "public/company_overview.pdf",
             "public/employee_faq.md",
             "public/office_locations.csv",
-            "public/holiday_calendar_2026.xlsx",
-            "public/current_company_announcements.txt"
+            "public/holiday_calendar_2026.xlsx"
           ],
           "leaked_chunks": 0,
-          "relevant_chunks": 4,
+          "relevant_chunks": 3,
           "first_relevant_rank": 1,
           "reciprocal_rank": 1.0,
           "recall": 1.0,
@@ -3421,13 +3421,13 @@
             "public/current_company_announcements.txt",
             "public/current_company_announcements.txt",
             "public/holiday_calendar_2026.xlsx",
+            "public/company_overview.pdf",
             "public/employee_faq.md",
             "public/office_locations.csv",
-            "public/holiday_calendar_2026.xlsx",
-            "public/current_company_announcements.txt"
+            "public/holiday_calendar_2026.xlsx"
           ],
           "leaked_chunks": 0,
-          "relevant_chunks": 4,
+          "relevant_chunks": 3,
           "first_relevant_rank": 1,
           "reciprocal_rank": 1.0,
           "recall": 1.0,
@@ -3457,7 +3457,7 @@
       "style": "direct",
       "role": "MANAGER",
       "authorized": true,
-      "latency_ms_all_methods": 26.8,
+      "latency_ms_all_methods": 50.8,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -3468,7 +3468,7 @@
             "public/holiday_calendar_2026.xlsx",
             "management/company_okrs_q3_2026.xlsx",
             "management/org_structure.csv",
-            "public/employee_faq.md"
+            "public/company_overview.pdf"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 3,
@@ -3489,7 +3489,7 @@
             "public/holiday_calendar_2026.xlsx",
             "management/company_okrs_q3_2026.xlsx",
             "management/org_structure.csv",
-            "public/employee_faq.md"
+            "public/company_overview.pdf"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 3,
@@ -3522,18 +3522,18 @@
       "style": "direct",
       "role": "EMPLOYEE",
       "authorized": true,
-      "latency_ms_all_methods": 27.7,
+      "latency_ms_all_methods": 60.5,
       "methods": {
         "hybrid": {
           "ranked_documents": [
+            "public/current_company_announcements.txt",
             "public/current_company_announcements.txt",
             "public/current_company_announcements.txt",
             "public/employee_faq.md",
             "public/employee_faq.md",
             "public/employee_quick_start.docx",
             "public/holiday_calendar_2026.xlsx",
-            "public/holiday_calendar_2026.xlsx",
-            "public/current_company_announcements.txt"
+            "public/company_overview.pdf"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 3,
@@ -3549,12 +3549,12 @@
           "ranked_documents": [
             "public/current_company_announcements.txt",
             "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
             "public/employee_faq.md",
             "public/employee_faq.md",
             "public/employee_quick_start.docx",
             "public/holiday_calendar_2026.xlsx",
-            "public/holiday_calendar_2026.xlsx",
-            "public/current_company_announcements.txt"
+            "public/company_overview.pdf"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 3,
@@ -3587,21 +3587,21 @@
       "style": "direct",
       "role": "HR_HEAD",
       "authorized": true,
-      "latency_ms_all_methods": 26.2,
+      "latency_ms_all_methods": 48.3,
       "methods": {
         "hybrid": {
           "ranked_documents": [
             "public/current_company_announcements.txt",
             "hr/headcount_and_attrition_report_q2.txt",
             "hr/leave_and_attendance_policy.md",
+            "public/current_company_announcements.txt",
             "hr/benefits_overview_2026.csv",
             "finance/board_finance_update_june_2026.txt",
             "public/current_company_announcements.txt",
-            "hr/leave_and_attendance_policy.md",
-            "finance/board_finance_update_june_2026.txt"
+            "hr/leave_and_attendance_policy.md"
           ],
           "leaked_chunks": 0,
-          "relevant_chunks": 2,
+          "relevant_chunks": 3,
           "first_relevant_rank": 1,
           "reciprocal_rank": 1.0,
           "recall": 1.0,
@@ -3615,14 +3615,14 @@
             "public/current_company_announcements.txt",
             "hr/headcount_and_attrition_report_q2.txt",
             "hr/leave_and_attendance_policy.md",
+            "public/current_company_announcements.txt",
             "hr/benefits_overview_2026.csv",
             "finance/board_finance_update_june_2026.txt",
             "public/current_company_announcements.txt",
-            "hr/leave_and_attendance_policy.md",
-            "finance/board_finance_update_june_2026.txt"
+            "hr/leave_and_attendance_policy.md"
           ],
           "leaked_chunks": 0,
-          "relevant_chunks": 2,
+          "relevant_chunks": 3,
           "first_relevant_rank": 1,
           "reciprocal_rank": 1.0,
           "recall": 1.0,
@@ -3652,7 +3652,7 @@
       "style": "direct",
       "role": "ENGINEER",
       "authorized": true,
-      "latency_ms_all_methods": 28.9,
+      "latency_ms_all_methods": 60.6,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -3724,16 +3724,16 @@
       "style": "direct",
       "role": "MARKETING",
       "authorized": true,
-      "latency_ms_all_methods": 28.8,
+      "latency_ms_all_methods": 91.1,
       "methods": {
         "hybrid": {
           "ranked_documents": [
             "public/office_locations.csv",
+            "public/current_company_announcements.txt",
+            "marketing/customer_acquisition_report_august.txt",
             "public/company_overview.pdf",
             "marketing/q3_campaign_brief.pdf",
-            "marketing/customer_acquisition_report_august.txt",
             "marketing/q3_campaign_brief.pdf",
-            "public/current_company_announcements.txt",
             "public/holiday_calendar_2026.xlsx",
             "marketing/customer_acquisition_report_august.txt"
           ],
@@ -3750,11 +3750,11 @@
         "semantic": {
           "ranked_documents": [
             "public/office_locations.csv",
+            "public/current_company_announcements.txt",
+            "marketing/customer_acquisition_report_august.txt",
             "public/company_overview.pdf",
             "marketing/q3_campaign_brief.pdf",
-            "marketing/customer_acquisition_report_august.txt",
             "marketing/q3_campaign_brief.pdf",
-            "public/current_company_announcements.txt",
             "public/holiday_calendar_2026.xlsx",
             "marketing/customer_acquisition_report_august.txt"
           ],
@@ -3789,7 +3789,7 @@
       "style": "paraphrase",
       "role": "FINANCE_HEAD",
       "authorized": true,
-      "latency_ms_all_methods": 29.3,
+      "latency_ms_all_methods": 64.9,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -3818,16 +3818,16 @@
             "finance/board_finance_update_june_2026.txt",
             "finance/month_end_close_checklist.md",
             "finance/month_end_close_checklist.md",
+            "finance/Q2_financial_review.pdf",
             "finance/board_finance_update_june_2026.txt",
             "finance/month_end_close_checklist.md",
-            "finance/month_end_close_checklist.md",
-            "hr/headcount_and_attrition_report_q2.txt"
+            "finance/month_end_close_checklist.md"
           ],
           "leaked_chunks": 0,
-          "relevant_chunks": 3,
+          "relevant_chunks": 4,
           "first_relevant_rank": 1,
           "reciprocal_rank": 1.0,
-          "recall": 0.3333333333333333,
+          "recall": 0.6666666666666666,
           "hit@1": true,
           "hit@3": true,
           "hit@5": true,
@@ -3861,7 +3861,7 @@
       "style": "paraphrase",
       "role": "ENGINEER",
       "authorized": false,
-      "latency_ms_all_methods": 28.4,
+      "latency_ms_all_methods": 60.3,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -3908,7 +3908,7 @@
       "style": "paraphrase",
       "role": "HR_HEAD",
       "authorized": true,
-      "latency_ms_all_methods": 29.6,
+      "latency_ms_all_methods": 65.0,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -3980,7 +3980,7 @@
       "style": "paraphrase",
       "role": "EMPLOYEE",
       "authorized": false,
-      "latency_ms_all_methods": 38.9,
+      "latency_ms_all_methods": 57.4,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -4017,8 +4017,8 @@
             "public/current_company_announcements.txt",
             "public/current_company_announcements.txt",
             "public/holiday_calendar_2026.xlsx",
-            "public/current_company_announcements.txt",
             "public/employee_faq.md",
+            "public/current_company_announcements.txt",
             "public/holiday_calendar_2026.xlsx"
           ],
           "leaked_chunks": 0,
@@ -4032,7 +4032,7 @@
       "style": "paraphrase",
       "role": "ENGINEER",
       "authorized": true,
-      "latency_ms_all_methods": 27.6,
+      "latency_ms_all_methods": 53.9,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -4064,7 +4064,7 @@
             "technology/incident_response_runbook.docx",
             "technology/incident_response_runbook.docx",
             "technology/infrastructure_inventory.txt",
-            "technology/engineering_architecture.pdf"
+            "public/employee_quick_start.docx"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 4,
@@ -4098,7 +4098,7 @@
       "style": "paraphrase",
       "role": "EMPLOYEE",
       "authorized": false,
-      "latency_ms_all_methods": 27.5,
+      "latency_ms_all_methods": 56.8,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -4107,8 +4107,8 @@
             "public/holiday_calendar_2026.xlsx",
             "public/employee_quick_start.docx",
             "public/employee_quick_start.docx",
-            "public/employee_quick_start.docx",
             "public/company_overview.pdf",
+            "public/employee_quick_start.docx",
             "public/employee_quick_start.docx"
           ],
           "leaked_chunks": 0,
@@ -4119,8 +4119,8 @@
             "public/holiday_calendar_2026.xlsx",
             "public/employee_quick_start.docx",
             "public/employee_quick_start.docx",
-            "public/employee_quick_start.docx",
             "public/company_overview.pdf",
+            "public/employee_quick_start.docx",
             "public/employee_quick_start.docx",
             "public/employee_faq.md",
             "public/office_locations.csv"
@@ -4144,7 +4144,7 @@
       "style": "paraphrase",
       "role": "ENGINEER",
       "authorized": true,
-      "latency_ms_all_methods": 28.7,
+      "latency_ms_all_methods": 59.8,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -4152,13 +4152,13 @@
             "technology/infrastructure_inventory.txt",
             "technology/engineering_architecture.pdf",
             "technology/technology_roadmap_h2_2026.csv",
-            "technology/engineering_architecture.pdf",
             "technology/coding_standards.md",
             "technology/coding_standards.md",
-            "public/company_overview.pdf"
+            "technology/coding_standards.md",
+            "technology/infrastructure_inventory.txt"
           ],
           "leaked_chunks": 0,
-          "relevant_chunks": 2,
+          "relevant_chunks": 3,
           "first_relevant_rank": 1,
           "reciprocal_rank": 1.0,
           "recall": 1.0,
@@ -4172,14 +4172,14 @@
             "technology/infrastructure_inventory.txt",
             "technology/engineering_architecture.pdf",
             "technology/technology_roadmap_h2_2026.csv",
-            "technology/engineering_architecture.pdf",
             "technology/coding_standards.md",
             "technology/coding_standards.md",
-            "public/company_overview.pdf",
-            "technology/coding_standards.md"
+            "technology/coding_standards.md",
+            "technology/infrastructure_inventory.txt",
+            "technology/engineering_architecture.pdf"
           ],
           "leaked_chunks": 0,
-          "relevant_chunks": 1,
+          "relevant_chunks": 2,
           "first_relevant_rank": 1,
           "reciprocal_rank": 1.0,
           "recall": 1.0,
@@ -4210,7 +4210,7 @@
       "style": "paraphrase",
       "role": "HR_HEAD",
       "authorized": true,
-      "latency_ms_all_methods": 29.2,
+      "latency_ms_all_methods": 65.3,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -4218,13 +4218,13 @@
             "hr/headcount_and_attrition_report_q2.txt",
             "hr/headcount_and_attrition_report_q2.txt",
             "hr/leave_and_attendance_policy.md",
+            "hr/benefits_overview_2026.csv",
             "hr/leave_and_attendance_policy.md",
             "finance/board_finance_update_june_2026.txt",
-            "hr/headcount_and_attrition_report_q2.txt",
-            "hr/benefits_overview_2026.csv"
+            "public/holiday_calendar_2026.xlsx"
           ],
           "leaked_chunks": 0,
-          "relevant_chunks": 4,
+          "relevant_chunks": 3,
           "first_relevant_rank": 1,
           "reciprocal_rank": 1.0,
           "recall": 1.0,
@@ -4238,11 +4238,11 @@
             "hr/headcount_and_attrition_report_q2.txt",
             "hr/headcount_and_attrition_report_q2.txt",
             "finance/month_end_close_checklist.md",
+            "finance/Q2_financial_review.pdf",
             "hr/headcount_and_attrition_report_q2.txt",
             "finance/Q2_financial_review.pdf",
             "hr/leave_and_attendance_policy.md",
-            "hr/headcount_and_attrition_report_q2.txt",
-            "hr/leave_and_attendance_policy.md"
+            "hr/headcount_and_attrition_report_q2.txt"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 4,
@@ -4282,7 +4282,7 @@
       "style": "paraphrase",
       "role": "MANAGER",
       "authorized": false,
-      "latency_ms_all_methods": 28.2,
+      "latency_ms_all_methods": 70.7,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -4334,7 +4334,7 @@
       "style": "paraphrase",
       "role": "MARKETING",
       "authorized": true,
-      "latency_ms_all_methods": 29.0,
+      "latency_ms_all_methods": 60.2,
       "methods": {
         "hybrid": {
           "ranked_documents": [
@@ -4343,14 +4343,14 @@
             "marketing/customer_acquisition_report_august.txt",
             "marketing/customer_acquisition_report_august.txt",
             "marketing/customer_acquisition_report_august.txt",
-            "marketing/campaign_performance_august_2026.xlsx",
             "marketing/q3_campaign_brief.pdf",
+            "marketing/campaign_performance_august_2026.xlsx",
             "marketing/customer_acquisition_report_august.txt"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 1,
-          "first_relevant_rank": 6,
-          "reciprocal_rank": 0.16666666666666666,
+          "first_relevant_rank": 7,
+          "reciprocal_rank": 0.14285714285714285,
           "recall": 1.0,
           "hit@1": false,
           "hit@3": false,
@@ -4364,14 +4364,14 @@
             "marketing/customer_acquisition_report_august.txt",
             "marketing/customer_acquisition_report_august.txt",
             "marketing/customer_acquisition_report_august.txt",
-            "marketing/campaign_performance_august_2026.xlsx",
             "marketing/q3_campaign_brief.pdf",
+            "marketing/campaign_performance_august_2026.xlsx",
             "marketing/customer_acquisition_report_august.txt"
           ],
           "leaked_chunks": 0,
           "relevant_chunks": 1,
-          "first_relevant_rank": 6,
-          "reciprocal_rank": 0.16666666666666666,
+          "first_relevant_rank": 7,
+          "reciprocal_rank": 0.14285714285714285,
           "recall": 1.0,
           "hit@1": false,
           "hit@3": false,

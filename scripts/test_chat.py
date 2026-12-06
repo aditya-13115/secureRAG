@@ -16,7 +16,7 @@ async def main() -> None:
         user = db.execute(
             select(User).where(
                 User.email
-                == "engineer@monke.ai"
+                == "engineer@example.com"
             )
         ).scalar_one()
 

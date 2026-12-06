@@ -7,7 +7,7 @@ export const demoUsers: DemoUser[] = [
   {
     id: 1,
     name: "Arjun Malhotra",
-    email: "ceo@monke.ai",
+    email: "ceo@example.com",
     role: "CEO",
     department: "General",
     accent: "AM",
@@ -16,7 +16,7 @@ export const demoUsers: DemoUser[] = [
   {
     id: 2,
     name: "Vikram Rao",
-    email: "cto@monke.ai",
+    email: "cto@example.com",
     role: "CTO",
     department: "Technology",
     accent: "VR",
@@ -25,7 +25,7 @@ export const demoUsers: DemoUser[] = [
   {
     id: 3,
     name: "Riya Shah",
-    email: "cofounder@monke.ai",
+    email: "cofounder@example.com",
     role: "COFOUNDER",
     department: "General",
     accent: "RS",
@@ -34,7 +34,7 @@ export const demoUsers: DemoUser[] = [
   {
     id: 4,
     name: "Nisha Iyer",
-    email: "finance.head@monke.ai",
+    email: "finance.head@example.com",
     role: "FINANCE_HEAD",
     department: "Finance",
     accent: "NI",
@@ -43,7 +43,7 @@ export const demoUsers: DemoUser[] = [
   {
     id: 5,
     name: "Meera Rao",
-    email: "hr.head@monke.ai",
+    email: "hr.head@example.com",
     role: "HR_HEAD",
     department: "HR",
     accent: "MR",
@@ -52,7 +52,7 @@ export const demoUsers: DemoUser[] = [
   {
     id: 6,
     name: "Aarav Menon",
-    email: "engineer@monke.ai",
+    email: "engineer@example.com",
     role: "ENGINEER",
     department: "Technology",
     accent: "AM",
@@ -61,7 +61,7 @@ export const demoUsers: DemoUser[] = [
   {
     id: 7,
     name: "Kabir Shah",
-    email: "manager@monke.ai",
+    email: "manager@example.com",
     role: "MANAGER",
     department: "Management",
     accent: "KS",
@@ -70,7 +70,7 @@ export const demoUsers: DemoUser[] = [
   {
     id: 8,
     name: "Ananya Kapoor",
-    email: "marketing@monke.ai",
+    email: "marketing@example.com",
     role: "MARKETING",
     department: "Marketing",
     accent: "AK",
@@ -79,7 +79,7 @@ export const demoUsers: DemoUser[] = [
   {
     id: 9,
     name: "Rohan Das",
-    email: "employee@monke.ai",
+    email: "employee@example.com",
     role: "EMPLOYEE",
     department: "General",
     accent: "RD",

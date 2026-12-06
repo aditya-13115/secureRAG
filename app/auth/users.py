@@ -27,7 +27,7 @@ def get_current_user(
 
     Frontend sends:
 
-        X-User-Email: ceo@monke.ai
+        X-User-Email: ceo@example.com
 
     Production:
         Replace this with SSO/JWT/Entra/Google/Okta.

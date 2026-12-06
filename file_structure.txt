@@ -158,7 +158,7 @@ secureRAG
 ├── .env.example
 ├── .gitignore
 ├── .python-version
-├── monke_second_brain.db
+├── securerag.db
 ├── pyproject.toml
 ├── README.md
 └── uv.lock
