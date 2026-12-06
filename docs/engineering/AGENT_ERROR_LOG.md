@@ -144,3 +144,14 @@ Append-only. IDs increment across entries.
 - **Resolution:** commit the newest retrieval run (`20261206-163816-retrieval.json`) and end-to-end run (`20261206-163922-rag.json`) with `git add -f`; the ignore rule stays for new local runs. `.gitignore` comment and `evals/README.md` now say how to publish a new run. Commit, push and redeploy are waiting for the user's approval (the first attempt was blocked by the permission check).
 - **Verification:** locally, `/api/evals/latest` with only those two files returns a response identical to the full results folder (retrieval and end-to-end present, `unscored_run: false`). Commit, push and redeploy approved by the user; commit `577e2ec`, deploy `dep-dcana18jo6nc73c04v40` live. Live: CEO gets retrieval and end-to-end results (engineer still 403, by design); browser shows "0 leaks" and 76 matrix cells.
 - **Status:** RESOLVED
+
+## [2026-12-06] ERR-014: Commit went out with two leftover mentions of the old name
+
+- **Context:** final scan before commit `fa5c601` (company-name removal).
+- **Expected:** the scan blocks the commit if any staged file still mentions the old name.
+- **Observed:** the scan reported the work log and `securerag.db`, but the command went on to commit, push and start a deploy, because the scan only printed and did not stop the chain.
+- **Classification:** INTRODUCED
+- **Root cause:** (1) my new work-log entry named the old database file; (2) after the email update, SQLite kept one old email as leftover bytes in unused space inside a page (not visible to queries; my column scan therefore reported 0). (3) The scan was not wired to stop the commit.
+- **Resolution:** reworded the log line; `VACUUM` on `securerag.db` (integrity ok, all 15 tables and 167 rows identical before and after); follow-up commit and redeploy.
+- **Verification:** byte-level scan of every tracked file (lockfiles excluded; PDF, Word and Excel contents were checked through their streams and XML) finds no mention; `pytest` 78 passed.
+- **Status:** RESOLVED
