@@ -148,3 +148,9 @@ data/bm25.sqlite3-wal
 # monke_second_brain.db
 # data/documents/
 # data/CORPUS_MANIFEST.json
+
+# Eval run outputs (regenerate with `uv run python -m evals.<name>`)
+evals/results/
+
+# Downloaded embedding model (ONNX build of all-MiniLM-L6-v2)
+data/models/

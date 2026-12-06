@@ -242,3 +242,150 @@ def test_admin_upload_policy_audit_and_delete(admin_app):
     )
 
     # The SQL document remains for audit/history, but it is logically revoked.
+
+
+# ------------------------------------------------------------------
+# Readers, access preview and the per-identity access summary
+# ------------------------------------------------------------------
+
+ADMIN = {"X-User-Email": "ceo@monke.ai"}
+ENGINEER = {"X-User-Email": "engineer@monke.ai"}
+
+
+def _upload(client: TestClient, category: str, filename: str) -> int:
+    response = client.post(
+        "/api/documents/upload",
+        headers=ADMIN,
+        data={"category": category},
+        files={"file": (filename, b"Synthetic test document", "text/plain")},
+    )
+    assert response.status_code == 201, response.text
+    return response.json()["document"]["id"]
+
+
+def _ids(client: TestClient) -> dict[str, int]:
+    options = client.get("/api/documents/policy-options", headers=ADMIN).json()
+    ids = {department["code"]: department["id"] for department in options["departments"]}
+    ids.update({role["code"]: role["id"] for role in options["roles"]})
+    ids.update({user["email"]: user["id"] for user in options["users"]})
+    return ids
+
+
+def _policy(scope: str, **acl: list[int]) -> dict:
+    return {
+        "classification": "INTERNAL",
+        "access_scope": scope,
+        "department_ids": acl.get("departments", []),
+        "role_ids": acl.get("roles", []),
+        "user_ids": acl.get("users", []),
+    }
+
+
+def _readers(payload: dict) -> dict[str, str]:
+    return {reader["email"]: reader["via"] for reader in payload["readers"]}
+
+
+def test_access_preview_uses_the_real_access_check(admin_app):
+    app, _, _ = admin_app
+    client = TestClient(app)
+    ids = _ids(client)
+
+    def preview(policy: dict, headers: dict = ADMIN):
+        return client.post("/api/documents/access-preview", headers=headers, json=policy)
+
+    technology = preview(_policy("DEPARTMENT", departments=[ids["TECH"]]))
+    assert technology.status_code == 200, technology.text
+    assert _readers(technology.json()) == {
+        "ceo@monke.ai": "GLOBAL",
+        "engineer@monke.ai": "DEPARTMENT",
+    }
+    assert technology.json()["total_users"] == 2
+
+    # Leadership always reads; a department the engineer isn't in doesn't.
+    assert _readers(preview(_policy("DEPARTMENT", departments=[ids["HR"]])).json()) == {
+        "ceo@monke.ai": "GLOBAL",
+    }
+    assert _readers(preview(_policy("USER", users=[ids["engineer@monke.ai"]])).json()) == {
+        "ceo@monke.ai": "GLOBAL",
+        "engineer@monke.ai": "USER",
+    }
+    assert _readers(preview(_policy("PUBLIC")).json())["engineer@monke.ai"] == "PUBLIC"
+
+    assert preview(_policy("DEPARTMENT", departments=[999])).status_code == 400
+    assert preview(_policy("DEPARTMENT")).status_code == 422
+    assert preview(_policy("PUBLIC"), headers=ENGINEER).status_code == 403
+
+
+def test_detail_and_list_report_who_can_read(admin_app):
+    app, _, _ = admin_app
+    client = TestClient(app)
+    ids = _ids(client)
+    document_id = _upload(client, "hr", "readers_test.txt")
+
+    # Waiting for a policy: nobody can read it, not even leadership.
+    pending = client.get(f"/api/documents/{document_id}", headers=ADMIN).json()
+    assert pending["readers"] == []
+    assert pending["reader_count"] == 0
+
+    approved = client.patch(
+        f"/api/documents/{document_id}/policy",
+        headers=ADMIN,
+        json=_policy("ROLE", roles=[ids["ENGINEER"]]),
+    ).json()
+    assert _readers(approved) == {
+        "ceo@monke.ai": "GLOBAL",
+        "engineer@monke.ai": "ROLE",
+    }
+    assert approved["reader_count"] == 2
+
+    assert approved["audience"] == [{"kind": "role", "code": "ENGINEER", "name": approved["audience"][0]["name"]}]
+
+    listed = client.get("/api/documents", headers=ADMIN).json()
+    row = next(item for item in listed if item["id"] == document_id)
+    assert row["reader_count"] == 2
+    assert [entry["code"] for entry in row["audience"]] == ["ENGINEER"]
+
+    client.delete(f"/api/documents/{document_id}", headers=ADMIN)
+    deleted = client.get(f"/api/documents/{document_id}", headers=ADMIN).json()
+    assert deleted["readers"] == []
+
+
+def test_access_summary_lists_only_what_the_identity_can_read(admin_app):
+    from app.api import access as access_api
+
+    app, _, _ = admin_app
+    app.include_router(access_api.router)
+    client = TestClient(app)
+    ids = _ids(client)
+
+    runbook = _upload(client, "technology", "runbook_test.txt")
+    client.patch(
+        f"/api/documents/{runbook}/policy",
+        headers=ADMIN,
+        json=_policy("DEPARTMENT", departments=[ids["TECH"]]),
+    )
+    salaries = _upload(client, "hr", "salaries_test.txt")
+    client.patch(
+        f"/api/documents/{salaries}/policy",
+        headers=ADMIN,
+        json=_policy("ROLE", roles=[ids["CEO"]]),
+    )
+    _upload(client, "public", "draft_test.txt")  # never approved
+
+    engineer = client.get("/api/access/summary", headers=ENGINEER)
+    assert engineer.status_code == 200, engineer.text
+    shelves = {shelf["code"]: shelf["documents"] for shelf in engineer.json()["departments"]}
+
+    # HR is listed (it owns an approved document) but shows nothing;
+    # the pending public draft is not listed at all.
+    assert set(shelves) == {"TECH", "HR"}
+    assert [item["id"] for item in shelves["TECH"]] == [runbook]
+    assert shelves["HR"] == []
+    # Approved but not indexed yet, so not searchable.
+    assert engineer.json()["searchable_count"] == 0
+
+    ceo = client.get("/api/access/summary", headers=ADMIN).json()
+    ceo_ids = {item["id"] for shelf in ceo["departments"] for item in shelf["documents"]}
+    assert ceo_ids == {runbook, salaries}
+
+    assert client.get("/api/access/summary", headers={"X-User-Email": "nobody@monke.ai"}).status_code == 401

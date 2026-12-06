@@ -69,6 +69,111 @@ def get_document_path(
     return path
 
 
+def write_document_index(
+    document: Document,
+    embedding_model: EmbeddingModel,
+    vector_store: ChromaVectorStore,
+    bm25_store: BM25Retriever,
+) -> int:
+    """
+    Load, chunk and embed one document, then replace its entries in both
+    search indexes. Returns the chunk count. Doesn't touch the database, so
+    the index rebuild script can reuse it.
+    """
+
+    path = get_document_path(
+        document
+    )
+
+    if not path.exists():
+        raise FileNotFoundError(
+            f"Document does not exist: {path}"
+        )
+
+    # ----------------------------------
+    # Load
+    # ----------------------------------
+    blocks = load_document(
+        path
+    )
+
+    # ----------------------------------
+    # Chunk
+    # ----------------------------------
+    chunks = chunk_document(
+        document=document,
+        blocks=blocks,
+    )
+
+    if not chunks:
+        raise ValueError(
+            f"No chunks generated for "
+            f"document {document.id}"
+        )
+
+    chunk_ids = [
+        chunk.chunk_id
+        for chunk in chunks
+    ]
+
+    texts = [
+        chunk.text
+        for chunk in chunks
+    ]
+
+    metadatas = [
+        chunk.chroma_metadata
+        for chunk in chunks
+    ]
+
+    # Include document identity in the embedding input.
+    # The stored/retrieved text remains the original chunk,
+    # but queries such as "compensation framework" can now
+    # semantically match a document whose filename/title carries
+    # that concept even when the exact word is not repeated in
+    # every spreadsheet chunk.
+    embedding_inputs = [
+        (
+            f"Document title: {document.title}\n"
+            f"Filename: {document.filename}\n"
+            f"Content:\n{text}"
+        )
+        for text in texts
+    ]
+
+    # ----------------------------------
+    # Embeddings
+    # ----------------------------------
+    embeddings = (
+        embedding_model.embed_documents(
+            embedding_inputs
+        )
+    )
+
+    # ----------------------------------
+    # Semantic index
+    # ----------------------------------
+    vector_store.replace_document(
+        document_id=document.id,
+        chunk_ids=chunk_ids,
+        texts=texts,
+        embeddings=embeddings,
+        metadatas=metadatas,
+    )
+
+    # ----------------------------------
+    # BM25 index
+    # ----------------------------------
+    bm25_store.replace_document(
+        document_id=document.id,
+        chunk_ids=chunk_ids,
+        texts=texts,
+        metadatas=metadatas,
+    )
+
+    return len(chunks)
+
+
 def index_document(
     db: Session,
     document: Document,
@@ -84,94 +189,11 @@ def index_document(
     db.flush()
 
     try:
-        path = get_document_path(
-            document
-        )
-
-        if not path.exists():
-            raise FileNotFoundError(
-                f"Document does not exist: {path}"
-            )
-
-        # ----------------------------------
-        # Load
-        # ----------------------------------
-        blocks = load_document(
-            path
-        )
-
-        # ----------------------------------
-        # Chunk
-        # ----------------------------------
-        chunks = chunk_document(
-            document=document,
-            blocks=blocks,
-        )
-
-        if not chunks:
-            raise ValueError(
-                f"No chunks generated for "
-                f"document {document.id}"
-            )
-
-        chunk_ids = [
-            chunk.chunk_id
-            for chunk in chunks
-        ]
-
-        texts = [
-            chunk.text
-            for chunk in chunks
-        ]
-
-        metadatas = [
-            chunk.chroma_metadata
-            for chunk in chunks
-        ]
-
-        # Include document identity in the embedding input.
-        # The stored/retrieved text remains the original chunk,
-        # but queries such as "compensation framework" can now
-        # semantically match a document whose filename/title carries
-        # that concept even when the exact word is not repeated in
-        # every spreadsheet chunk.
-        embedding_inputs = [
-            (
-                f"Document title: {document.title}\n"
-                f"Filename: {document.filename}\n"
-                f"Content:\n{text}"
-            )
-            for text in texts
-        ]
-
-        # ----------------------------------
-        # Embeddings
-        # ----------------------------------
-        embeddings = (
-            embedding_model.embed_documents(
-                embedding_inputs
-            )
-        )
-
-        # ----------------------------------
-        # Semantic index
-        # ----------------------------------
-        vector_store.replace_document(
-            document_id=document.id,
-            chunk_ids=chunk_ids,
-            texts=texts,
-            embeddings=embeddings,
-            metadatas=metadatas,
-        )
-
-        # ----------------------------------
-        # BM25 index
-        # ----------------------------------
-        bm25_store.replace_document(
-            document_id=document.id,
-            chunk_ids=chunk_ids,
-            texts=texts,
-            metadatas=metadatas,
+        chunk_count = write_document_index(
+            document,
+            embedding_model,
+            vector_store,
+            bm25_store,
         )
 
         indexed_at = datetime.now(timezone.utc)
@@ -216,7 +238,7 @@ def index_document(
             perf_counter() - started
         )
 
-        return len(chunks), elapsed
+        return chunk_count, elapsed
 
     except IndexingSkipped:
         raise

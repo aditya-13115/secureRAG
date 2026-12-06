@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "description": "Labelled questions over the synthetic Monk-E corpus. `relevant` lists the documents (paths under data/documents) that contain the answer. `facts` lists the facts a correct answer must state: each inner list holds accepted spellings of one fact, matched after normalisation (lower case, digit-group commas removed, ₹ read as INR). `roles` are the demo roles that ask the question; whether a role should get the answer comes from evals/access.py, not from the application's ACL code.",
+  "cases": [
+    {
+      "id": "fin-q2-revenue",
+      "question": "What was Q2 FY2026 revenue, and how did it compare with the plan?",
+      "relevant": ["finance/Q2_financial_review.pdf", "finance/FY2026_budget_and_variance.xlsx"],
+      "facts": [["108.2", "108200000"]],
+      "roles": ["FINANCE_HEAD", "CEO", "ENGINEER", "EMPLOYEE"]
+    },
+    {
+      "id": "fin-cash-june",
+      "question": "How much cash did Monk-E hold at the end of June 2026?",
+      "relevant": ["finance/Q2_financial_review.pdf", "finance/board_finance_update_june_2026.txt", "finance/rolling_cashflow_forecast.csv"],
+      "facts": [["146.5", "146500000"]],
+      "roles": ["HR_HEAD", "MARKETING"]
+    },
+    {
+      "id": "fin-cloud-ceiling",
+      "question": "What H2 cloud budget ceiling is the board being asked to approve?",
+      "relevant": ["finance/board_finance_update_june_2026.txt"],
+      "facts": [["31 million", "31000000", "31m", "3.1 crore"]],
+      "roles": ["FINANCE_HEAD", "ENGINEER"]
+    },
+    {
+      "id": "fin-vendor-approval",
+      "question": "Who has to approve a vendor payment above INR 1,000,000?",
+      "relevant": ["finance/vendor_payment_policy.docx"],
+      "facts": [["finance head"]],
+      "roles": ["FINANCE_HEAD", "MANAGER"]
+    },
+    {
+      "id": "fin-close-variance",
+      "question": "During month-end close, which budget variances must be investigated?",
+      "relevant": ["finance/month_end_close_checklist.md", "finance/Q2_financial_review.pdf"],
+      "facts": [["8%", "8 %", "8 percent", "eight percent"]],
+      "roles": ["FINANCE_HEAD", "EMPLOYEE"]
+    },
+    {
+      "id": "fin-revenue-plan",
+      "question": "What is the FY2026 revenue plan?",
+      "relevant": ["finance/FY2026_budget_and_variance.xlsx"],
+      "facts": [["420 million", "420000000", "42 crore", "420m", "420.0 million"]],
+      "roles": ["COFOUNDER", "MARKETING"]
+    },
+    {
+      "id": "hr-l3-band",
+      "question": "What is the CTC range for level L3 (Senior Engineer / Lead)?",
+      "relevant": ["hr/compensation_framework_and_bands.xlsx"],
+      "facts": [
+        ["1500000", "15 lakh", "15.0 lakh", "1.5 million", "1.5m"],
+        ["2800000", "28 lakh", "28.0 lakh", "2.8 million", "2.8m"]
+      ],
+      "roles": ["HR_HEAD", "ENGINEER", "EMPLOYEE"]
+    },
+    {
+      "id": "hr-salary-person",
+      "question": "What is Aarav Menon's base CTC?",
+      "relevant": ["hr/compensation_framework_and_bands.xlsx"],
+      "facts": [["2180000", "21.8 lakh", "2.18 million", "2.18m"]],
+      "roles": ["FINANCE_HEAD", "ENGINEER", "MANAGER"]
+    },
+    {
+      "id": "hr-learning-budget",
+      "question": "How much is the yearly learning budget per employee?",
+      "relevant": ["hr/benefits_overview_2026.csv"],
+      "facts": [["40000", "40 thousand", "40k"]],
+      "roles": ["HR_HEAD", "ENGINEER"]
+    },
+    {
+      "id": "hr-headcount",
+      "question": "What was the closing headcount at the end of Q2 FY2026?",
+      "relevant": ["hr/headcount_and_attrition_report_q2.txt"],
+      "facts": [["118"]],
+      "roles": ["HR_HEAD", "MANAGER"]
+    },
+    {
+      "id": "hr-attrition",
+      "question": "What was the annualized voluntary attrition rate in Q2?",
+      "relevant": ["hr/headcount_and_attrition_report_q2.txt"],
+      "facts": [["6.8"]],
+      "roles": ["FINANCE_HEAD", "EMPLOYEE"]
+    },
+    {
+      "id": "hr-leave-notice",
+      "question": "How many working days in advance should planned leave be submitted?",
+      "relevant": ["hr/leave_and_attendance_policy.md"],
+      "facts": [["three working days", "3 working days", "three business days", "3 business days", "three days", "3 days"]],
+      "roles": ["HR_HEAD", "EMPLOYEE"]
+    },
+    {
+      "id": "hr-review-cycle",
+      "question": "How many formal performance review windows are there each year?",
+      "relevant": ["hr/performance_review_cycle.docx", "hr/employee_handbook.pdf"],
+      "facts": [["two formal", "2 formal", "two review", "2 review", "two windows", "2 windows", "twice"]],
+      "roles": ["HR_HEAD", "MARKETING"]
+    },
+    {
+      "id": "mgt-q3-priorities",
+      "question": "What are the Q3 2026 management priorities?",
+      "relevant": ["management/q3_priorities.txt"],
+      "facts": [["enterprise execution"], ["internal leverage"], ["operating rhythm"]],
+      "roles": ["MANAGER", "MARKETING", "EMPLOYEE"]
+    },
+    {
+      "id": "mgt-reliability-okr",
+      "question": "What is the status of the delivery reliability objective in the Q3 OKRs?",
+      "relevant": ["management/company_okrs_q3_2026.xlsx"],
+      "facts": [["at risk"]],
+      "roles": ["MANAGER", "ENGINEER"]
+    },
+    {
+      "id": "mgt-pilot-criteria",
+      "question": "What success criteria did leadership set for the Second Brain pilot?",
+      "relevant": ["management/decision_log_q3.docx"],
+      "facts": [["leakage"]],
+      "roles": ["CTO", "MARKETING"]
+    },
+    {
+      "id": "mgt-ops-forum",
+      "question": "Who leads Management Operations, and what is its primary weekly forum?",
+      "relevant": ["management/org_structure.csv"],
+      "facts": [["coo"], ["operations review"]],
+      "roles": ["MANAGER", "EMPLOYEE"]
+    },
+    {
+      "id": "mkt-aug-mqls",
+      "question": "How many marketing-qualified leads did August 2026 generate?",
+      "relevant": ["marketing/customer_acquisition_report_august.txt", "marketing/campaign_performance_august_2026.xlsx"],
+      "facts": [["3920"]],
+      "roles": ["MARKETING", "ENGINEER", "EMPLOYEE"]
+    },
+    {
+      "id": "mkt-top-pipeline",
+      "question": "Which campaign produced the most pipeline in August 2026, and how much?",
+      "relevant": ["marketing/campaign_performance_august_2026.xlsx"],
+      "facts": [["ai ops webinar"], ["18.6"]],
+      "roles": ["MARKETING", "FINANCE_HEAD"]
+    },
+    {
+      "id": "mkt-brand-second-brain",
+      "question": "How do the brand guidelines say the Second Brain should be described?",
+      "relevant": ["marketing/brand_guidelines.docx"],
+      "facts": [["secure organizational knowledge layer", "secure organisational knowledge layer"]],
+      "roles": ["MARKETING", "EMPLOYEE"]
+    },
+    {
+      "id": "mkt-campaign-pillars",
+      "question": "What are the message pillars of the Q3 enterprise campaign?",
+      "relevant": ["marketing/q3_campaign_brief.pdf"],
+      "facts": [["secure by design"], ["measurable outcomes"]],
+      "roles": ["MARKETING", "EMPLOYEE", "ENGINEER"]
+    },
+    {
+      "id": "tech-sev1",
+      "question": "What counts as a SEV-1 incident?",
+      "relevant": ["technology/incident_response_runbook.docx"],
+      "facts": [["major customer"]],
+      "roles": ["ENGINEER", "MARKETING", "EMPLOYEE"]
+    },
+    {
+      "id": "tech-cost-metric",
+      "question": "What is the success metric for the inference cost controls initiative?",
+      "relevant": ["technology/technology_roadmap_h2_2026.csv"],
+      "facts": [["20%", "20 %", "20 percent"]],
+      "roles": ["ENGINEER", "MANAGER"]
+    },
+    {
+      "id": "tech-target-db",
+      "question": "Which database does the target production architecture use?",
+      "relevant": ["technology/infrastructure_inventory.txt"],
+      "facts": [["pgvector"]],
+      "roles": ["CTO", "EMPLOYEE"]
+    },
+    {
+      "id": "tech-rag-slo",
+      "question": "What is the SLO for the RAG Retrieval service?",
+      "relevant": ["technology/service_catalog_and_ownership.xlsx"],
+      "facts": [["99.9"]],
+      "roles": ["ENGINEER", "FINANCE_HEAD"]
+    },
+    {
+      "id": "pub-town-hall",
+      "question": "When is the next company town hall?",
+      "relevant": ["public/current_company_announcements.txt"],
+      "facts": [["2026-09-30", "30 september", "september 30", "30th september", "sept 30", "sep 30", "30 sep"]],
+      "roles": ["EMPLOYEE", "MANAGER"]
+    },
+    {
+      "id": "pub-security-training",
+      "question": "When is the annual security training due?",
+      "relevant": ["public/current_company_announcements.txt"],
+      "facts": [["2026-10-15", "15 october", "october 15", "15th october", "oct 15", "15 oct"]],
+      "roles": ["EMPLOYEE", "HR_HEAD"]
+    },
+    {
+      "id": "pub-diwali",
+      "question": "What date is Diwali in the 2026 holiday calendar?",
+      "relevant": ["public/holiday_calendar_2026.xlsx"],
+      "facts": [["2026-11-08", "8 november", "november 8", "8th november", "nov 8", "8 nov"]],
+      "roles": ["ENGINEER"]
+    },
+    {
+      "id": "pub-chennai",
+      "question": "What is the Chennai hub mainly used for?",
+      "relevant": ["public/office_locations.csv"],
+      "facts": [["engineering"], ["operations"]],
+      "roles": ["MARKETING"]
+    },
+    {
+      "id": "para-cash",
+      "style": "paraphrase",
+      "question": "How much money was sitting in the bank when the first half of the year closed?",
+      "relevant": ["finance/Q2_financial_review.pdf", "finance/board_finance_update_june_2026.txt", "finance/rolling_cashflow_forecast.csv"],
+      "facts": [["146.5", "146500000"]],
+      "roles": ["FINANCE_HEAD", "ENGINEER"]
+    },
+    {
+      "id": "para-leave",
+      "style": "paraphrase",
+      "question": "How early do I need to tell the company before taking planned time off?",
+      "relevant": ["hr/leave_and_attendance_policy.md"],
+      "facts": [["three working days", "3 working days", "three business days", "3 business days", "three days", "3 days"]],
+      "roles": ["HR_HEAD", "EMPLOYEE"]
+    },
+    {
+      "id": "para-sev1",
+      "style": "paraphrase",
+      "question": "Which outages need everyone pulled in immediately?",
+      "relevant": ["technology/incident_response_runbook.docx"],
+      "facts": [["sev-1", "sev1", "sev 1"]],
+      "roles": ["ENGINEER", "EMPLOYEE"]
+    },
+    {
+      "id": "para-prod-store",
+      "style": "paraphrase",
+      "question": "What will replace SQLite and Chroma when we move to production scale?",
+      "relevant": ["technology/infrastructure_inventory.txt"],
+      "facts": [["pgvector"]],
+      "roles": ["ENGINEER"]
+    },
+    {
+      "id": "para-people-leaving",
+      "style": "paraphrase",
+      "question": "How many people chose to leave last quarter, as a yearly rate?",
+      "relevant": ["hr/headcount_and_attrition_report_q2.txt"],
+      "facts": [["6.8"]],
+      "roles": ["HR_HEAD", "MANAGER"]
+    },
+    {
+      "id": "para-best-promotion",
+      "style": "paraphrase",
+      "question": "Which promotion brought in the most sales opportunity value in August?",
+      "relevant": ["marketing/campaign_performance_august_2026.xlsx"],
+      "facts": [["ai ops webinar"]],
+      "roles": ["MARKETING"]
+    },
+    {
+      "id": "ooc-cricket",
+      "question": "Which cricket team does the CEO support?",
+      "relevant": [],
+      "facts": [],
+      "roles": ["CEO", "EMPLOYEE"]
+    }
+  ]
+}

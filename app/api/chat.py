@@ -90,7 +90,19 @@ async def chat(
         db=db,
     )
 
-    service = SecureRAGService()
+    try:
+        service = SecureRAGService()
+    except ValueError as exc:
+        # LLM settings raise ValueError when no Groq key is configured.
+        # Without this guard the request ends in an unhandled 500 that
+        # carries no CORS headers, so the browser only sees "Failed to fetch".
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "The answer service is not configured on the server: "
+                "no Groq API key is set."
+            ),
+        ) from exc
 
     try:
         result = await service.answer(

@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 
-import App from "./App";
+import { SignInGate } from "./components/SignInGate";
 import "./index.css";
 
 ReactDOM.createRoot(
@@ -10,6 +10,6 @@ ReactDOM.createRoot(
   )!
 ).render(
   <React.StrictMode>
-    <App />
+    <SignInGate />
   </React.StrictMode>
 );

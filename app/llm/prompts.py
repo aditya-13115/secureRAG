@@ -190,11 +190,36 @@ GENERAL INSTRUCTIONS:
     return messages, source_map
 
 
+# gpt-oss models often cite in their native style, e.g. "【S1】" or
+# "【S1†L3-L5】", instead of the "[S1]" the prompt asks for.
+_FULLWIDTH_CITATION = re.compile(r"【\s*S(\d+)(?:\s*[†‡:][^】]*)?\s*】")
+
+# "[S1, S2]" / "[S1; S3]" / "[S1, 2]" in one bracket.
+_GROUPED_CITATION = re.compile(r"\[\s*S\d+(?:\s*[,;]\s*S?\d+)+\s*\]")
+
+
+def normalize_citation_markers(answer: str) -> str:
+    """Rewrite other citation spellings into separate [S#] markers."""
+
+    answer = _FULLWIDTH_CITATION.sub(
+        lambda match: f"[S{match.group(1)}]",
+        answer,
+    )
+
+    return _GROUPED_CITATION.sub(
+        lambda match: "".join(
+            f"[S{number}]"
+            for number in re.findall(r"\d+", match.group(0))
+        ),
+        answer,
+    )
+
+
 def sanitize_citations(
     answer: str,
     source_map: dict[str, SearchResult],
 ) -> str:
-    """Remove [S#] markers that are not present in the source map."""
+    """Normalise citation markers and drop those not in the source map."""
 
     def replace(match: re.Match[str]) -> str:
         source_id = f"S{match.group(1)}"
@@ -202,4 +227,8 @@ def sanitize_citations(
             return f"[{source_id}]"
         return ""
 
-    return re.sub(r"\[S(\d+)\]", replace, answer)
+    return re.sub(
+        r"\[S(\d+)\]",
+        replace,
+        normalize_citation_markers(answer),
+    )

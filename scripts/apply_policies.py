@@ -93,30 +93,18 @@ def main():
         )
 
     # --------------------------------------------------------
-    # Marketing internal
-    # IDs 19,20,22
+    # Marketing: marketing department only (all six files,
+    # including campaigns, the Q3 brief and the social calendar)
+    # IDs 19-24
     # Department ID = 5
     # --------------------------------------------------------
 
-    for document_id in [19, 20, 22]:
+    for document_id in range(19, 25):
         apply_policy(
             document_id=document_id,
             classification="INTERNAL",
             access_scope="DEPARTMENT",
             department_ids=[5],
-        )
-
-    # --------------------------------------------------------
-    # Marketing public
-    # Everyone
-    # IDs 21,23,24
-    # --------------------------------------------------------
-
-    for document_id in [21, 23, 24]:
-        apply_policy(
-            document_id=document_id,
-            classification="PUBLIC_INTERNAL",
-            access_scope="PUBLIC",
         )
 
     # --------------------------------------------------------

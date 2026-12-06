@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import logging
 from pathlib import Path
+from types import SimpleNamespace
 
 from fastapi import (
     APIRouter,
@@ -15,6 +17,7 @@ from fastapi import (
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
+from app.auth.acl import can_access
 from app.auth.users import require_policy_admin
 from app.db.audit import parse_audit_details, record_audit
 from app.db.database import SessionLocal, get_db
@@ -33,6 +36,8 @@ from app.ingestion.file_registry import (
 )
 from app.ingestion.manager import get_ingestion_manager
 from app.schemas.documents import (
+    AccessPreviewResponse,
+    AudienceEntry,
     AuditLogResponse,
     DeleteResponse,
     DocumentDetail,
@@ -40,9 +45,12 @@ from app.schemas.documents import (
     DocumentSummary,
     IngestionStatusResponse,
     PolicyOptions,
+    ReaderSummary,
     UploadResponse,
 )
 
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(
     prefix="/api/documents",
@@ -67,6 +75,48 @@ def _identity(user: User | None) -> dict | None:
         "role": user.role.code,
         "department": user.department.code,
     }
+
+
+def _active_users(db: Session) -> list[User]:
+    return list(
+        db.execute(
+            select(User)
+            .options(
+                selectinload(User.role),
+                selectinload(User.department),
+            )
+            .where(User.is_active.is_(True))
+            .order_by(User.full_name)
+        ).scalars().all()
+    )
+
+
+def _readers(document, users: list[User]) -> list[ReaderSummary]:
+    """
+    People who may read the document, decided by the same can_access()
+    check that guards retrieval, so the admin view can't drift from it.
+    """
+
+    readers = []
+
+    for user in users:
+        if not can_access(user, document):
+            continue
+
+        identity = _identity(user)
+        assert identity is not None
+        readers.append(
+            ReaderSummary(
+                **identity,
+                via=(
+                    "GLOBAL"
+                    if user.role.is_global_access
+                    else document.access_scope
+                ),
+            )
+        )
+
+    return readers
 
 
 def _load_document(
@@ -122,8 +172,35 @@ def _summary(document: Document) -> DocumentSummary:
     )
 
 
-def _detail(document: Document) -> DocumentDetail:
+def _audience(document: Document) -> list[AudienceEntry]:
+    """Who the policy names, in the terms an admin chose them."""
+
+    if document.access_scope == "DEPARTMENT":
+        return [
+            AudienceEntry(kind="department", code=item.code, name=item.name)
+            for item in sorted(document.allowed_departments, key=lambda item: item.name)
+        ]
+    if document.access_scope == "ROLE":
+        return [
+            AudienceEntry(kind="role", code=item.code, name=item.name)
+            for item in sorted(document.allowed_roles, key=lambda item: item.name)
+        ]
+    if document.access_scope == "USER":
+        return [
+            AudienceEntry(kind="user", name=item.full_name)
+            for item in sorted(document.allowed_users, key=lambda item: item.full_name)
+        ]
+    return []
+
+
+def _detail(
+    document: Document,
+    users: list[User],
+) -> DocumentDetail:
     summary = _summary(document)
+    readers = _readers(document, users)
+    summary.reader_count = len(readers)
+    summary.audience = _audience(document)
     audit_logs = []
 
     for log in sorted(
@@ -182,6 +259,7 @@ def _detail(document: Document) -> DocumentDetail:
                 for user in document.allowed_users
             ],
         },
+        readers=readers,
         audit_logs=audit_logs,
         filesystem={
             "path": safe_path,
@@ -250,6 +328,9 @@ def list_documents(
             selectinload(Document.created_by_user),
             selectinload(Document.policy_updated_by_user),
             selectinload(Document.deleted_by_user),
+            selectinload(Document.allowed_roles),
+            selectinload(Document.allowed_departments),
+            selectinload(Document.allowed_users),
         )
         .order_by(Document.updated_at.desc())
     )
@@ -263,10 +344,16 @@ def list_documents(
         .all()
     )
 
-    return [
-        _summary(document)
-        for document in documents
-    ]
+    users = _active_users(db)
+    summaries = []
+
+    for document in documents:
+        summary = _summary(document)
+        summary.reader_count = len(_readers(document, users))
+        summary.audience = _audience(document)
+        summaries.append(summary)
+
+    return summaries
 
 
 @router.get(
@@ -320,6 +407,65 @@ def get_policy_options(
             }
             for user in users
         ],
+    )
+
+
+# ============================================================
+# ACCESS PREVIEW
+# ============================================================
+
+
+def _find_all(db: Session, model, ids: list[int], label: str) -> list:
+    if not ids:
+        return []
+
+    rows = db.execute(
+        select(model).where(model.id.in_(ids))
+    ).scalars().all()
+
+    missing = set(ids) - {row.id for row in rows}
+    if missing:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Unknown {label} IDs: {sorted(missing)}",
+        )
+
+    return list(rows)
+
+
+@router.post(
+    "/access-preview",
+    response_model=AccessPreviewResponse,
+)
+def preview_access(
+    policy: DocumentPolicyUpdate,
+    db: Session = Depends(get_db),
+    _: User = Depends(require_policy_admin),
+):
+    """
+    POST /api/documents/access-preview
+
+    Who would be able to read a document under this policy once it is
+    approved. Nothing is written; the draft is checked with can_access().
+    """
+
+    draft = SimpleNamespace(
+        access_scope=policy.access_scope,
+        # Any approved, non-deleted status; can_access only rejects
+        # pending and deleted documents.
+        status="READY_FOR_INGESTION",
+        allowed_departments=_find_all(
+            db, Department, policy.department_ids, "department"
+        ),
+        allowed_roles=_find_all(db, Role, policy.role_ids, "role"),
+        allowed_users=_find_all(db, User, policy.user_ids, "user"),
+    )
+
+    users = _active_users(db)
+
+    return AccessPreviewResponse(
+        readers=_readers(draft, users),
+        total_users=len(users),
     )
 
 
@@ -445,6 +591,8 @@ async def upload_document(
             target.unlink(missing_ok=True)
         raise
     except Exception:
+        # The client gets a generic message; keep the cause in the server log.
+        logger.exception("Upload of %s failed while registering", target.name)
         if target.exists():
             target.unlink(missing_ok=True)
         db.rollback()
@@ -461,7 +609,7 @@ async def upload_document(
     assert document is not None
 
     return UploadResponse(
-        document=_detail(document),
+        document=_detail(document, _active_users(db)),
         ingestion_queued=False,
     )
 
@@ -491,7 +639,7 @@ def get_document(
             detail="Document not found.",
         )
 
-    return _detail(document)
+    return _detail(document, _active_users(db))
 
 
 # ============================================================
@@ -631,7 +779,7 @@ def update_document_policy(
     document = _load_document(db, document.id)
     assert document is not None
 
-    detail = _detail(document)
+    detail = _detail(document, _active_users(db))
     # Keep queue information visible to the frontend through the audit/state;
     # actual background processing status is available from /ingestion/status.
     _ = queued
@@ -690,7 +838,7 @@ def reindex_document(
 
     refreshed = _load_document(db, document.id)
     assert refreshed is not None
-    return _detail(refreshed)
+    return _detail(refreshed, _active_users(db))
 
 
 # ============================================================

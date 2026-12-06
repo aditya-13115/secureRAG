@@ -79,6 +79,24 @@ class IdentitySummary(BaseModel):
     department: str
 
 
+class ReaderSummary(IdentitySummary):
+    # Why this person can read it: GLOBAL (leadership role) or the
+    # document's scope (PUBLIC / DEPARTMENT / ROLE / USER).
+    via: str
+
+
+class AudienceEntry(BaseModel):
+    # One department, role or person named by the document's policy.
+    kind: Literal["department", "role", "user"]
+    code: str | None = None
+    name: str
+
+
+class AccessPreviewResponse(BaseModel):
+    readers: list[ReaderSummary]
+    total_users: int
+
+
 class ACLSummary(BaseModel):
     roles: list[dict]
     departments: list[dict]
@@ -116,10 +134,15 @@ class DocumentSummary(BaseModel):
     deleted_by: IdentitySummary | None = None
     deleted_at: str | None = None
     owner_department: dict
+    # Active users who may read it now, and the departments, roles or
+    # people its policy names (set on list and detail responses).
+    reader_count: int | None = None
+    audience: list[AudienceEntry] | None = None
 
 
 class DocumentDetail(DocumentSummary):
     acl: ACLSummary
+    readers: list[ReaderSummary] = Field(default_factory=list)
     audit_logs: list[AuditLogResponse]
     filesystem: dict
 

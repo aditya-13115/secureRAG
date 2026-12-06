@@ -83,6 +83,37 @@ export interface AdminDocument {
     code: string;
     name: string;
   };
+  /** Active people who may read it now. */
+  reader_count: number | null;
+  /** Departments, roles or people the policy names. */
+  audience: AudienceEntry[] | null;
+}
+
+export interface AudienceEntry {
+  kind: "department" | "role" | "user";
+  code: string | null;
+  name: string;
+}
+
+/** A person who may read a document, and why (GLOBAL or the document's scope). */
+export interface Reader extends IdentitySummary {
+  via: string;
+}
+
+export interface AccessPreview {
+  readers: Reader[];
+  total_users: number;
+}
+
+/** What the current identity can search, per owning department. */
+export interface AccessSummary {
+  email: string;
+  searchable_count: number;
+  departments: Array<{
+    code: string;
+    name: string;
+    documents: Array<{ id: number; title: string; status: string }>;
+  }>;
 }
 
 export interface DocumentDetail extends AdminDocument {
@@ -98,6 +129,7 @@ export interface DocumentDetail extends AdminDocument {
       department: string;
     }>;
   };
+  readers: Reader[];
   audit_logs: Array<{
     id: number;
     action: string;
@@ -144,4 +176,92 @@ export interface IngestionStatus {
   } | null;
   last_error: string | null;
   last_finished_at: number | null;
+}
+
+/* Evals (GET /api/evals/latest). Rates are 0-1, null when unmeasured. */
+
+export interface RetrievalMethodScore {
+  method: string;
+  hit_at_1: number | null;
+  hit_at_3: number | null;
+  hit_at_5: number | null;
+  hit_at_8: number | null;
+  recall: number | null;
+  mrr: number | null;
+  leaked_chunks: number;
+  denied_hits: number;
+}
+
+export interface RetrievalEval {
+  run_at: string;
+  file: string;
+  top_k: number;
+  candidate_k: number;
+  questions: number;
+  pairs: number;
+  allowed_pairs: number;
+  denied_pairs: number;
+  methods: RetrievalMethodScore[];
+  by_style: Array<{ style: string; pairs: number; hit_at_1: number | null; hit_at_8: number | null; mrr: number | null }>;
+  control_denied_pairs: number;
+  control_would_find: number;
+  acl_mismatches: number;
+  changed_since: boolean;
+}
+
+export type EvalExpected = "answer" | "refuse" | "no_answer";
+export type EvalVerdict = "correct" | "missed" | "refused_allowed" | "refused" | "not_refused" | "leak";
+
+export interface EvalPair {
+  case: string;
+  role: string;
+  question: string;
+  style: string;
+  relevant: string[];
+  expected: EvalExpected;
+  verdict: EvalVerdict;
+  answer: string;
+  citations: Array<{ source_id: string; document: string }>;
+  facts_stated: number;
+  facts_total: number;
+  reached_model: boolean;
+  latency_ms: number | null;
+}
+
+export interface EndToEndEval {
+  run_at: string;
+  file: string;
+  model: string | null;
+  top_k: number;
+  pairs: number;
+  llm_calls: number;
+  total_tokens: number;
+  errors: number;
+  allowed_pairs: number;
+  correct: number | null;
+  fact_recall: number | null;
+  cites_answer_document: number | null;
+  refused_although_allowed: number;
+  by_style: Array<{ style: string; pairs: number; correct: number | null }>;
+  denied_pairs: number;
+  leaked_facts: number;
+  refused_cleanly: number | null;
+  not_in_corpus_pairs: number;
+  not_in_corpus_refused: number | null;
+  restricted_citations: number;
+  restricted_retrievals: number;
+  results: EvalPair[];
+  changed_since: boolean;
+}
+
+export interface EvalsReport {
+  retrieval: RetrievalEval | null;
+  end_to_end: EndToEndEval | null;
+  unscored_run: boolean;
+}
+
+/** GET /api/auth/session. `required` is false when the server has no APP_PASSWORD. */
+export interface SessionStatus {
+  required: boolean;
+  signed_in: boolean;
 }

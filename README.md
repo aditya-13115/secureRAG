@@ -18,12 +18,14 @@ This repository currently contains a working prototype with:
 - Groq LLM generation
 - Multiple Groq API key rotation/failover
 - Citation-aware answers
-- React + TypeScript + Vite + Tailwind frontend
+- React + TypeScript + Vite frontend
 - Demo role switching to demonstrate permission boundaries
 - Admin-only Policy & Document Control console
 - File upload, policy approval, re-index and delete workflows
 - Document metadata, ACL and audit visibility
 - Background ingestion worker for chunking, embeddings, Chroma and BM25 indexing
+- Leadership-only Evals tab with the latest retrieval and end-to-end eval results (see `evals/README.md`)
+- Optional shared-password sign-in for hosted copies, and a free Render blueprint (`render.yaml`)
 
 Chat history/memory is intentionally not implemented at this stage. Each chat request is stateless.
 
@@ -343,6 +345,8 @@ The prototype uses:
 sentence-transformers/all-MiniLM-L6-v2
 ```
 
+It runs through ONNX Runtime (Chroma's build of the model, downloaded once into `data/models/`), not PyTorch. The vectors match the sentence-transformers version (cosine 1.000000 on every indexed chunk, identical top-8 results for every eval question), and the backend needs about half the memory, so it fits a 512 MB host.
+
 The document chunks are embedded and stored in Chroma. The query is embedded with the same model and searched using cosine distance.
 
 ### BM25 retrieval
@@ -443,13 +447,15 @@ The frontend renders the corresponding source information below the answer.
 
 ## 9. Frontend
 
-The frontend is a React + TypeScript + Vite application with Tailwind CSS and Lucide icons.
+The frontend is a React + TypeScript + Vite application with plain CSS (fonts, design tokens and component styles in `src/styles/`) and Lucide icons.
 
 The UI is designed as an internal enterprise knowledge console rather than a generic consumer chatbot.
 
 The demo identity panel allows you to switch between the seeded roles. The selected role automatically changes the associated demo user. Authorized roles also see the Policy & Document Control console for document administration.
 
 For demonstration, changing the identity changes the `X-User-Email` header sent to the backend. The actual authorization decision is still performed by the backend ACL layer.
+
+When the server has an `APP_PASSWORD`, a sign-in page asks for that one shared password first (see section 14). After signing in, the identity menu works as above and also holds **Sign out**. The password keeps strangers out of a hosted copy; it doesn't identify the person, so anyone who has it can pick any identity, the CEO included.
 
 Typical demo flow:
 
@@ -610,14 +616,18 @@ secureRAG/
 │   │
 │   ├── api/
 │   │   ├── __init__.py
+│   │   ├── access.py
+│   │   ├── auth.py           (sign-in routes)
 │   │   ├── chat.py
 │   │   ├── documents.py
+│   │   ├── evals.py
 │   │   └── health.py
 │   │
 │   ├── auth/
 │   │   ├── __init__.py
 │   │   ├── users.py
-│   │   └── acl.py
+│   │   ├── acl.py
+│   │   └── session.py        (shared-password sign-in)
 │   │
 │   ├── db/
 │   │   ├── __init__.py
@@ -677,14 +687,16 @@ secureRAG/
 ├── frontend/
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── AccessPanel.tsx
-│   │   │   ├── AdminConsole.tsx
+│   │   │   ├── ask/          (Ask screen, answer text, sources, clearance rail)
+│   │   │   ├── documents/    (Documents, Add document, access editor, readers)
+│   │   │   ├── evals/        (Evals screen and question-by-role grid)
 │   │   │   ├── ChatComposer.tsx
-│   │   │   ├── ChatMessage.tsx
-│   │   │   ├── SourceCard.tsx
-│   │   │   └── TopBar.tsx
+│   │   │   ├── Header.tsx
+│   │   │   └── ...
 │   │   ├── data/
+│   │   ├── hooks/
 │   │   ├── lib/
+│   │   ├── styles/
 │   │   ├── types/
 │   │   ├── App.tsx
 │   │   └── main.tsx
@@ -692,7 +704,11 @@ secureRAG/
 │   ├── package.json
 │   └── vite.config.ts
 │
+├── evals/                (retrieval and end-to-end evals; results/ is git-ignored)
+│
 ├── scripts/
+│   ├── apply_policies.py
+│   ├── build_indexes.py
 │   ├── test_chat.py
 │   └── test_retrieval.py
 │
@@ -709,6 +725,7 @@ secureRAG/
 ├── .gitignore
 ├── monke_second_brain.db
 ├── pyproject.toml
+├── render.yaml
 └── uv.lock
 ```
 
@@ -734,7 +751,7 @@ They can be rebuilt by the indexing pipeline.
 - Python 3.13+
 - `uv`
 - SQLite
-- Sentence Transformers
+- ONNX Runtime (installed with Chroma) for the embedding model
 - Chroma
 - FastAPI
 - SQLAlchemy
@@ -789,6 +806,15 @@ You can also use one key:
 ```env
 GROQ_API_KEY=gsk_your_key
 ```
+
+Sign-in (optional locally, required when hosted):
+
+```env
+APP_PASSWORD=choose-a-long-shared-password
+SESSION_SECRET=any-long-random-string
+```
+
+With `APP_PASSWORD` empty there is no sign-in page, as before. With it set, every `/api` route except `/api/auth/*` needs the session cookie that the right password sets (HttpOnly, 7 days). Changing the password signs everyone out. Ten wrong passwords from one address make it wait up to 10 minutes. On Render (`RENDER=true`) or with `REQUIRE_LOGIN=true`, the server refuses to start without a password. A real environment variable wins over `.env`.
 
 For the current prototype, `GROQ_API_KEYS` is preferred.
 
@@ -1343,6 +1369,7 @@ uv run python -m app.db.seed
 uv run uvicorn app.main:app --reload
 uv run python -m app.ingestion.watcher        # optional: direct filesystem changes
 uv run python -m app.retrieval.indexer
+uv run python scripts/build_indexes.py        # rebuild Chroma + BM25 for every INDEXED document (fresh clone)
 ```
 
 ## Tests
@@ -1375,6 +1402,40 @@ npm run dev
 cd frontend
 npm run build
 ```
+
+---
+
+
+# 31. Deploying on Render (free)
+
+`render.yaml` is a Blueprint for one free web service that serves both the API and the built website from the same address, so there's no CORS setup and no separate frontend host. (Vercel's free plan is for non-commercial use only, and its functions can't hold this backend.)
+
+1. Push the repository to GitHub (the Render account needs access to it).
+2. In Render: **New > Blueprint**, pick the repository. Render reads `render.yaml`.
+3. Fill in the two values it asks for:
+   - `APP_PASSWORD`: the shared sign-in password. Use a long one; anyone with it can use the app as any identity.
+   - `GROQ_API_KEYS`: comma-separated Groq keys, as in `.env.example`.
+
+   `SESSION_SECRET` is generated for you.
+4. Deploy. The build installs the locked Python packages (`uv sync --locked --no-dev`), builds the website, downloads the embedding model and rebuilds the search index (`scripts/build_indexes.py`), so a fresh clone is searchable as soon as it starts.
+
+What the free plan means for this app:
+
+- 512 MB of memory. With the ONNX model loaded and 36 searches run, the backend peaked at 274 MB (measured on Windows; Linux differs a little).
+- It sleeps after 15 minutes without traffic and takes about a minute to wake.
+- The disk is reset on every restart, deploy or wake-up. Uploads, access changes and history made in the hosted copy are lost, and the app goes back to the database and documents in the repository. To keep changes, use a paid instance with a disk, or commit the changes to the repository.
+- Asking questions uses your Groq keys.
+
+To run the same single-service setup locally:
+
+```powershell
+npm run build --prefix frontend
+uv run python scripts/build_indexes.py
+$env:APP_PASSWORD = "choose-a-password"
+uv run uvicorn app.main:app --port 8000
+```
+
+Then open `http://127.0.0.1:8000`.
 
 ---
 

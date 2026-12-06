@@ -1,0 +1,82 @@
+/*
+ * SecureRAG design tokens: Graphite direction, round corners,
+ * Bricolage Grotesque headings with Figtree text (chosen 2026-12-06 in the
+ * design lab). Components read only these variables.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces and lines */
+  --bg: #1e1f22;
+  --surface: #25272b;
+  --surface-2: #2d3035;
+  --line: #383b41;
+  --line-strong: #4b4f57;
+
+  /* Text */
+  --ink: #edeae4;
+  --ink-2: #bdb8af;
+  --ink-3: #969188;
+
+  /* Accent (brass) */
+  --accent: #d8a847;
+  --accent-ink: #1e1f22;
+  --accent-soft: rgb(216 168 71 / 0.14);
+  --accent-2: #e5bd67;
+  --focus: #e7be63;
+
+  /* States */
+  --ok: #7ccf9c;
+  --ok-soft: rgb(124 207 156 / 0.13);
+  --info: #8db4f2;
+  --info-soft: rgb(141 180 242 / 0.13);
+  --warn: #e8b04a;
+  --warn-soft: rgb(232 176 74 / 0.14);
+  --danger: #f08a7e;
+  --danger-soft: rgb(240 138 126 / 0.13);
+
+  /* Classification labels */
+  --cls-public: #7ccf9c;
+  --cls-public-internal: #6cc9c4;
+  --cls-internal: #8db4f2;
+  --cls-confidential: #e8b04a;
+  --cls-restricted: #f08a7e;
+
+  /* Type */
+  --font-ui: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque", "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --display-weight: 680;
+  --display-tracking: -0.02em;
+  --fs-xs: 12px;
+  --fs-sm: 13.5px;
+  --fs-md: 15px;
+  --fs-lg: 18px;
+  --fs-xl: 24px;
+  --fs-2xl: 32px;
+  --lh-body: 1.6;
+  --measure: 68ch;
+
+  /* Corners: round */
+  --r-1: 8px;
+  --r-2: 12px;
+  --r-3: 18px;
+  --r-btn: 12px;
+
+  /* Layout */
+  --header-h: 56px;
+  --rail-w: 268px;
+  --sources-w: 304px;
+
+  /* Motion: full */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --spring: linear(0, 0.06 4%, 0.24 9%, 0.79 22%, 0.98 30%, 1.03 37%, 1.02 47%, 1);
+  --dur-1: 160ms;
+  --dur-2: 240ms;
+  --dur-3: 360ms;
+
+  --shadow-pop: 0 18px 40px -16px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.3);
+  --hatch-a: color-mix(in srgb, var(--ink-3) 22%, transparent);
+  --hatch-b: transparent;
+}

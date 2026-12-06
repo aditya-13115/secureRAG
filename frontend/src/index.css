@@ -1,23 +1,10 @@
-@import "tailwindcss";
-
-:root {
-  font-family:
-    Inter,
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
-
-  color-scheme: dark;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-}
-
-* {
-  box-sizing: border-box;
-}
+/*
+ * Global styles. The app's look lives in styles/: self-hosted fonts, design
+ * tokens, then component styles (in @layer components).
+ */
+@import "./styles/fonts.css";
+@import "./styles/tokens.css";
+@import "./styles/app.css";
 
 html,
 body,
@@ -28,65 +15,29 @@ body,
 }
 
 html {
-  background: #080a0d;
+  background: var(--bg);
 }
 
 body {
   min-width: 320px;
   overflow: hidden;
-  background:
-    radial-gradient(
-      circle at 50% -10%,
-      rgba(52, 211, 153, 0.055),
-      transparent 32%
-    ),
-    #080a0d;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+}
+
+#root {
+  height: 100dvh;
 }
 
 /* Scrollbars */
 
 * {
   scrollbar-width: thin;
-  scrollbar-color:
-    rgba(255, 255, 255, 0.08)
-    transparent;
-}
-
-*::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-*::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-*::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-  background: rgba(
-    255,
-    255,
-    255,
-    0.08
-  );
-}
-
-*::-webkit-scrollbar-thumb:hover {
-  background: rgba(
-    255,
-    255,
-    255,
-    0.14
-  );
+  scrollbar-color: var(--line-strong) transparent;
 }
 
 ::selection {
-  background: rgba(
-    52,
-    211,
-    153,
-    0.18
-  );
-
-  color: white;
+  background: var(--accent-soft);
+  color: var(--ink);
 }

@@ -1,0 +1,44 @@
+# Render Blueprint: one free web service that serves both the API and the
+# website (frontend/dist), so there's one origin and no CORS to set up.
+#
+# Render dashboard > New > Blueprint > pick this repository. Render asks for
+# the values marked `sync: false`. See README "Deploying on Render".
+#
+# Free plan limits: 512 MB RAM, sleeps after 15 minutes without traffic (about
+# a minute to wake), and the disk resets on every restart or deploy, so
+# uploads, access changes and history go back to what's in the repository.
+services:
+  - type: web
+    name: securerag
+    runtime: python
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    # Python comes from .python-version (3.13). The build installs the
+    # locked packages, builds the website, then builds the search index and
+    # downloads the embedding model into data/ (neither is in git).
+    buildCommand: >-
+      uv sync --locked --no-dev &&
+      node --version &&
+      npm ci --prefix frontend &&
+      npm run build --prefix frontend &&
+      .venv/bin/python scripts/build_indexes.py
+    startCommand: .venv/bin/python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"
+    envVars:
+      # The shared sign-in password. The app refuses to start on Render
+      # without one.
+      - key: APP_PASSWORD
+        sync: false
+      # Signs the sign-in cookie. Changing APP_PASSWORD also signs everyone out.
+      - key: SESSION_SECRET
+        generateValue: true
+      # Comma-separated Groq keys, as in .env.example.
+      - key: GROQ_API_KEYS
+        sync: false
+      - key: REQUIRE_LOGIN
+        value: "true"
+      # Vite 8 needs Node 20.19+ or 22.12+.
+      - key: NODE_VERSION
+        value: "24"
+      - key: PYTHONUNBUFFERED
+        value: "1"

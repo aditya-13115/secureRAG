@@ -1,27 +1,66 @@
 import type {
+  AccessPreview,
+  AccessSummary,
   AdminDocument,
   ChatRequest,
   ChatResponse,
   DocumentDetail,
+  EvalsReport,
   IngestionStatus,
   PolicyOptions,
+  SessionStatus,
 } from "../types";
 
+import { describeErrorBody, isLoginRequired } from "./errors";
+import type { PolicyPayload } from "./policy";
+
+export type { PolicyPayload } from "./policy";
+
+// In development the API runs beside Vite on port 8000 (same host, so the
+// sign-in cookie is sent). A production build is served by the API itself,
+// so it calls its own origin.
 const API_URL =
   import.meta.env.VITE_API_URL ??
-  "http://127.0.0.1:8000";
+  (import.meta.env.DEV ? `${window.location.protocol}//${window.location.hostname}:8000` : "");
 
-async function parseError(response: Response): Promise<string> {
+/** Fired when the server answers "sign in first", e.g. after the session expired. */
+export const SIGNED_OUT_EVENT = "securerag:signed-out";
+
+async function send(path: string, init: RequestInit = {}): Promise<Response> {
   try {
-    const data = await response.json();
-    if (typeof data?.detail === "string") {
-      return data.detail;
+    return await fetch(`${API_URL}${path}`, {
+      ...init,
+      // Carries the HttpOnly session cookie, also to a separate dev API origin.
+      credentials: "include",
+    });
+  } catch (error) {
+    // Let callers recognise their own cancellations.
+    if (error instanceof DOMException && error.name === "AbortError") {
+      throw error;
     }
+
+    throw new Error(
+      API_URL
+        ? `Can't reach the SecureRAG API at ${API_URL}. Check that the backend is running.`
+        : "Can't reach SecureRAG. Check your connection and try again.",
+    );
+  }
+}
+
+async function failure(response: Response): Promise<Error> {
+  let body = "";
+
+  try {
+    body = await response.text();
   } catch {
-    // Fall through to a generic message.
+    // Keep the status-based message below.
   }
 
-  return `Request failed with HTTP ${response.status}.`;
+  if (isLoginRequired(response.status, body)) {
+    window.dispatchEvent(new Event(SIGNED_OUT_EVENT));
+  }
+
+  return new Error(describeErrorBody(response.status, body));
 }
 
 async function requestJson<T>(
@@ -29,7 +68,7 @@ async function requestJson<T>(
   path: string,
   init: RequestInit = {},
 ): Promise<T> {
-  const response = await fetch(`${API_URL}${path}`, {
+  const response = await send(path, {
     ...init,
     headers: {
       ...(init.headers ?? {}),
@@ -38,15 +77,46 @@ async function requestJson<T>(
   });
 
   if (!response.ok) {
-    throw new Error(await parseError(response));
+    throw await failure(response);
   }
 
   return response.json() as Promise<T>;
 }
 
+export async function getSession(signal?: AbortSignal): Promise<SessionStatus> {
+  const response = await send("/api/auth/session", { signal });
+
+  if (!response.ok) {
+    throw await failure(response);
+  }
+
+  return response.json() as Promise<SessionStatus>;
+}
+
+export async function signIn(password: string): Promise<void> {
+  const response = await send("/api/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ password }),
+  });
+
+  if (!response.ok) {
+    throw await failure(response);
+  }
+}
+
+export async function signOut(): Promise<void> {
+  const response = await send("/api/auth/logout", { method: "POST" });
+
+  if (!response.ok) {
+    throw await failure(response);
+  }
+}
+
 export async function sendChatMessage(
   email: string,
   request: ChatRequest,
+  signal?: AbortSignal,
 ): Promise<ChatResponse> {
   return requestJson<ChatResponse>(
     email,
@@ -57,6 +127,7 @@ export async function sendChatMessage(
         "Content-Type": "application/json",
       },
       body: JSON.stringify(request),
+      signal,
     },
   );
 }
@@ -87,19 +158,13 @@ export async function getPolicyOptions(
 export async function getDocumentDetail(
   email: string,
   documentId: number,
+  signal?: AbortSignal,
 ): Promise<DocumentDetail> {
   return requestJson<DocumentDetail>(
     email,
     `/api/documents/${documentId}`,
+    { signal },
   );
-}
-
-export interface PolicyPayload {
-  classification: string;
-  access_scope: string;
-  department_ids: number[];
-  role_ids: number[];
-  user_ids: number[];
 }
 
 export async function updateDocumentPolicy(
@@ -172,5 +237,47 @@ export async function getIngestionStatus(
   return requestJson<IngestionStatus>(
     email,
     "/api/documents/ingestion/status",
+  );
+}
+
+export async function getAccessSummary(
+  email: string,
+  signal?: AbortSignal,
+): Promise<AccessSummary> {
+  return requestJson<AccessSummary>(
+    email,
+    "/api/access/summary",
+    { signal },
+  );
+}
+
+/** The newest saved eval runs. Reads files only; never starts a run. */
+export async function getLatestEvals(
+  email: string,
+  signal?: AbortSignal,
+): Promise<EvalsReport> {
+  return requestJson<EvalsReport>(
+    email,
+    "/api/evals/latest",
+    { signal },
+  );
+}
+
+export async function previewAccess(
+  email: string,
+  payload: PolicyPayload,
+  signal?: AbortSignal,
+): Promise<AccessPreview> {
+  return requestJson<AccessPreview>(
+    email,
+    "/api/documents/access-preview",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+      signal,
+    },
   );
 }

@@ -8,7 +8,11 @@ import {
   LoaderCircle,
 } from "lucide-react";
 
+// Matches ChatRequest.query max_length in app/schemas/chat.py.
+const MAX_QUERY_LENGTH = 4000;
+
 interface ChatComposerProps {
+  id: string;
   value: string;
   disabled: boolean;
   onChange: (value: string) => void;
@@ -16,6 +20,7 @@ interface ChatComposerProps {
 }
 
 export function ChatComposer({
+  id,
   value,
   disabled,
   onChange,
@@ -36,7 +41,9 @@ export function ChatComposer({
   ) {
     if (
       event.key === "Enter" &&
-      !event.shiftKey
+      !event.shiftKey &&
+      // Enter that confirms an IME composition must not send.
+      !event.nativeEvent.isComposing
     ) {
       event.preventDefault();
 
@@ -47,50 +54,47 @@ export function ChatComposer({
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="rounded-2xl border border-white/[0.08] bg-[#0c0f13] p-2 shadow-2xl shadow-black/25"
-    >
-      <textarea
-        value={value}
-        disabled={disabled}
-        onChange={(event) =>
-          onChange(event.target.value)
-        }
-        onKeyDown={handleKeyDown}
-        placeholder="Ask about your authorized company knowledge..."
-        rows={3}
-        className="w-full resize-none bg-transparent px-3 py-2 text-sm leading-6 text-white/80 outline-none placeholder:text-white/20 disabled:cursor-not-allowed disabled:opacity-50"
-      />
-
-      <div className="flex items-center justify-between border-t border-white/[0.05] px-2 pt-2">
-        <div className="text-[10px] text-white/20">
-          Shift + Enter for a new line
-        </div>
+    <>
+      <form className="sr-composer" onSubmit={handleSubmit}>
+        <label className="sr-visually-hidden" htmlFor={id}>
+          Question
+        </label>
+        <textarea
+          id={id}
+          rows={1}
+          value={value}
+          maxLength={MAX_QUERY_LENGTH}
+          placeholder="Ask about policies, numbers or plans"
+          onChange={(event) =>
+            onChange(event.target.value)
+          }
+          onKeyDown={handleKeyDown}
+        />
 
         <button
           type="submit"
-          disabled={
-            disabled || !value.trim()
-          }
-          className="flex h-9 items-center gap-2 rounded-xl bg-white px-3.5 text-xs font-semibold text-black transition hover:bg-white/90 disabled:cursor-not-allowed disabled:bg-white/[0.08] disabled:text-white/20"
+          className="sr-btn sr-btn-primary"
+          disabled={disabled || !value.trim()}
         >
           {disabled ? (
-            <>
-              <LoaderCircle
-                size={14}
-                className="animate-spin"
-              />
-              Thinking
-            </>
+            <LoaderCircle className="sr-spin" size={15} aria-hidden="true" />
           ) : (
-            <>
-              Ask
-              <ArrowUp size={14} />
-            </>
+            <ArrowUp size={15} aria-hidden="true" />
           )}
+          Ask
         </button>
+      </form>
+
+      <div className="sr-composer-hint">
+        <span className="sr-hint-keys">
+          Enter to ask, Shift + Enter for a new line
+        </span>
+        {value.length > MAX_QUERY_LENGTH - 500 ? (
+          <span>
+            {value.length} / {MAX_QUERY_LENGTH} characters
+          </span>
+        ) : null}
       </div>
-    </form>
+    </>
   );
 }

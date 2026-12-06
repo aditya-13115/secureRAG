@@ -166,7 +166,8 @@ def test_engineer_has_expected_access(
         )
     )
 
-    assert len(allowed_ids) == 15
+    # 6 technology + 6 company-wide; every marketing file is marketing-only.
+    assert len(allowed_ids) == 12
 
 
 def test_employee_has_public_access_only(
@@ -191,7 +192,8 @@ def test_employee_has_public_access_only(
         )
     ).scalars().all()
 
-    assert len(documents) == 9
+    # The 6 company-wide files; no marketing file is public any more.
+    assert len(documents) == 6
 
     assert all(
         document.access_scope == "PUBLIC"
@@ -215,7 +217,8 @@ def test_finance_head_access(
         )
     )
 
-    assert len(allowed_ids) == 21
+    # 6 finance + 6 HR + 6 company-wide.
+    assert len(allowed_ids) == 18
 
 
 def test_ceo_can_access_all_indexed_documents(
