@@ -29,6 +29,14 @@ This repository currently contains a working prototype with:
 
 Chat history/memory is intentionally not implemented at this stage. Each chat request is stateless.
 
+## Live demo
+
+**https://securerag-jcjv.onrender.com**
+
+Password: `jgfq9-aeg5h-czpkw-ca8h2`
+
+After signing in, pick who you are asking as from the menu at the top right. Each identity sees only the documents its role allows; the CEO, CTO and co-founder also see the Evals tab and the document controls. The demo runs on Render's free plan: it sleeps after 15 minutes without visitors (the first visit then takes about a minute), and uploads or access changes are reset whenever it restarts.
+
 ---
 
 ## 1. What the application does
