@@ -129,3 +129,22 @@ Append-only. One entry per task.
 - **Errors:** ERR-009, ERR-010, ERR-011.
 - **Remaining risks / unverified behavior:** the Render build itself was not run (only simulated on Windows); Linux memory not measured; free-plan disk resets drop uploads and access changes made in the hosted copy; the shared password does not identify people (anyone with it can pick any identity, as the user chose); `uv` at runtime on Render is avoided rather than confirmed.
 - **Outcome:** COMPLETE (deployment itself pending the user's push and Render setup)
+
+## [2026-12-06 20:15 +05:30] Task: Render CLI accounts per folder, then deploy SecureRAG to the personal Render account
+
+- **User request / acceptance criteria:** (1) "i want to set different redner account cli for my personla proj insie this D:\CODIN PLAYGROUND\ML-AI dir"; (2) "make monke render only limited to D:\CODIN PLAYGROUND\Monk-E dir"; (3) "for this particualr proj give the render cli auth so that you can deploy this". Approval-gate answers: outside Monk-E use the **personal** login; **commit + push to main**; **create the service with the CLI**; **generate the sign-in password and copy the Groq keys from .env**.
+- **Starting state:** `main` at `50f39ec`, all of this session's work uncommitted (122 files). Render CLI v2.37.0 logged in only to the work workspace in `~\.render`.
+- **Investigation:** Render CLI docs: `RENDER_CLI_CONFIG_DIR` moves the login and state folder (checked on v2.37.0 with an empty folder: it asked for a login). The CLI cannot create Blueprints (`blueprints validate` only) but can `services create`. Render docs: services created from a public repository URL are deployed manually (no auto-deploy). The GitHub repository is public. A scan of the 122 files found no passwords, keys or local test passwords.
+- **Changes made (outside the repository):** `~\.config\render\render-account.ps1` (new; dot-sourced from both PowerShell profiles) and `~/.bashrc` (new) wrap `render` so calls inside `D:\CODIN PLAYGROUND\Monk-E` use `~\.render-monke`; the work login moved there from `~\.render` (same checksum); the personal login lives in the default `~\.render` (workspace "My Workspace"). `~/.bash_profile` created with Git for Windows' standard content.
+- **Changes made (repository / Render):**
+  - Commit `f5468e3` "feat: redesigned UI, evals, sign-in and Render deployment" (author Aditya, no AI attribution) pushed to `origin/main`.
+  - Render web service `securerag` (`srv-dcan65e7bikc73d32c9g`), free plan, Singapore, https://securerag-jcjv.onrender.com, same build/start commands and health check as `render.yaml`, auto-deploy off. Env: generated `APP_PASSWORD` and `SESSION_SECRET`, `GROQ_API_KEYS` and `GROQ_MODEL` copied from `.env` by a script (values never printed), `REQUIRE_LOGIN`, `NODE_VERSION=24`, `PYTHONUNBUFFERED`.
+- **Checks run:**
+  - `render whoami` from fresh PowerShell 7, Windows PowerShell and Git Bash in Monk-E, Monk-E subfolders (any case), the top-level monke-campaign-dashboard, ML-AI\monk-E\secureRAG, openCODE and home — PASS: work login only inside Monk-E; variable restored after every call. cmd.exe (no wrapper) gets the personal login.
+  - `render blueprints validate ./render.yaml` — PASS (1 service).
+  - First deploy `dep-dcan65m7bikc73d32d5g` of `f5468e3` — PASS: live in ~2 min; build log shows Python 3.13.18, Node 24.23.0, "Indexed 36 of 36 documents, 138 chunks", no start-up warnings.
+  - HTTPS checks against the live URL — PASS 12/12: health, website (`no-cache` index), session before/after sign-in, API 401 before sign-in, wrong password 401 without cookie, right password 204 with HttpOnly + Secure + SameSite=Lax cookie, 36 documents (CEO), access summary (engineer, 12 searchable), evals, one question answered with a source in 5.9 s, sign-out then 401.
+  - Browser (agent-browser, 1440×900) on the live URL — PASS: sign-in page with Figtree and Bricolage loaded, sign-in opens the app, no console errors. Recent server logs: no errors, warnings or memory messages.
+- **Errors:** ERR-012.
+- **Remaining risks / unverified behavior:** no auto-deploy (redeploy with `render deploys create srv-dcan65e7bikc73d32c9g` after each push); free-plan disk resets lose uploads and access changes made on the hosted copy; the service sleeps after 15 min idle; `npm ci` on Render reported 2 high-severity advisories in the frontend dependencies (not investigated); memory use on Render not measured beyond the absence of errors; this log entry is written after the push, so it is uncommitted.
+- **Outcome:** COMPLETE

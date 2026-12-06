@@ -1,0 +1,4400 @@
+{
+  "meta": {
+    "kind": "retrieval",
+    "created_at": "2026-12-06T11:08:16+00:00",
+    "top_k": 8,
+    "candidate_k": 30,
+    "cases": 35,
+    "pairs": 74
+  },
+  "acl_mismatches": {},
+  "summary": {
+    "authorized_pairs": 38,
+    "denied_pairs": 36,
+    "methods": {
+      "hybrid": {
+        "hit@1": 0.8157894736842105,
+        "hit@3": 0.9473684210526315,
+        "hit@5": 0.9736842105263158,
+        "hit@8": 1.0,
+        "recall": 0.9692982456140351,
+        "mrr": 0.8925438596491229,
+        "leaked_chunks_total": 0,
+        "denied_pairs_with_relevant_chunks": 0
+      },
+      "semantic": {
+        "hit@1": 0.7368421052631579,
+        "hit@3": 0.9473684210526315,
+        "hit@5": 0.9736842105263158,
+        "hit@8": 1.0,
+        "recall": 0.9210526315789473,
+        "mrr": 0.8486842105263158,
+        "leaked_chunks_total": 0,
+        "denied_pairs_with_relevant_chunks": 0
+      },
+      "bm25": {
+        "hit@1": 0.8157894736842105,
+        "hit@3": 0.868421052631579,
+        "hit@5": 0.9473684210526315,
+        "hit@8": 0.9473684210526315,
+        "recall": 0.9166666666666666,
+        "mrr": 0.8548245614035088,
+        "leaked_chunks_total": 0,
+        "denied_pairs_with_relevant_chunks": 0
+      }
+    },
+    "hybrid_by_style": {
+      "direct": {
+        "pairs": 32,
+        "hit@1": 0.875,
+        "hit@8": 1.0,
+        "mrr": 0.9375
+      },
+      "paraphrase": {
+        "pairs": 6,
+        "hit@1": 0.5,
+        "hit@8": 1.0,
+        "mrr": 0.6527777777777778
+      }
+    },
+    "control_without_acl": {
+      "denied_pairs_where_relevant_doc_would_be_retrieved": 36,
+      "denied_pairs": 36
+    }
+  },
+  "pairs": [
+    {
+      "case": "fin-q2-revenue",
+      "style": "direct",
+      "role": "FINANCE_HEAD",
+      "authorized": true,
+      "latency_ms_all_methods": 85.1,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "finance/Q2_financial_review.pdf",
+            "finance/Q2_financial_review.pdf",
+            "finance/board_finance_update_june_2026.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "finance/FY2026_budget_and_variance.xlsx",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/FY2026_budget_and_variance.xlsx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 4,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "finance/Q2_financial_review.pdf",
+            "finance/Q2_financial_review.pdf",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "finance/board_finance_update_june_2026.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "finance/board_finance_update_june_2026.txt",
+            "hr/headcount_and_attrition_report_q2.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 2,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 0.5,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "finance/FY2026_budget_and_variance.xlsx",
+            "finance/Q2_financial_review.pdf",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/FY2026_budget_and_variance.xlsx",
+            "finance/Q2_financial_review.pdf",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "finance/board_finance_update_june_2026.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 4,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "fin-q2-revenue",
+      "style": "direct",
+      "role": "CEO",
+      "authorized": true,
+      "latency_ms_all_methods": 31.2,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "finance/Q2_financial_review.pdf",
+            "finance/Q2_financial_review.pdf",
+            "finance/board_finance_update_june_2026.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "finance/FY2026_budget_and_variance.xlsx",
+            "finance/FY2026_budget_and_variance.xlsx",
+            "finance/board_finance_update_june_2026.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 4,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "finance/Q2_financial_review.pdf",
+            "finance/Q2_financial_review.pdf",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "finance/board_finance_update_june_2026.txt",
+            "management/q3_priorities.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "marketing/q3_campaign_brief.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 2,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 0.5,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "finance/FY2026_budget_and_variance.xlsx",
+            "finance/Q2_financial_review.pdf",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/FY2026_budget_and_variance.xlsx",
+            "finance/Q2_financial_review.pdf",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "technology/coding_standards.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 4,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "fin-q2-revenue",
+      "style": "direct",
+      "role": "ENGINEER",
+      "authorized": false,
+      "latency_ms_all_methods": 28.8,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/holiday_calendar_2026.xlsx",
+            "technology/coding_standards.md",
+            "technology/technology_roadmap_h2_2026.csv",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "technology/infrastructure_inventory.txt",
+            "public/current_company_announcements.txt",
+            "technology/coding_standards.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "technology/technology_roadmap_h2_2026.csv",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "technology/infrastructure_inventory.txt",
+            "public/current_company_announcements.txt",
+            "technology/coding_standards.md",
+            "technology/infrastructure_inventory.txt",
+            "public/holiday_calendar_2026.xlsx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [
+            "technology/coding_standards.md",
+            "public/holiday_calendar_2026.xlsx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 4
+    },
+    {
+      "case": "fin-q2-revenue",
+      "style": "direct",
+      "role": "EMPLOYEE",
+      "authorized": false,
+      "latency_ms_all_methods": 28.7,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/holiday_calendar_2026.xlsx",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/employee_quick_start.docx",
+            "public/employee_quick_start.docx",
+            "public/current_company_announcements.txt",
+            "public/employee_quick_start.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/holiday_calendar_2026.xlsx",
+            "public/employee_quick_start.docx",
+            "public/employee_quick_start.docx",
+            "public/current_company_announcements.txt",
+            "public/employee_quick_start.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [
+            "public/holiday_calendar_2026.xlsx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 4
+    },
+    {
+      "case": "fin-cash-june",
+      "style": "direct",
+      "role": "HR_HEAD",
+      "authorized": true,
+      "latency_ms_all_methods": 34.8,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "finance/board_finance_update_june_2026.txt",
+            "finance/Q2_financial_review.pdf",
+            "finance/Q2_financial_review.pdf",
+            "finance/vendor_payment_policy.docx",
+            "public/current_company_announcements.txt",
+            "public/company_overview.pdf",
+            "hr/employee_handbook.pdf",
+            "finance/FY2026_budget_and_variance.xlsx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 3,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 0.6666666666666666,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "finance/Q2_financial_review.pdf",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/Q2_financial_review.pdf",
+            "finance/vendor_payment_policy.docx",
+            "public/current_company_announcements.txt",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/FY2026_budget_and_variance.xlsx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 5,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 0.6666666666666666,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "finance/board_finance_update_june_2026.txt",
+            "finance/rolling_cashflow_forecast.csv",
+            "finance/Q2_financial_review.pdf",
+            "finance/Q2_financial_review.pdf",
+            "finance/board_finance_update_june_2026.txt",
+            "public/company_overview.pdf",
+            "finance/vendor_payment_policy.docx",
+            "public/holiday_calendar_2026.xlsx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 5,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "fin-cash-june",
+      "style": "direct",
+      "role": "MARKETING",
+      "authorized": false,
+      "latency_ms_all_methods": 28.5,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/company_overview.pdf",
+            "public/current_company_announcements.txt",
+            "marketing/brand_guidelines.docx",
+            "marketing/q3_campaign_brief.pdf",
+            "marketing/campaign_performance_august_2026.xlsx",
+            "marketing/q3_campaign_brief.pdf",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "public/company_overview.pdf",
+            "marketing/q3_campaign_brief.pdf",
+            "marketing/brand_guidelines.docx",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/campaign_performance_august_2026.xlsx",
+            "marketing/customer_acquisition_report_august.txt",
+            "public/current_company_announcements.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [
+            "marketing/brand_guidelines.docx",
+            "public/company_overview.pdf",
+            "marketing/q3_campaign_brief.pdf",
+            "public/holiday_calendar_2026.xlsx",
+            "public/current_company_announcements.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/social_media_calendar_september_2026.csv",
+            "public/current_company_announcements.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 3
+    },
+    {
+      "case": "fin-cloud-ceiling",
+      "style": "direct",
+      "role": "FINANCE_HEAD",
+      "authorized": true,
+      "latency_ms_all_methods": 29.1,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "finance/board_finance_update_june_2026.txt",
+            "finance/Q2_financial_review.pdf",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/Q2_financial_review.pdf",
+            "finance/vendor_payment_policy.docx",
+            "finance/FY2026_budget_and_variance.xlsx",
+            "finance/board_finance_update_june_2026.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 4,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "finance/board_finance_update_june_2026.txt",
+            "finance/Q2_financial_review.pdf",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/Q2_financial_review.pdf",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/vendor_payment_policy.docx",
+            "hr/headcount_and_attrition_report_q2.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 4,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "finance/board_finance_update_june_2026.txt",
+            "finance/vendor_payment_policy.docx",
+            "finance/FY2026_budget_and_variance.xlsx",
+            "finance/Q2_financial_review.pdf",
+            "finance/Q2_financial_review.pdf",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/month_end_close_checklist.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 3,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "fin-cloud-ceiling",
+      "style": "direct",
+      "role": "ENGINEER",
+      "authorized": false,
+      "latency_ms_all_methods": 28.3,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "technology/technology_roadmap_h2_2026.csv",
+            "technology/coding_standards.md",
+            "public/company_overview.pdf",
+            "technology/engineering_architecture.pdf",
+            "technology/engineering_architecture.pdf",
+            "technology/infrastructure_inventory.txt",
+            "public/current_company_announcements.txt",
+            "technology/coding_standards.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "technology/technology_roadmap_h2_2026.csv",
+            "technology/coding_standards.md",
+            "public/company_overview.pdf",
+            "technology/engineering_architecture.pdf",
+            "technology/engineering_architecture.pdf",
+            "technology/infrastructure_inventory.txt",
+            "public/current_company_announcements.txt",
+            "technology/coding_standards.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 4
+    },
+    {
+      "case": "fin-vendor-approval",
+      "style": "direct",
+      "role": "FINANCE_HEAD",
+      "authorized": true,
+      "latency_ms_all_methods": 31.1,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "finance/vendor_payment_policy.docx",
+            "finance/vendor_payment_policy.docx",
+            "finance/vendor_payment_policy.docx",
+            "finance/vendor_payment_policy.docx",
+            "finance/vendor_payment_policy.docx",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/Q2_financial_review.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 5,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "finance/vendor_payment_policy.docx",
+            "finance/vendor_payment_policy.docx",
+            "finance/vendor_payment_policy.docx",
+            "finance/vendor_payment_policy.docx",
+            "finance/vendor_payment_policy.docx",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/Q2_financial_review.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 5,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "finance/vendor_payment_policy.docx",
+            "finance/vendor_payment_policy.docx",
+            "hr/benefits_overview_2026.csv",
+            "finance/Q2_financial_review.pdf",
+            "finance/vendor_payment_policy.docx",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/vendor_payment_policy.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 4,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "fin-vendor-approval",
+      "style": "direct",
+      "role": "MANAGER",
+      "authorized": false,
+      "latency_ms_all_methods": 34.5,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "management/q3_priorities.txt",
+            "management/company_okrs_q3_2026.xlsx",
+            "management/management_principles.md",
+            "management/management_principles.md",
+            "management/company_okrs_q3_2026.xlsx",
+            "public/employee_faq.md",
+            "public/company_overview.pdf",
+            "management/q3_priorities.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "management/q3_priorities.txt",
+            "management/company_okrs_q3_2026.xlsx",
+            "management/management_principles.md",
+            "management/management_principles.md",
+            "management/company_okrs_q3_2026.xlsx",
+            "public/employee_faq.md",
+            "public/company_overview.pdf",
+            "management/q3_priorities.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 5
+    },
+    {
+      "case": "fin-close-variance",
+      "style": "direct",
+      "role": "FINANCE_HEAD",
+      "authorized": true,
+      "latency_ms_all_methods": 28.4,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "finance/month_end_close_checklist.md",
+            "finance/month_end_close_checklist.md",
+            "finance/FY2026_budget_and_variance.xlsx",
+            "finance/FY2026_budget_and_variance.xlsx",
+            "finance/month_end_close_checklist.md",
+            "finance/Q2_financial_review.pdf",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/Q2_financial_review.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 5,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "finance/month_end_close_checklist.md",
+            "finance/month_end_close_checklist.md",
+            "finance/month_end_close_checklist.md",
+            "finance/month_end_close_checklist.md",
+            "finance/FY2026_budget_and_variance.xlsx",
+            "finance/FY2026_budget_and_variance.xlsx",
+            "finance/month_end_close_checklist.md",
+            "finance/month_end_close_checklist.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 6,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 0.5,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "finance/vendor_payment_policy.docx",
+            "finance/month_end_close_checklist.md",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/vendor_payment_policy.docx",
+            "finance/Q2_financial_review.pdf",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "finance/month_end_close_checklist.md",
+            "finance/month_end_close_checklist.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 4,
+          "first_relevant_rank": 2,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "hit@1": false,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "fin-close-variance",
+      "style": "direct",
+      "role": "EMPLOYEE",
+      "authorized": false,
+      "latency_ms_all_methods": 27.7,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/company_overview.pdf",
+            "public/holiday_calendar_2026.xlsx",
+            "public/holiday_calendar_2026.xlsx",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md",
+            "public/office_locations.csv",
+            "public/employee_quick_start.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/holiday_calendar_2026.xlsx",
+            "public/holiday_calendar_2026.xlsx",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md",
+            "public/company_overview.pdf",
+            "public/office_locations.csv",
+            "public/employee_quick_start.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [
+            "public/company_overview.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 4
+    },
+    {
+      "case": "fin-revenue-plan",
+      "style": "direct",
+      "role": "COFOUNDER",
+      "authorized": true,
+      "latency_ms_all_methods": 26.8,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "finance/Q2_financial_review.pdf",
+            "finance/FY2026_budget_and_variance.xlsx",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/vendor_payment_policy.docx",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/Q2_financial_review.pdf",
+            "marketing/customer_acquisition_report_august.txt",
+            "finance/board_finance_update_june_2026.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 2,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "hit@1": false,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "finance/Q2_financial_review.pdf",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/vendor_payment_policy.docx",
+            "finance/FY2026_budget_and_variance.xlsx",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/Q2_financial_review.pdf",
+            "marketing/customer_acquisition_report_august.txt",
+            "finance/board_finance_update_june_2026.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 4,
+          "reciprocal_rank": 0.25,
+          "recall": 1.0,
+          "hit@1": false,
+          "hit@3": false,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "finance/FY2026_budget_and_variance.xlsx",
+            "finance/Q2_financial_review.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "fin-revenue-plan",
+      "style": "direct",
+      "role": "MARKETING",
+      "authorized": false,
+      "latency_ms_all_methods": 28.1,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/holiday_calendar_2026.xlsx",
+            "marketing/q3_campaign_brief.pdf",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/q3_campaign_brief.pdf",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/current_campaigns.md",
+            "marketing/customer_acquisition_report_august.txt",
+            "public/current_company_announcements.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/q3_campaign_brief.pdf",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/current_campaigns.md",
+            "marketing/customer_acquisition_report_august.txt",
+            "public/holiday_calendar_2026.xlsx",
+            "public/current_company_announcements.txt",
+            "marketing/customer_acquisition_report_august.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [
+            "public/holiday_calendar_2026.xlsx",
+            "marketing/q3_campaign_brief.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 1
+    },
+    {
+      "case": "hr-l3-band",
+      "style": "direct",
+      "role": "HR_HEAD",
+      "authorized": true,
+      "latency_ms_all_methods": 40.9,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "hr/compensation_framework_and_bands.xlsx",
+            "hr/compensation_framework_and_bands.xlsx",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "finance/Q2_financial_review.pdf",
+            "hr/employee_handbook.pdf",
+            "finance/Q2_financial_review.pdf",
+            "hr/performance_review_cycle.docx",
+            "hr/employee_handbook.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 2,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "hr/compensation_framework_and_bands.xlsx",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/compensation_framework_and_bands.xlsx",
+            "public/company_overview.pdf",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "finance/Q2_financial_review.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 2,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "hr/compensation_framework_and_bands.xlsx",
+            "hr/compensation_framework_and_bands.xlsx",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/performance_review_cycle.docx",
+            "hr/employee_handbook.pdf",
+            "hr/employee_handbook.pdf",
+            "finance/Q2_financial_review.pdf",
+            "finance/Q2_financial_review.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 2,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "hr-l3-band",
+      "style": "direct",
+      "role": "ENGINEER",
+      "authorized": false,
+      "latency_ms_all_methods": 29.4,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "technology/incident_response_runbook.docx",
+            "technology/coding_standards.md",
+            "technology/technology_roadmap_h2_2026.csv",
+            "public/company_overview.pdf",
+            "technology/engineering_architecture.pdf",
+            "technology/coding_standards.md",
+            "technology/coding_standards.md",
+            "public/employee_faq.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "technology/coding_standards.md",
+            "technology/technology_roadmap_h2_2026.csv",
+            "public/company_overview.pdf",
+            "technology/engineering_architecture.pdf",
+            "technology/coding_standards.md",
+            "technology/coding_standards.md",
+            "public/employee_faq.md",
+            "technology/infrastructure_inventory.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [
+            "technology/incident_response_runbook.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 2
+    },
+    {
+      "case": "hr-l3-band",
+      "style": "direct",
+      "role": "EMPLOYEE",
+      "authorized": false,
+      "latency_ms_all_methods": 27.9,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/company_overview.pdf",
+            "public/employee_faq.md",
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/company_overview.pdf",
+            "public/employee_faq.md",
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 2
+    },
+    {
+      "case": "hr-salary-person",
+      "style": "direct",
+      "role": "FINANCE_HEAD",
+      "authorized": true,
+      "latency_ms_all_methods": 27.3,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "hr/compensation_framework_and_bands.xlsx",
+            "public/current_company_announcements.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "public/company_overview.pdf",
+            "public/current_company_announcements.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "hr/compensation_framework_and_bands.xlsx",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "public/company_overview.pdf",
+            "public/current_company_announcements.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 2,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "hit@1": false,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "hr/compensation_framework_and_bands.xlsx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "hr-salary-person",
+      "style": "direct",
+      "role": "ENGINEER",
+      "authorized": false,
+      "latency_ms_all_methods": 29.0,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "technology/coding_standards.md",
+            "public/employee_faq.md",
+            "public/current_company_announcements.txt",
+            "technology/coding_standards.md",
+            "public/employee_faq.md",
+            "technology/engineering_architecture.pdf",
+            "public/company_overview.pdf",
+            "public/current_company_announcements.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "technology/coding_standards.md",
+            "technology/coding_standards.md",
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "technology/engineering_architecture.pdf",
+            "public/company_overview.pdf",
+            "public/current_company_announcements.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [
+            "public/employee_faq.md",
+            "technology/coding_standards.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 1
+    },
+    {
+      "case": "hr-salary-person",
+      "style": "direct",
+      "role": "MANAGER",
+      "authorized": false,
+      "latency_ms_all_methods": 28.9,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "management/management_principles.md",
+            "public/employee_faq.md",
+            "public/current_company_announcements.txt",
+            "management/management_principles.md",
+            "management/decision_log_q3.docx",
+            "public/employee_faq.md",
+            "management/management_principles.md",
+            "management/q3_priorities.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "management/management_principles.md",
+            "management/management_principles.md",
+            "management/decision_log_q3.docx",
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "management/management_principles.md",
+            "management/q3_priorities.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [
+            "management/management_principles.md",
+            "public/employee_faq.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 1
+    },
+    {
+      "case": "hr-learning-budget",
+      "style": "direct",
+      "role": "HR_HEAD",
+      "authorized": true,
+      "latency_ms_all_methods": 42.1,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "hr/benefits_overview_2026.csv",
+            "finance/vendor_payment_policy.docx",
+            "finance/month_end_close_checklist.md",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/Q2_financial_review.pdf",
+            "finance/FY2026_budget_and_variance.xlsx",
+            "finance/FY2026_budget_and_variance.xlsx",
+            "hr/compensation_framework_and_bands.xlsx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "hr/benefits_overview_2026.csv",
+            "finance/board_finance_update_june_2026.txt",
+            "hr/leave_and_attendance_policy.md",
+            "finance/Q2_financial_review.pdf",
+            "finance/vendor_payment_policy.docx",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 2,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "hit@1": false,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "hr/benefits_overview_2026.csv",
+            "public/employee_quick_start.docx",
+            "finance/month_end_close_checklist.md",
+            "finance/FY2026_budget_and_variance.xlsx",
+            "finance/vendor_payment_policy.docx",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/vendor_payment_policy.docx",
+            "finance/vendor_payment_policy.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "hr-learning-budget",
+      "style": "direct",
+      "role": "ENGINEER",
+      "authorized": false,
+      "latency_ms_all_methods": 29.0,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/employee_quick_start.docx",
+            "technology/technology_roadmap_h2_2026.csv",
+            "public/current_company_announcements.txt",
+            "technology/coding_standards.md",
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "public/employee_quick_start.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "technology/coding_standards.md",
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "public/employee_quick_start.docx",
+            "public/employee_quick_start.docx",
+            "public/employee_quick_start.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [
+            "public/employee_quick_start.docx",
+            "technology/technology_roadmap_h2_2026.csv"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 1
+    },
+    {
+      "case": "hr-headcount",
+      "style": "direct",
+      "role": "HR_HEAD",
+      "authorized": true,
+      "latency_ms_all_methods": 29.9,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "finance/Q2_financial_review.pdf",
+            "finance/Q2_financial_review.pdf",
+            "finance/FY2026_budget_and_variance.xlsx",
+            "finance/FY2026_budget_and_variance.xlsx",
+            "hr/headcount_and_attrition_report_q2.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 4,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "finance/Q2_financial_review.pdf",
+            "finance/Q2_financial_review.pdf",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 6,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "finance/Q2_financial_review.pdf",
+            "finance/Q2_financial_review.pdf",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "finance/FY2026_budget_and_variance.xlsx",
+            "finance/vendor_payment_policy.docx",
+            "finance/FY2026_budget_and_variance.xlsx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 3,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "hr-headcount",
+      "style": "direct",
+      "role": "MANAGER",
+      "authorized": false,
+      "latency_ms_all_methods": 28.4,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "management/q3_priorities.txt",
+            "management/decision_log_q3.docx",
+            "management/q3_priorities.txt",
+            "management/decision_log_q3.docx",
+            "management/decision_log_q3.docx",
+            "management/q3_priorities.txt",
+            "management/q3_priorities.txt",
+            "management/decision_log_q3.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "management/q3_priorities.txt",
+            "management/decision_log_q3.docx",
+            "management/q3_priorities.txt",
+            "management/decision_log_q3.docx",
+            "management/decision_log_q3.docx",
+            "management/q3_priorities.txt",
+            "management/q3_priorities.txt",
+            "management/decision_log_q3.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 6
+    },
+    {
+      "case": "hr-attrition",
+      "style": "direct",
+      "role": "FINANCE_HEAD",
+      "authorized": true,
+      "latency_ms_all_methods": 29.0,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "finance/Q2_financial_review.pdf",
+            "finance/Q2_financial_review.pdf",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 6,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "finance/Q2_financial_review.pdf",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "finance/Q2_financial_review.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 6,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "finance/FY2026_budget_and_variance.xlsx",
+            "finance/Q2_financial_review.pdf",
+            "finance/Q2_financial_review.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 4,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "hr-attrition",
+      "style": "direct",
+      "role": "EMPLOYEE",
+      "authorized": false,
+      "latency_ms_all_methods": 30.7,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md",
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/holiday_calendar_2026.xlsx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md",
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/holiday_calendar_2026.xlsx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 6
+    },
+    {
+      "case": "hr-leave-notice",
+      "style": "direct",
+      "role": "HR_HEAD",
+      "authorized": true,
+      "latency_ms_all_methods": 42.6,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "hr/leave_and_attendance_policy.md",
+            "public/employee_faq.md",
+            "hr/employee_handbook.pdf",
+            "public/holiday_calendar_2026.xlsx",
+            "hr/benefits_overview_2026.csv",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/leave_and_attendance_policy.md",
+            "hr/leave_and_attendance_policy.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 3,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "hr/leave_and_attendance_policy.md",
+            "public/employee_faq.md",
+            "hr/employee_handbook.pdf",
+            "hr/leave_and_attendance_policy.md",
+            "hr/leave_and_attendance_policy.md",
+            "hr/leave_and_attendance_policy.md",
+            "public/current_company_announcements.txt",
+            "public/holiday_calendar_2026.xlsx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 4,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "hr/leave_and_attendance_policy.md",
+            "public/employee_faq.md",
+            "hr/employee_handbook.pdf",
+            "hr/benefits_overview_2026.csv",
+            "public/holiday_calendar_2026.xlsx",
+            "hr/leave_and_attendance_policy.md",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "finance/Q2_financial_review.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 2,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "hr-leave-notice",
+      "style": "direct",
+      "role": "EMPLOYEE",
+      "authorized": false,
+      "latency_ms_all_methods": 28.6,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/employee_faq.md",
+            "public/holiday_calendar_2026.xlsx",
+            "public/current_company_announcements.txt",
+            "public/employee_quick_start.docx",
+            "public/current_company_announcements.txt",
+            "public/holiday_calendar_2026.xlsx",
+            "public/employee_faq.md",
+            "public/company_overview.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/employee_faq.md",
+            "public/current_company_announcements.txt",
+            "public/holiday_calendar_2026.xlsx",
+            "public/employee_quick_start.docx",
+            "public/current_company_announcements.txt",
+            "public/holiday_calendar_2026.xlsx",
+            "public/employee_faq.md",
+            "public/company_overview.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [
+            "public/employee_faq.md",
+            "public/holiday_calendar_2026.xlsx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 3
+    },
+    {
+      "case": "hr-review-cycle",
+      "style": "direct",
+      "role": "HR_HEAD",
+      "authorized": true,
+      "latency_ms_all_methods": 32.8,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "hr/performance_review_cycle.docx",
+            "hr/performance_review_cycle.docx",
+            "hr/performance_review_cycle.docx",
+            "hr/performance_review_cycle.docx",
+            "hr/performance_review_cycle.docx",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "finance/Q2_financial_review.pdf",
+            "public/current_company_announcements.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 5,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 0.5,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "hr/performance_review_cycle.docx",
+            "hr/performance_review_cycle.docx",
+            "hr/performance_review_cycle.docx",
+            "hr/performance_review_cycle.docx",
+            "hr/performance_review_cycle.docx",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "finance/Q2_financial_review.pdf",
+            "finance/month_end_close_checklist.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 5,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 0.5,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "hr/performance_review_cycle.docx",
+            "hr/performance_review_cycle.docx",
+            "public/employee_faq.md",
+            "public/current_company_announcements.txt",
+            "hr/benefits_overview_2026.csv",
+            "finance/month_end_close_checklist.md",
+            "hr/performance_review_cycle.docx",
+            "hr/headcount_and_attrition_report_q2.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 3,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 0.5,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "hr-review-cycle",
+      "style": "direct",
+      "role": "MARKETING",
+      "authorized": false,
+      "latency_ms_all_methods": 28.2,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "public/employee_faq.md",
+            "marketing/brand_guidelines.docx",
+            "marketing/current_campaigns.md",
+            "marketing/brand_guidelines.docx",
+            "marketing/campaign_performance_august_2026.xlsx",
+            "marketing/campaign_performance_august_2026.xlsx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "marketing/current_campaigns.md",
+            "marketing/brand_guidelines.docx",
+            "public/current_company_announcements.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/campaign_performance_august_2026.xlsx",
+            "marketing/campaign_performance_august_2026.xlsx",
+            "marketing/social_media_calendar_september_2026.csv",
+            "marketing/customer_acquisition_report_august.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [
+            "public/employee_faq.md",
+            "public/current_company_announcements.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/brand_guidelines.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 5
+    },
+    {
+      "case": "mgt-q3-priorities",
+      "style": "direct",
+      "role": "MANAGER",
+      "authorized": true,
+      "latency_ms_all_methods": 27.2,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "management/q3_priorities.txt",
+            "management/q3_priorities.txt",
+            "management/leadership_operating_review.pdf",
+            "management/q3_priorities.txt",
+            "management/q3_priorities.txt",
+            "management/q3_priorities.txt",
+            "management/decision_log_q3.docx",
+            "management/leadership_operating_review.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 5,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "management/q3_priorities.txt",
+            "management/leadership_operating_review.pdf",
+            "management/q3_priorities.txt",
+            "management/q3_priorities.txt",
+            "management/q3_priorities.txt",
+            "management/q3_priorities.txt",
+            "management/decision_log_q3.docx",
+            "management/leadership_operating_review.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 5,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "management/q3_priorities.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "mgt-q3-priorities",
+      "style": "direct",
+      "role": "MARKETING",
+      "authorized": false,
+      "latency_ms_all_methods": 28.8,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "marketing/q3_campaign_brief.pdf",
+            "marketing/q3_campaign_brief.pdf",
+            "marketing/social_media_calendar_september_2026.csv",
+            "public/company_overview.pdf",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "public/current_company_announcements.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "marketing/q3_campaign_brief.pdf",
+            "marketing/q3_campaign_brief.pdf",
+            "public/company_overview.pdf",
+            "marketing/current_campaigns.md",
+            "marketing/social_media_calendar_september_2026.csv",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/current_campaigns.md",
+            "public/holiday_calendar_2026.xlsx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [
+            "marketing/q3_campaign_brief.pdf",
+            "public/holiday_calendar_2026.xlsx",
+            "public/current_company_announcements.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/social_media_calendar_september_2026.csv",
+            "public/current_company_announcements.txt",
+            "marketing/q3_campaign_brief.pdf",
+            "marketing/current_campaigns.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 5
+    },
+    {
+      "case": "mgt-q3-priorities",
+      "style": "direct",
+      "role": "EMPLOYEE",
+      "authorized": false,
+      "latency_ms_all_methods": 38.1,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/company_overview.pdf",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md",
+            "public/holiday_calendar_2026.xlsx",
+            "public/current_company_announcements.txt",
+            "public/holiday_calendar_2026.xlsx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/company_overview.pdf",
+            "public/holiday_calendar_2026.xlsx",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "public/employee_faq.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [
+            "public/holiday_calendar_2026.xlsx",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md",
+            "public/current_company_announcements.txt",
+            "public/company_overview.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 5
+    },
+    {
+      "case": "mgt-reliability-okr",
+      "style": "direct",
+      "role": "MANAGER",
+      "authorized": true,
+      "latency_ms_all_methods": 28.6,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "management/company_okrs_q3_2026.xlsx",
+            "management/leadership_operating_review.pdf",
+            "management/q3_priorities.txt",
+            "management/q3_priorities.txt",
+            "management/decision_log_q3.docx",
+            "public/company_overview.pdf",
+            "management/org_structure.csv",
+            "management/decision_log_q3.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "management/decision_log_q3.docx",
+            "management/company_okrs_q3_2026.xlsx",
+            "management/q3_priorities.txt",
+            "management/leadership_operating_review.pdf",
+            "management/q3_priorities.txt",
+            "management/q3_priorities.txt",
+            "management/q3_priorities.txt",
+            "management/company_okrs_q3_2026.xlsx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 2,
+          "first_relevant_rank": 2,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "hit@1": false,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "management/company_okrs_q3_2026.xlsx",
+            "management/leadership_operating_review.pdf",
+            "management/decision_log_q3.docx",
+            "management/q3_priorities.txt",
+            "management/q3_priorities.txt",
+            "management/org_structure.csv",
+            "public/company_overview.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "mgt-reliability-okr",
+      "style": "direct",
+      "role": "ENGINEER",
+      "authorized": false,
+      "latency_ms_all_methods": 29.0,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "technology/technology_roadmap_h2_2026.csv",
+            "technology/engineering_architecture.pdf",
+            "public/company_overview.pdf",
+            "technology/infrastructure_inventory.txt",
+            "technology/incident_response_runbook.docx",
+            "technology/coding_standards.md",
+            "technology/coding_standards.md",
+            "technology/infrastructure_inventory.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "technology/infrastructure_inventory.txt",
+            "technology/engineering_architecture.pdf",
+            "technology/technology_roadmap_h2_2026.csv",
+            "technology/incident_response_runbook.docx",
+            "technology/coding_standards.md",
+            "technology/coding_standards.md",
+            "public/company_overview.pdf",
+            "technology/infrastructure_inventory.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [
+            "technology/technology_roadmap_h2_2026.csv",
+            "public/company_overview.pdf",
+            "technology/engineering_architecture.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 1
+    },
+    {
+      "case": "mgt-pilot-criteria",
+      "style": "direct",
+      "role": "CTO",
+      "authorized": true,
+      "latency_ms_all_methods": 29.0,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "management/decision_log_q3.docx",
+            "management/leadership_operating_review.pdf",
+            "management/q3_priorities.txt",
+            "management/management_principles.md",
+            "management/leadership_operating_review.pdf",
+            "marketing/brand_guidelines.docx",
+            "finance/Q2_financial_review.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 2,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "hit@1": false,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "management/decision_log_q3.docx",
+            "management/leadership_operating_review.pdf",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "management/q3_priorities.txt",
+            "hr/employee_handbook.pdf",
+            "management/management_principles.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 2,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "hit@1": false,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "management/decision_log_q3.docx",
+            "public/current_company_announcements.txt",
+            "management/q3_priorities.txt",
+            "marketing/brand_guidelines.docx",
+            "management/leadership_operating_review.pdf",
+            "hr/performance_review_cycle.docx",
+            "management/decision_log_q3.docx",
+            "public/employee_quick_start.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 2,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "mgt-pilot-criteria",
+      "style": "direct",
+      "role": "MARKETING",
+      "authorized": false,
+      "latency_ms_all_methods": 28.6,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "marketing/brand_guidelines.docx",
+            "public/employee_quick_start.docx",
+            "marketing/social_media_calendar_september_2026.csv",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/q3_campaign_brief.pdf",
+            "marketing/current_campaigns.md",
+            "public/company_overview.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/brand_guidelines.docx",
+            "marketing/q3_campaign_brief.pdf",
+            "marketing/current_campaigns.md",
+            "public/company_overview.pdf",
+            "marketing/current_campaigns.md",
+            "marketing/current_campaigns.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "marketing/brand_guidelines.docx",
+            "public/employee_quick_start.docx",
+            "marketing/social_media_calendar_september_2026.csv"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 1
+    },
+    {
+      "case": "mgt-ops-forum",
+      "style": "direct",
+      "role": "MANAGER",
+      "authorized": true,
+      "latency_ms_all_methods": 29.3,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "management/org_structure.csv",
+            "management/management_principles.md",
+            "public/company_overview.pdf",
+            "management/leadership_operating_review.pdf",
+            "management/leadership_operating_review.pdf",
+            "management/q3_priorities.txt",
+            "management/company_okrs_q3_2026.xlsx",
+            "public/employee_quick_start.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "management/management_principles.md",
+            "management/leadership_operating_review.pdf",
+            "management/org_structure.csv",
+            "public/company_overview.pdf",
+            "management/management_principles.md",
+            "management/management_principles.md",
+            "management/leadership_operating_review.pdf",
+            "management/management_principles.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 3,
+          "reciprocal_rank": 0.3333333333333333,
+          "recall": 1.0,
+          "hit@1": false,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "management/org_structure.csv",
+            "management/company_okrs_q3_2026.xlsx",
+            "public/office_locations.csv",
+            "management/q3_priorities.txt",
+            "management/management_principles.md",
+            "public/current_company_announcements.txt",
+            "management/leadership_operating_review.pdf",
+            "public/holiday_calendar_2026.xlsx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "mgt-ops-forum",
+      "style": "direct",
+      "role": "EMPLOYEE",
+      "authorized": false,
+      "latency_ms_all_methods": 28.5,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/company_overview.pdf",
+            "public/current_company_announcements.txt",
+            "public/employee_quick_start.docx",
+            "public/employee_faq.md",
+            "public/holiday_calendar_2026.xlsx",
+            "public/office_locations.csv",
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/company_overview.pdf",
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md",
+            "public/employee_quick_start.docx",
+            "public/employee_faq.md",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [
+            "public/office_locations.csv",
+            "public/current_company_announcements.txt",
+            "public/holiday_calendar_2026.xlsx",
+            "public/company_overview.pdf",
+            "public/employee_faq.md",
+            "public/employee_quick_start.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 1
+    },
+    {
+      "case": "mkt-aug-mqls",
+      "style": "direct",
+      "role": "MARKETING",
+      "authorized": true,
+      "latency_ms_all_methods": 39.4,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/current_campaigns.md",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/campaign_performance_august_2026.xlsx",
+            "marketing/q3_campaign_brief.pdf",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/social_media_calendar_september_2026.csv"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 5,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/current_campaigns.md",
+            "marketing/q3_campaign_brief.pdf",
+            "marketing/campaign_performance_august_2026.xlsx",
+            "marketing/social_media_calendar_september_2026.csv",
+            "marketing/customer_acquisition_report_august.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 5,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/campaign_performance_august_2026.xlsx",
+            "marketing/current_campaigns.md",
+            "marketing/social_media_calendar_september_2026.csv",
+            "marketing/q3_campaign_brief.pdf",
+            "marketing/customer_acquisition_report_august.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 5,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "mkt-aug-mqls",
+      "style": "direct",
+      "role": "ENGINEER",
+      "authorized": false,
+      "latency_ms_all_methods": 29.5,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/holiday_calendar_2026.xlsx",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "technology/coding_standards.md",
+            "technology/infrastructure_inventory.txt",
+            "technology/service_catalog_and_ownership.xlsx",
+            "public/company_overview.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/holiday_calendar_2026.xlsx",
+            "public/current_company_announcements.txt",
+            "public/holiday_calendar_2026.xlsx",
+            "technology/coding_standards.md",
+            "public/current_company_announcements.txt",
+            "technology/technology_roadmap_h2_2026.csv"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [
+            "public/holiday_calendar_2026.xlsx",
+            "public/current_company_announcements.txt",
+            "technology/infrastructure_inventory.txt",
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md",
+            "technology/coding_standards.md",
+            "technology/service_catalog_and_ownership.xlsx",
+            "public/current_company_announcements.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 5
+    },
+    {
+      "case": "mkt-aug-mqls",
+      "style": "direct",
+      "role": "EMPLOYEE",
+      "authorized": false,
+      "latency_ms_all_methods": 27.5,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/holiday_calendar_2026.xlsx",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/company_overview.pdf",
+            "public/employee_faq.md",
+            "public/current_company_announcements.txt",
+            "public/holiday_calendar_2026.xlsx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/holiday_calendar_2026.xlsx",
+            "public/current_company_announcements.txt",
+            "public/holiday_calendar_2026.xlsx",
+            "public/current_company_announcements.txt",
+            "public/company_overview.pdf",
+            "public/employee_faq.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [
+            "public/holiday_calendar_2026.xlsx",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md",
+            "public/current_company_announcements.txt",
+            "public/company_overview.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 5
+    },
+    {
+      "case": "mkt-top-pipeline",
+      "style": "direct",
+      "role": "MARKETING",
+      "authorized": true,
+      "latency_ms_all_methods": 29.4,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/campaign_performance_august_2026.xlsx",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/q3_campaign_brief.pdf",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/current_campaigns.md",
+            "marketing/social_media_calendar_september_2026.csv",
+            "marketing/customer_acquisition_report_august.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 2,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "hit@1": false,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/campaign_performance_august_2026.xlsx",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/campaign_performance_august_2026.xlsx",
+            "marketing/q3_campaign_brief.pdf",
+            "marketing/current_campaigns.md",
+            "marketing/current_campaigns.md",
+            "marketing/customer_acquisition_report_august.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 2,
+          "first_relevant_rank": 2,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "hit@1": false,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/campaign_performance_august_2026.xlsx",
+            "marketing/q3_campaign_brief.pdf",
+            "marketing/social_media_calendar_september_2026.csv",
+            "marketing/q3_campaign_brief.pdf",
+            "marketing/customer_acquisition_report_august.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 4,
+          "reciprocal_rank": 0.25,
+          "recall": 1.0,
+          "hit@1": false,
+          "hit@3": false,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "mkt-top-pipeline",
+      "style": "direct",
+      "role": "FINANCE_HEAD",
+      "authorized": false,
+      "latency_ms_all_methods": 28.9,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "hr/headcount_and_attrition_report_q2.txt",
+            "finance/Q2_financial_review.pdf",
+            "finance/Q2_financial_review.pdf",
+            "public/current_company_announcements.txt",
+            "finance/rolling_cashflow_forecast.csv",
+            "public/holiday_calendar_2026.xlsx",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "finance/Q2_financial_review.pdf",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/board_finance_update_june_2026.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "finance/Q2_financial_review.pdf",
+            "finance/month_end_close_checklist.md",
+            "finance/FY2026_budget_and_variance.xlsx",
+            "finance/FY2026_budget_and_variance.xlsx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "public/current_company_announcements.txt",
+            "public/holiday_calendar_2026.xlsx",
+            "finance/rolling_cashflow_forecast.csv",
+            "public/current_company_announcements.txt",
+            "finance/board_finance_update_june_2026.txt",
+            "hr/headcount_and_attrition_report_q2.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 1
+    },
+    {
+      "case": "mkt-brand-second-brain",
+      "style": "direct",
+      "role": "MARKETING",
+      "authorized": true,
+      "latency_ms_all_methods": 29.8,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "marketing/brand_guidelines.docx",
+            "marketing/brand_guidelines.docx",
+            "marketing/q3_campaign_brief.pdf",
+            "marketing/brand_guidelines.docx",
+            "marketing/brand_guidelines.docx",
+            "public/company_overview.pdf",
+            "marketing/customer_acquisition_report_august.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 4,
+          "first_relevant_rank": 2,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "hit@1": false,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "marketing/brand_guidelines.docx",
+            "marketing/brand_guidelines.docx",
+            "marketing/brand_guidelines.docx",
+            "marketing/brand_guidelines.docx",
+            "public/company_overview.pdf",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/q3_campaign_brief.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 4,
+          "first_relevant_rank": 2,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "hit@1": false,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "marketing/brand_guidelines.docx",
+            "public/current_company_announcements.txt",
+            "marketing/brand_guidelines.docx",
+            "marketing/social_media_calendar_september_2026.csv",
+            "marketing/q3_campaign_brief.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 2,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "mkt-brand-second-brain",
+      "style": "direct",
+      "role": "EMPLOYEE",
+      "authorized": false,
+      "latency_ms_all_methods": 38.1,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "public/company_overview.pdf",
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "public/employee_quick_start.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "public/company_overview.pdf",
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "public/employee_quick_start.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 4
+    },
+    {
+      "case": "mkt-campaign-pillars",
+      "style": "direct",
+      "role": "MARKETING",
+      "authorized": true,
+      "latency_ms_all_methods": 29.1,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "marketing/q3_campaign_brief.pdf",
+            "marketing/q3_campaign_brief.pdf",
+            "marketing/current_campaigns.md",
+            "marketing/current_campaigns.md",
+            "marketing/current_campaigns.md",
+            "marketing/current_campaigns.md",
+            "marketing/current_campaigns.md",
+            "public/company_overview.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 2,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "marketing/q3_campaign_brief.pdf",
+            "marketing/q3_campaign_brief.pdf",
+            "marketing/current_campaigns.md",
+            "marketing/current_campaigns.md",
+            "marketing/current_campaigns.md",
+            "marketing/current_campaigns.md",
+            "marketing/current_campaigns.md",
+            "public/company_overview.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 2,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "marketing/q3_campaign_brief.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "mkt-campaign-pillars",
+      "style": "direct",
+      "role": "EMPLOYEE",
+      "authorized": false,
+      "latency_ms_all_methods": 30.0,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "public/company_overview.pdf",
+            "public/office_locations.csv",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/employee_quick_start.docx",
+            "public/employee_faq.md",
+            "public/employee_quick_start.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/company_overview.pdf",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/employee_quick_start.docx",
+            "public/employee_faq.md",
+            "public/employee_quick_start.docx",
+            "public/current_company_announcements.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "public/office_locations.csv",
+            "public/company_overview.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 2
+    },
+    {
+      "case": "mkt-campaign-pillars",
+      "style": "direct",
+      "role": "ENGINEER",
+      "authorized": false,
+      "latency_ms_all_methods": 28.4,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "technology/technology_roadmap_h2_2026.csv",
+            "public/company_overview.pdf",
+            "public/current_company_announcements.txt",
+            "technology/service_catalog_and_ownership.xlsx",
+            "technology/service_catalog_and_ownership.xlsx",
+            "technology/engineering_architecture.pdf",
+            "technology/infrastructure_inventory.txt",
+            "technology/engineering_architecture.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "technology/technology_roadmap_h2_2026.csv",
+            "public/company_overview.pdf",
+            "technology/engineering_architecture.pdf",
+            "technology/infrastructure_inventory.txt",
+            "technology/engineering_architecture.pdf",
+            "technology/infrastructure_inventory.txt",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [
+            "technology/technology_roadmap_h2_2026.csv",
+            "technology/service_catalog_and_ownership.xlsx",
+            "public/current_company_announcements.txt",
+            "technology/service_catalog_and_ownership.xlsx",
+            "public/office_locations.csv",
+            "public/company_overview.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 2
+    },
+    {
+      "case": "tech-sev1",
+      "style": "direct",
+      "role": "ENGINEER",
+      "authorized": true,
+      "latency_ms_all_methods": 28.3,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "technology/incident_response_runbook.docx",
+            "technology/incident_response_runbook.docx",
+            "technology/incident_response_runbook.docx",
+            "technology/incident_response_runbook.docx",
+            "technology/infrastructure_inventory.txt",
+            "technology/incident_response_runbook.docx",
+            "technology/coding_standards.md",
+            "technology/technology_roadmap_h2_2026.csv"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 5,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "technology/incident_response_runbook.docx",
+            "technology/incident_response_runbook.docx",
+            "technology/incident_response_runbook.docx",
+            "technology/incident_response_runbook.docx",
+            "technology/incident_response_runbook.docx",
+            "technology/infrastructure_inventory.txt",
+            "technology/coding_standards.md",
+            "technology/technology_roadmap_h2_2026.csv"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 5,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "technology/incident_response_runbook.docx",
+            "technology/infrastructure_inventory.txt",
+            "technology/incident_response_runbook.docx",
+            "technology/incident_response_runbook.docx",
+            "technology/incident_response_runbook.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 4,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "tech-sev1",
+      "style": "direct",
+      "role": "MARKETING",
+      "authorized": false,
+      "latency_ms_all_methods": 29.1,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "public/current_company_announcements.txt",
+            "marketing/social_media_calendar_september_2026.csv"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "public/current_company_announcements.txt",
+            "marketing/social_media_calendar_september_2026.csv"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 5
+    },
+    {
+      "case": "tech-sev1",
+      "style": "direct",
+      "role": "EMPLOYEE",
+      "authorized": false,
+      "latency_ms_all_methods": 38.6,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "public/employee_quick_start.docx",
+            "public/employee_quick_start.docx",
+            "public/employee_faq.md",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "public/employee_quick_start.docx",
+            "public/employee_quick_start.docx",
+            "public/employee_faq.md",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 5
+    },
+    {
+      "case": "tech-cost-metric",
+      "style": "direct",
+      "role": "ENGINEER",
+      "authorized": true,
+      "latency_ms_all_methods": 27.3,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "technology/technology_roadmap_h2_2026.csv",
+            "public/company_overview.pdf",
+            "technology/engineering_architecture.pdf",
+            "public/current_company_announcements.txt",
+            "technology/incident_response_runbook.docx",
+            "technology/coding_standards.md",
+            "technology/engineering_architecture.pdf",
+            "technology/incident_response_runbook.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "technology/technology_roadmap_h2_2026.csv",
+            "public/company_overview.pdf",
+            "technology/engineering_architecture.pdf",
+            "public/current_company_announcements.txt",
+            "technology/incident_response_runbook.docx",
+            "technology/coding_standards.md",
+            "technology/engineering_architecture.pdf",
+            "technology/incident_response_runbook.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "technology/technology_roadmap_h2_2026.csv"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "tech-cost-metric",
+      "style": "direct",
+      "role": "MANAGER",
+      "authorized": false,
+      "latency_ms_all_methods": 28.3,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "management/leadership_operating_review.pdf",
+            "management/decision_log_q3.docx",
+            "management/leadership_operating_review.pdf",
+            "management/q3_priorities.txt",
+            "public/company_overview.pdf",
+            "management/decision_log_q3.docx",
+            "management/management_principles.md",
+            "management/decision_log_q3.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "management/q3_priorities.txt",
+            "management/leadership_operating_review.pdf",
+            "management/decision_log_q3.docx",
+            "public/company_overview.pdf",
+            "management/decision_log_q3.docx",
+            "management/management_principles.md",
+            "management/leadership_operating_review.pdf",
+            "management/decision_log_q3.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [
+            "management/leadership_operating_review.pdf",
+            "management/leadership_operating_review.pdf",
+            "management/decision_log_q3.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 1
+    },
+    {
+      "case": "tech-target-db",
+      "style": "direct",
+      "role": "CTO",
+      "authorized": true,
+      "latency_ms_all_methods": 28.3,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "technology/infrastructure_inventory.txt",
+            "marketing/current_campaigns.md",
+            "technology/infrastructure_inventory.txt",
+            "technology/infrastructure_inventory.txt",
+            "marketing/current_campaigns.md",
+            "technology/engineering_architecture.pdf",
+            "marketing/current_campaigns.md",
+            "public/company_overview.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 3,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "technology/infrastructure_inventory.txt",
+            "technology/engineering_architecture.pdf",
+            "technology/engineering_architecture.pdf",
+            "technology/infrastructure_inventory.txt",
+            "technology/technology_roadmap_h2_2026.csv",
+            "marketing/current_campaigns.md",
+            "technology/infrastructure_inventory.txt",
+            "management/management_principles.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 3,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "technology/infrastructure_inventory.txt",
+            "marketing/current_campaigns.md",
+            "marketing/current_campaigns.md",
+            "technology/infrastructure_inventory.txt",
+            "marketing/social_media_calendar_september_2026.csv",
+            "marketing/current_campaigns.md",
+            "marketing/current_campaigns.md",
+            "technology/infrastructure_inventory.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 3,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "tech-target-db",
+      "style": "direct",
+      "role": "EMPLOYEE",
+      "authorized": false,
+      "latency_ms_all_methods": 26.9,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/company_overview.pdf",
+            "public/employee_quick_start.docx",
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "public/office_locations.csv",
+            "public/employee_faq.md",
+            "public/employee_faq.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/company_overview.pdf",
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md",
+            "public/employee_quick_start.docx",
+            "public/employee_faq.md",
+            "public/current_company_announcements.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "public/employee_quick_start.docx",
+            "public/office_locations.csv",
+            "public/company_overview.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 3
+    },
+    {
+      "case": "tech-rag-slo",
+      "style": "direct",
+      "role": "ENGINEER",
+      "authorized": true,
+      "latency_ms_all_methods": 27.8,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "technology/service_catalog_and_ownership.xlsx",
+            "technology/service_catalog_and_ownership.xlsx",
+            "technology/engineering_architecture.pdf",
+            "technology/incident_response_runbook.docx",
+            "technology/infrastructure_inventory.txt",
+            "technology/infrastructure_inventory.txt",
+            "technology/technology_roadmap_h2_2026.csv",
+            "technology/coding_standards.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 2,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "technology/service_catalog_and_ownership.xlsx",
+            "technology/service_catalog_and_ownership.xlsx",
+            "technology/engineering_architecture.pdf",
+            "technology/incident_response_runbook.docx",
+            "technology/infrastructure_inventory.txt",
+            "technology/infrastructure_inventory.txt",
+            "technology/technology_roadmap_h2_2026.csv",
+            "technology/coding_standards.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 2,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "technology/service_catalog_and_ownership.xlsx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "tech-rag-slo",
+      "style": "direct",
+      "role": "FINANCE_HEAD",
+      "authorized": false,
+      "latency_ms_all_methods": 30.7,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/leave_and_attendance_policy.md",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/leave_and_attendance_policy.md",
+            "finance/month_end_close_checklist.md",
+            "hr/leave_and_attendance_policy.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/leave_and_attendance_policy.md",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/leave_and_attendance_policy.md",
+            "finance/month_end_close_checklist.md",
+            "hr/leave_and_attendance_policy.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [
+            "finance/vendor_payment_policy.docx",
+            "public/current_company_announcements.txt",
+            "public/company_overview.pdf",
+            "finance/Q2_financial_review.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 2
+    },
+    {
+      "case": "pub-town-hall",
+      "style": "direct",
+      "role": "EMPLOYEE",
+      "authorized": true,
+      "latency_ms_all_methods": 35.8,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/holiday_calendar_2026.xlsx",
+            "public/employee_faq.md",
+            "public/office_locations.csv",
+            "public/holiday_calendar_2026.xlsx",
+            "public/current_company_announcements.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 4,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/holiday_calendar_2026.xlsx",
+            "public/employee_faq.md",
+            "public/office_locations.csv",
+            "public/holiday_calendar_2026.xlsx",
+            "public/current_company_announcements.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 4,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "pub-town-hall",
+      "style": "direct",
+      "role": "MANAGER",
+      "authorized": true,
+      "latency_ms_all_methods": 26.8,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "management/management_principles.md",
+            "public/holiday_calendar_2026.xlsx",
+            "management/company_okrs_q3_2026.xlsx",
+            "management/org_structure.csv",
+            "public/employee_faq.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 3,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "management/management_principles.md",
+            "public/holiday_calendar_2026.xlsx",
+            "management/company_okrs_q3_2026.xlsx",
+            "management/org_structure.csv",
+            "public/employee_faq.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 3,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "pub-security-training",
+      "style": "direct",
+      "role": "EMPLOYEE",
+      "authorized": true,
+      "latency_ms_all_methods": 27.7,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "public/employee_quick_start.docx",
+            "public/holiday_calendar_2026.xlsx",
+            "public/holiday_calendar_2026.xlsx",
+            "public/current_company_announcements.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 3,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "public/employee_quick_start.docx",
+            "public/holiday_calendar_2026.xlsx",
+            "public/holiday_calendar_2026.xlsx",
+            "public/current_company_announcements.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 3,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "pub-security-training",
+      "style": "direct",
+      "role": "HR_HEAD",
+      "authorized": true,
+      "latency_ms_all_methods": 26.2,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/leave_and_attendance_policy.md",
+            "hr/benefits_overview_2026.csv",
+            "finance/board_finance_update_june_2026.txt",
+            "public/current_company_announcements.txt",
+            "hr/leave_and_attendance_policy.md",
+            "finance/board_finance_update_june_2026.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 2,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/leave_and_attendance_policy.md",
+            "hr/benefits_overview_2026.csv",
+            "finance/board_finance_update_june_2026.txt",
+            "public/current_company_announcements.txt",
+            "hr/leave_and_attendance_policy.md",
+            "finance/board_finance_update_june_2026.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 2,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "pub-diwali",
+      "style": "direct",
+      "role": "ENGINEER",
+      "authorized": true,
+      "latency_ms_all_methods": 28.9,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/holiday_calendar_2026.xlsx",
+            "public/holiday_calendar_2026.xlsx",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "technology/coding_standards.md",
+            "public/employee_faq.md",
+            "technology/infrastructure_inventory.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 2,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/holiday_calendar_2026.xlsx",
+            "public/holiday_calendar_2026.xlsx",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "technology/coding_standards.md",
+            "public/current_company_announcements.txt",
+            "public/office_locations.csv"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 2,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "public/holiday_calendar_2026.xlsx",
+            "public/holiday_calendar_2026.xlsx",
+            "public/current_company_announcements.txt",
+            "technology/infrastructure_inventory.txt",
+            "public/employee_faq.md",
+            "technology/coding_standards.md",
+            "public/employee_quick_start.docx",
+            "public/current_company_announcements.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 2,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "pub-chennai",
+      "style": "direct",
+      "role": "MARKETING",
+      "authorized": true,
+      "latency_ms_all_methods": 28.8,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/office_locations.csv",
+            "public/company_overview.pdf",
+            "marketing/q3_campaign_brief.pdf",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/q3_campaign_brief.pdf",
+            "public/current_company_announcements.txt",
+            "public/holiday_calendar_2026.xlsx",
+            "marketing/customer_acquisition_report_august.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/office_locations.csv",
+            "public/company_overview.pdf",
+            "marketing/q3_campaign_brief.pdf",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/q3_campaign_brief.pdf",
+            "public/current_company_announcements.txt",
+            "public/holiday_calendar_2026.xlsx",
+            "marketing/customer_acquisition_report_august.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "public/office_locations.csv"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "para-cash",
+      "style": "paraphrase",
+      "role": "FINANCE_HEAD",
+      "authorized": true,
+      "latency_ms_all_methods": 29.3,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "finance/board_finance_update_june_2026.txt",
+            "finance/month_end_close_checklist.md",
+            "finance/Q2_financial_review.pdf",
+            "finance/vendor_payment_policy.docx",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/month_end_close_checklist.md",
+            "finance/board_finance_update_june_2026.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 4,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 0.6666666666666666,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "finance/board_finance_update_june_2026.txt",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/month_end_close_checklist.md",
+            "finance/month_end_close_checklist.md",
+            "finance/board_finance_update_june_2026.txt",
+            "finance/month_end_close_checklist.md",
+            "finance/month_end_close_checklist.md",
+            "hr/headcount_and_attrition_report_q2.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 3,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 0.3333333333333333,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "finance/vendor_payment_policy.docx",
+            "finance/month_end_close_checklist.md",
+            "finance/board_finance_update_june_2026.txt",
+            "public/current_company_announcements.txt",
+            "hr/benefits_overview_2026.csv",
+            "hr/performance_review_cycle.docx",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "public/employee_quick_start.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 3,
+          "reciprocal_rank": 0.3333333333333333,
+          "recall": 0.3333333333333333,
+          "hit@1": false,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "para-cash",
+      "style": "paraphrase",
+      "role": "ENGINEER",
+      "authorized": false,
+      "latency_ms_all_methods": 28.4,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "technology/service_catalog_and_ownership.xlsx",
+            "public/employee_quick_start.docx",
+            "public/current_company_announcements.txt",
+            "public/holiday_calendar_2026.xlsx",
+            "public/holiday_calendar_2026.xlsx",
+            "technology/incident_response_runbook.docx",
+            "public/current_company_announcements.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "public/holiday_calendar_2026.xlsx",
+            "public/holiday_calendar_2026.xlsx",
+            "technology/incident_response_runbook.docx",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "technology/infrastructure_inventory.txt",
+            "technology/infrastructure_inventory.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "technology/service_catalog_and_ownership.xlsx",
+            "public/employee_quick_start.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 4
+    },
+    {
+      "case": "para-leave",
+      "style": "paraphrase",
+      "role": "HR_HEAD",
+      "authorized": true,
+      "latency_ms_all_methods": 29.6,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "hr/employee_handbook.pdf",
+            "hr/leave_and_attendance_policy.md",
+            "hr/leave_and_attendance_policy.md",
+            "public/employee_faq.md",
+            "public/current_company_announcements.txt",
+            "finance/month_end_close_checklist.md",
+            "public/current_company_announcements.txt",
+            "public/holiday_calendar_2026.xlsx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 2,
+          "first_relevant_rank": 2,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "hit@1": false,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "hr/leave_and_attendance_policy.md",
+            "hr/employee_handbook.pdf",
+            "hr/leave_and_attendance_policy.md",
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md",
+            "finance/board_finance_update_june_2026.txt",
+            "public/holiday_calendar_2026.xlsx",
+            "hr/leave_and_attendance_policy.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 3,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "finance/month_end_close_checklist.md",
+            "hr/employee_handbook.pdf",
+            "public/employee_faq.md",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/leave_and_attendance_policy.md",
+            "public/employee_faq.md",
+            "public/current_company_announcements.txt",
+            "hr/benefits_overview_2026.csv"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 5,
+          "reciprocal_rank": 0.2,
+          "recall": 1.0,
+          "hit@1": false,
+          "hit@3": false,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "para-leave",
+      "style": "paraphrase",
+      "role": "EMPLOYEE",
+      "authorized": false,
+      "latency_ms_all_methods": 38.9,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/employee_faq.md",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/holiday_calendar_2026.xlsx",
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "public/company_overview.pdf",
+            "public/employee_quick_start.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md",
+            "public/holiday_calendar_2026.xlsx",
+            "public/current_company_announcements.txt",
+            "public/employee_quick_start.docx",
+            "public/company_overview.pdf",
+            "public/employee_faq.md",
+            "public/employee_quick_start.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [
+            "public/employee_faq.md",
+            "public/employee_faq.md",
+            "public/current_company_announcements.txt",
+            "public/current_company_announcements.txt",
+            "public/holiday_calendar_2026.xlsx",
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md",
+            "public/holiday_calendar_2026.xlsx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 2
+    },
+    {
+      "case": "para-sev1",
+      "style": "paraphrase",
+      "role": "ENGINEER",
+      "authorized": true,
+      "latency_ms_all_methods": 27.6,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md",
+            "technology/coding_standards.md",
+            "technology/incident_response_runbook.docx",
+            "technology/incident_response_runbook.docx",
+            "public/holiday_calendar_2026.xlsx",
+            "technology/incident_response_runbook.docx",
+            "technology/incident_response_runbook.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 4,
+          "first_relevant_rank": 4,
+          "reciprocal_rank": 0.25,
+          "recall": 1.0,
+          "hit@1": false,
+          "hit@3": false,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "technology/coding_standards.md",
+            "technology/incident_response_runbook.docx",
+            "technology/incident_response_runbook.docx",
+            "public/holiday_calendar_2026.xlsx",
+            "technology/incident_response_runbook.docx",
+            "technology/incident_response_runbook.docx",
+            "technology/infrastructure_inventory.txt",
+            "technology/engineering_architecture.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 4,
+          "first_relevant_rank": 2,
+          "reciprocal_rank": 0.5,
+          "recall": 1.0,
+          "hit@1": false,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "public/employee_faq.md",
+            "public/current_company_announcements.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "hit@1": false,
+          "hit@3": false,
+          "hit@5": false,
+          "hit@8": false
+        }
+      }
+    },
+    {
+      "case": "para-sev1",
+      "style": "paraphrase",
+      "role": "EMPLOYEE",
+      "authorized": false,
+      "latency_ms_all_methods": 27.5,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "public/employee_faq.md",
+            "public/holiday_calendar_2026.xlsx",
+            "public/employee_quick_start.docx",
+            "public/employee_quick_start.docx",
+            "public/employee_quick_start.docx",
+            "public/company_overview.pdf",
+            "public/employee_quick_start.docx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/holiday_calendar_2026.xlsx",
+            "public/employee_quick_start.docx",
+            "public/employee_quick_start.docx",
+            "public/employee_quick_start.docx",
+            "public/company_overview.pdf",
+            "public/employee_quick_start.docx",
+            "public/employee_faq.md",
+            "public/office_locations.csv"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [
+            "public/employee_faq.md",
+            "public/current_company_announcements.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 2
+    },
+    {
+      "case": "para-prod-store",
+      "style": "paraphrase",
+      "role": "ENGINEER",
+      "authorized": true,
+      "latency_ms_all_methods": 28.7,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "technology/infrastructure_inventory.txt",
+            "technology/infrastructure_inventory.txt",
+            "technology/engineering_architecture.pdf",
+            "technology/technology_roadmap_h2_2026.csv",
+            "technology/engineering_architecture.pdf",
+            "technology/coding_standards.md",
+            "technology/coding_standards.md",
+            "public/company_overview.pdf"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 2,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "technology/infrastructure_inventory.txt",
+            "technology/engineering_architecture.pdf",
+            "technology/technology_roadmap_h2_2026.csv",
+            "technology/engineering_architecture.pdf",
+            "technology/coding_standards.md",
+            "technology/coding_standards.md",
+            "public/company_overview.pdf",
+            "technology/coding_standards.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "technology/infrastructure_inventory.txt",
+            "technology/infrastructure_inventory.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 2,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "para-people-leaving",
+      "style": "paraphrase",
+      "role": "HR_HEAD",
+      "authorized": true,
+      "latency_ms_all_methods": 29.2,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/leave_and_attendance_policy.md",
+            "hr/leave_and_attendance_policy.md",
+            "finance/board_finance_update_june_2026.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/benefits_overview_2026.csv"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 4,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "finance/month_end_close_checklist.md",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "finance/Q2_financial_review.pdf",
+            "hr/leave_and_attendance_policy.md",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/leave_and_attendance_policy.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 4,
+          "first_relevant_rank": 1,
+          "reciprocal_rank": 1.0,
+          "recall": 1.0,
+          "hit@1": true,
+          "hit@3": true,
+          "hit@5": true,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "public/holiday_calendar_2026.xlsx",
+            "hr/benefits_overview_2026.csv",
+            "public/employee_faq.md",
+            "hr/leave_and_attendance_policy.md",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "hr/leave_and_attendance_policy.md",
+            "hr/headcount_and_attrition_report_q2.txt",
+            "finance/board_finance_update_june_2026.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 2,
+          "first_relevant_rank": 5,
+          "reciprocal_rank": 0.2,
+          "recall": 1.0,
+          "hit@1": false,
+          "hit@3": false,
+          "hit@5": true,
+          "hit@8": true
+        }
+      }
+    },
+    {
+      "case": "para-people-leaving",
+      "style": "paraphrase",
+      "role": "MANAGER",
+      "authorized": false,
+      "latency_ms_all_methods": 28.2,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "public/holiday_calendar_2026.xlsx",
+            "management/company_okrs_q3_2026.xlsx",
+            "public/employee_faq.md",
+            "management/company_okrs_q3_2026.xlsx",
+            "management/org_structure.csv",
+            "public/employee_faq.md",
+            "public/employee_quick_start.docx",
+            "public/current_company_announcements.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "semantic": {
+          "ranked_documents": [
+            "public/current_company_announcements.txt",
+            "public/holiday_calendar_2026.xlsx",
+            "management/company_okrs_q3_2026.xlsx",
+            "management/q3_priorities.txt",
+            "public/employee_faq.md",
+            "management/decision_log_q3.docx",
+            "management/company_okrs_q3_2026.xlsx",
+            "public/holiday_calendar_2026.xlsx"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        },
+        "bm25": {
+          "ranked_documents": [
+            "public/holiday_calendar_2026.xlsx",
+            "public/employee_faq.md",
+            "management/company_okrs_q3_2026.xlsx",
+            "public/office_locations.csv",
+            "public/employee_quick_start.docx",
+            "management/org_structure.csv",
+            "management/company_okrs_q3_2026.xlsx",
+            "public/employee_faq.md"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0
+        }
+      },
+      "control_without_acl_relevant_chunks": 3
+    },
+    {
+      "case": "para-best-promotion",
+      "style": "paraphrase",
+      "role": "MARKETING",
+      "authorized": true,
+      "latency_ms_all_methods": 29.0,
+      "methods": {
+        "hybrid": {
+          "ranked_documents": [
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/campaign_performance_august_2026.xlsx",
+            "marketing/q3_campaign_brief.pdf",
+            "marketing/customer_acquisition_report_august.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 6,
+          "reciprocal_rank": 0.16666666666666666,
+          "recall": 1.0,
+          "hit@1": false,
+          "hit@3": false,
+          "hit@5": false,
+          "hit@8": true
+        },
+        "semantic": {
+          "ranked_documents": [
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/campaign_performance_august_2026.xlsx",
+            "marketing/q3_campaign_brief.pdf",
+            "marketing/customer_acquisition_report_august.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 1,
+          "first_relevant_rank": 6,
+          "reciprocal_rank": 0.16666666666666666,
+          "recall": 1.0,
+          "hit@1": false,
+          "hit@3": false,
+          "hit@5": false,
+          "hit@8": true
+        },
+        "bm25": {
+          "ranked_documents": [
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/customer_acquisition_report_august.txt",
+            "marketing/customer_acquisition_report_august.txt"
+          ],
+          "leaked_chunks": 0,
+          "relevant_chunks": 0,
+          "first_relevant_rank": null,
+          "reciprocal_rank": 0.0,
+          "recall": 0.0,
+          "hit@1": false,
+          "hit@3": false,
+          "hit@5": false,
+          "hit@8": false
+        }
+      }
+    }
+  ]
+}

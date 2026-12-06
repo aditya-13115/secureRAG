@@ -122,3 +122,25 @@ Append-only. IDs increment across entries.
 - **Resolution:** `max-height: min(540px, calc(100dvh - var(--header-h) - 24px))`; a scoped rule keeps the wordmark inside `.sr-signin-brand`.
 - **Verification:** iPhone 14 and 1440×900: 9 options, no scroll (504 px), Sign out in view; sign-in wordmark `display: inline`; header still hides it on phones; no horizontal scroll.
 - **Status:** RESOLVED
+
+## [2026-12-06] ERR-012: Live-check script crashed printing the answer on the Windows console
+
+- **Context:** scratchpad `live_check.py` (not project code), printing the chat answer from the deployed service.
+- **Expected:** the answer printed after PASS.
+- **Observed:** `UnicodeEncodeError: 'charmap' codec can't encode character '\u2011'` (a non-breaking hyphen in "SEV-1").
+- **Classification:** ENVIRONMENT
+- **Root cause:** the Windows console uses cp1252.
+- **Resolution:** `sys.stdout.reconfigure(encoding="utf-8", errors="replace")` in the script. The request itself had succeeded, so the rerun asked the question a second time (two Groq calls in total).
+- **Verification:** rerun printed all 12 checks as PASS.
+- **Status:** RESOLVED
+
+## [2026-12-06] ERR-013: Evals tab empty on the hosted copy
+
+- **Context:** https://securerag-jcjv.onrender.com, Evals tab; `GET /api/evals/latest` as the CEO. Reported by the user ("why no evals show evals").
+- **Expected:** the same retrieval and end-to-end results as the local Evals tab.
+- **Observed:** 200 with `retrieval: null, end_to_end: null`, so the tab showed no results. (Non-leadership identities get 403 by design.)
+- **Classification:** INTRODUCED
+- **Root cause:** this session added `evals/results/` to `.gitignore`, so no saved run was in commit `f5468e3`; the endpoint only reads files from that folder and never runs an eval.
+- **Resolution:** commit the newest retrieval run (`20261206-163816-retrieval.json`) and end-to-end run (`20261206-163922-rag.json`) with `git add -f`; the ignore rule stays for new local runs. `.gitignore` comment and `evals/README.md` now say how to publish a new run. Commit, push and redeploy are waiting for the user's approval (the first attempt was blocked by the permission check).
+- **Verification:** locally, `/api/evals/latest` with only those two files returns a response identical to the full results folder (retrieval and end-to-end present, `unscored_run: false`). Live check pending the redeploy.
+- **Status:** OPEN

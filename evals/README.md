@@ -7,7 +7,9 @@ Two evals over the synthetic Monk-E corpus, run from the repository root.
 | Retrieval | `uv run python -m evals.retrieval_eval` | No | Ranking quality per role, and that no chunk from a document the role may not read is ever returned |
 | End to end | `uv run python -m evals.rag_eval` | Yes, about 70 requests | Answers state the right facts, cite the right documents, refuse cleanly without access and don't guess beyond the corpus |
 
-Results are written to `evals/results/` (git-ignored). Both commands exit with status 1 if anything leaks. The end-to-end run saves its scores with the answers (`--rescore FILE` re-scores a saved run without API calls).
+Results are written to `evals/results/` (git-ignored). Both commands exit with status 1 if anything leaks.
+
+The Evals tab shows the newest `*-retrieval.json` and `*-rag.json` in that folder. A hosted copy only has the runs committed to the repository: to publish a new run, `git rm` the old JSON and `git add -f evals/results/<new run>.json`, then commit and redeploy. The end-to-end run saves its scores with the answers (`--rescore FILE` re-scores a saved run without API calls).
 
 The app's **Evals** tab (CEO, CTO and co-founder only, because saved answers quote every department) shows the newest saved run of each eval: the leak count, the headline rates, the search table and every question as each role, with the answer behind each cell. It only reads these files; it never starts a run. It flags a run as out of date when documents or access changed after it.
 

@@ -149,7 +149,8 @@ data/bm25.sqlite3-wal
 # data/documents/
 # data/CORPUS_MANIFEST.json
 
-# Eval run outputs (regenerate with `uv run python -m evals.<name>`)
+# Eval run outputs (regenerate with `uv run python -m evals.<name>`).
+# The runs the hosted Evals tab shows are committed with `git add -f`.
 evals/results/
 
 # Downloaded embedding model (ONNX build of all-MiniLM-L6-v2)
